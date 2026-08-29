@@ -40,7 +40,12 @@ that is why a surrogate can match the solver it imitates.
   `ν = 0.4` is the value behind every published number.
 - **The final "mean" column of Table 2 is unweighted** across I/B/L, though the
   categories differ in size by two orders of magnitude (4 inner vs 864 line points
-  in B1). Changing that changes the ranking of the methods.
+  in B1). Changing that changes the ranking of the methods. It is also the residue
+  of two opposite effects that nearly cancel, so it measures very little.
+- **The independent unit is the sequence, and there are four.** Frames within a
+  sequence are one autocorrelated trajectory, because the fields are composed
+  along it. `cellreg stats` clusters by sequence by default; anything that pairs
+  over frames reports p-values two orders of magnitude too small.
 
 ## Layout
 
@@ -102,7 +107,7 @@ Open computational items and the command that closes each:
 
 | Stage | What | Command |
 |---|---|---|
-| E1.1 | paired significance tests | `cellreg stats` — **done**, see `runs/stats-uno` |
+| E1.1 | paired significance tests | `cellreg stats` — **done**, see `runs/stats-uno`; nothing is significant at n = 4 sequences |
 | E1.2 | robustness table | `cellreg robustness` — **done**, see `runs/robustness-stored` |
 | E1.3 | runtime | `cellreg runtime` — done on CPU, **needs a GPU run** |
 | E1.4 | leave-one-sequence-out | `cellreg train --split loso --held-out ...` ×4, **needs GPU** |

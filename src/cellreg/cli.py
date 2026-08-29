@@ -305,10 +305,23 @@ def cmd_stats(args) -> int:
         name=args.name,
         note=args.note,
         overwrite=args.overwrite,
-        config={"curves": str(source), "reference": args.reference, "seed": args.seed},
+        config={
+            "curves": str(source),
+            "reference": args.reference,
+            "seed": args.seed,
+            "cluster": args.cluster,
+            "kinds": args.kinds,
+        },
     )
     try:
-        table = significance_table(curves, args.reference, args.against, seed=args.seed)
+        table = significance_table(
+            curves,
+            args.reference,
+            args.against,
+            seed=args.seed,
+            cluster=None if args.cluster == "none" else args.cluster,
+            kinds=args.kinds,
+        )
         run.save_table("significance", table)
         print(table.to_string(index=False))
         run.save_summary({"comparisons": json.loads(table.to_json(orient="records"))})
@@ -568,6 +581,19 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--reference", default="uno", help="operator on the left of each comparison")
     p.add_argument("--against", nargs="*", help="operators to compare it with (default: all others)")
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument(
+        "--cluster",
+        default="sid",
+        choices=["sid", "none"],
+        help="independent unit for the test; 'sid' (default) treats a sequence as one, "
+        "'none' treats every frame as independent and overstates significance",
+    )
+    p.add_argument(
+        "--kinds",
+        nargs="*",
+        choices=["I", "B", "L"],
+        help="restrict to some point categories; they move in opposite directions",
+    )
     p.set_defaults(func=cmd_stats)
 
     p = sub.add_parser("severity", help="c, c' and alpha for every perturbation family")

@@ -219,26 +219,75 @@ exact numbers should be regenerated from a recorded run before submission.
 
 ## §3.1 Table 4, paired significance (stage E1.1)
 
-**Measured** — `cellreg stats --reference uno`, run `stats-uno`. Paired over
-(sequence, frame, point category), n = 435, Wilcoxon signed-rank with
-Holm correction over the family of comparisons.
+**Measured** — `cellreg stats --reference uno`, run `stats-uno`.
 
-| Comparison | Mean diff [px] | 95% CI | p (Holm) | Reading |
+**The independent unit is the sequence, not the frame.** Displacement fields are
+composed along a sequence, so an error at frame `t` is carried into every later
+frame; 145 frames of one sequence are one autocorrelated trajectory, not 145
+samples. Pairing over frames is pseudo-replication. There are **four**
+independent units, and a two-sided signed-rank test on four pairs cannot go
+below p = 0.125 — so no difference between U-NO and FEM can be declared
+significant on this data at all. `--cluster sid` (the default) resamples whole
+sequences; `--cluster none` restores the naive per-frame behaviour.
+
+| Comparison | Mean diff [px] | 95% CI (cluster bootstrap) | p | Reading |
 |---|---|---|---|---|
-| U-NO vs FEM | +0.046 | [−0.004, +0.095] | 0.018 | U-NO **worse** than FEM |
-| U-NO vs FNO + intensity (large) | −0.120 | [−0.192, −0.051] | 0.19 | comparable |
-| U-NO vs FNO + intensity (small) | +0.002 | [−0.055, +0.059] | 0.24 | comparable |
-| U-NO vs FNO (small) | −0.342 | [−0.436, −0.252] | 4e-7 | U-NO better |
-| U-NO vs FNO (large) | −0.428 | [−0.495, −0.364] | 2e-29 | U-NO better |
+| U-NO vs FEM | +0.046 | [−0.023, +0.106] | 0.25 | **indistinguishable** |
+| U-NO vs FNO (large) | −0.428 | **[−0.730, −0.146]** | 0.125 | CI below zero: U-NO better |
+| U-NO vs FNO (small) | −0.342 | [−1.045, +0.155] | 0.625 | inconclusive |
+| U-NO vs FNO + intensity (large) | −0.120 | [−0.445, +0.185] | 0.875 | inconclusive |
+| U-NO vs FNO + intensity (small) | +0.002 | [−0.134, +0.097] | 0.875 | indistinguishable |
+| U-NO vs FNO + intensity channel | −0.163 | [−0.549, +0.198] | 0.625 | inconclusive |
 
-Note the tension in the first row: the signed-rank test finds a consistent
-direction while the bootstrap interval of the mean difference includes zero. The
-defensible sentence is that the U-NO–FEM difference is **too small to matter
-(0.05 px) while being consistent in sign**. It does not support "U-NO attains the
-accuracy of FEM" without qualification, and it certainly does not support any
-claim of improvement.
+For contrast, the same comparison pairing over frames (n = 435) reports
+CI [−0.004, +0.095] and **p = 0.006**, i.e. "U-NO significantly worse than FEM".
+Two orders of magnitude in p, and an opposite conclusion, from the same numbers.
 
----
+### The aggregate measures nothing; the category split is the finding
+
++0.046 px is the residue of three larger, opposite-signed effects:
+
+| Category | U-NO − FEM [px] | 95% CI (n = 4) | p |
+|---|---|---|---|
+| I, inner | **−0.246** | [−0.716, +0.113] | 0.625 |
+| B, boundary | **+0.264** | [+0.002, +0.689] | 0.25 |
+| L, line | **+0.120** | [−0.031, +0.229] | 0.25 |
+
+Their unweighted mean is exactly the aggregate. Each is 3–6× larger than it.
+
+### But the category split rests on one sequence
+
+| | I | B | L |
+|---|---|---|---|
+| **B1** | **−0.930** | **+0.877** | −0.102 |
+| B2 | +0.188 | −0.003 | +0.195 |
+| B3 | −0.048 | +0.054 | +0.182 |
+| B4 | −0.033 | +0.007 | +0.248 |
+
+For I and B the whole effect is B1; B2 even has the opposite sign. The only
+pattern consistent across most sequences is L, where U-NO is *worse* in B2, B3
+and B4. So "U-NO is better inside and worse on the boundary" — which §4 calls
+the most informative result — is one sequence out of four.
+
+And B1 is exactly the sequence where the rasterisation defect drops 25 of 100
+boundary samples (see the last section). "U-NO is worse on the boundary because
+it smooths" and "U-NO is worse on B1's boundary because it was given a quarter
+fewer boundary conditions" are not distinguishable on this data, and the second
+is the simpler explanation.
+
+### Usable wording
+
+> The difference between U-NO and FEM in mean landmark error is 0.05 px. Treating
+> the four sequences as the independent units, it is statistically
+> indistinguishable from zero (95% CI [−0.02, +0.11]). We report this as the
+> absence of a detectable difference rather than as attained parity.
+
+> U-NO is more accurate than the FNO (large) variant: −0.43 px, 95% CI
+> [−0.73, −0.15] by a bootstrap resampling whole sequences.
+
+Not usable: "attains the accuracy of FEM" (an equivalence claim, untested),
+"outperforms FEM" (wrong sign), "significantly" in any U-NO-versus-FEM sentence,
+or the per-frame p-values of the first computation.
 
 ## §3.3 Robustness, Table 5
 

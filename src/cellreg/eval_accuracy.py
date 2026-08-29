@@ -92,14 +92,29 @@ def accuracy_table(curves: pd.DataFrame) -> pd.DataFrame:
 
 
 def significance_table(
-    curves: pd.DataFrame, reference: str, others: list[str] | None = None, seed: int = 0
+    curves: pd.DataFrame,
+    reference: str,
+    others: list[str] | None = None,
+    seed: int = 0,
+    cluster: str | None = "sid",
+    kinds: list[str] | None = None,
 ) -> pd.DataFrame:
     """Paired comparison of one operator against the others (stage E1.1).
 
     Pairing is over (sequence, frame, category) cells, which is the finest unit
-    on which the operators saw identical inputs.
+    on which the operators saw identical inputs.  ``cluster`` names the column
+    holding the *independent* unit, and defaults to the sequence: frames within
+    a sequence are not independent, because the fields are composed along it.
+    Passing ``cluster=None`` reverts to treating every frame as independent,
+    which inflates significance and is only useful for showing that it does.
+
+    ``kinds`` restricts the comparison to some point categories.  Doing one
+    category at a time is more informative than the aggregate, because the
+    categories move in opposite directions and largely cancel.
     """
     key = ["sid", "kind", "frame"]
+    if kinds:
+        curves = curves[curves["kind"].isin(kinds)]
     pivot = curves.pivot_table(index=key, columns="operator", values="error")
     if reference not in pivot:
         raise KeyError(f"reference operator {reference!r} not in {list(pivot.columns)}")
@@ -108,6 +123,9 @@ def significance_table(
     comparisons = []
     for other in targets:
         both = pivot[[reference, other]].dropna()
+        labels = (
+            both.index.get_level_values(cluster).to_numpy() if cluster else None
+        )
         comparisons.append(
             compare_paired(
                 both[reference].to_numpy(),
@@ -115,6 +133,7 @@ def significance_table(
                 name_a=reference,
                 name_b=other,
                 seed=seed,
+                clusters=labels,
             )
         )
     holm_correct(comparisons)
