@@ -276,8 +276,12 @@ def cmd_eval_landmarks(args) -> int:
 
         print()
         print(table.to_string(index=False, float_format=lambda v: f"{v:6.2f}"))
+        # `table` has MultiIndex columns, so select the two by their full key.
         headline = ", ".join(
-            f"{row['operator']}={row[('mean', 'all')]:.2f}" for _, row in table.iterrows()
+            f"{name}={value:.2f}"
+            for name, value in zip(
+                table[("operator", "")], table[("mean", "all")], strict=True
+            )
         )
         run.save_summary({"table": json.loads(table.to_json(orient="records"))}, headline=headline)
         print(f"\nwritten to {run.dir}")
@@ -484,7 +488,13 @@ def cmd_runs(args) -> int:
     if table.empty:
         print(f"no runs recorded under {paths.RUNS}")
         return 0
-    print(table.to_string(index=False))
+
+    # Keep the listing narrow enough to read in a terminal.
+    table = table.copy()
+    table["created"] = table["created"].str.replace("T", " ").str[:16]
+    for column in ("headline", "note"):
+        table[column] = table[column].fillna("").astype(str).str.slice(0, 60)
+    print(table.to_string(index=False, justify="left"))
     return 0
 
 

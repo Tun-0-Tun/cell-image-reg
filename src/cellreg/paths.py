@@ -26,7 +26,6 @@ ROOT: Path = _env_path("CELLREG_ROOT", Path(__file__).resolve().parents[2])
 DATA: Path = _env_path("CELLREG_DATA", ROOT / "data")
 RUNS: Path = _env_path("CELLREG_RUNS", ROOT / "runs")
 
-CONFIGS: Path = ROOT / "configs"
 RESULTS: Path = ROOT / "results"
 
 RAW: Path = DATA / "raw"
