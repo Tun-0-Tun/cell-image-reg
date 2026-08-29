@@ -357,10 +357,12 @@ def cmd_severity(args) -> int:
             n_points=args.n_points,
             prefer=args.masks,
             matching=args.matching,
+            delta_pairs=args.delta_pairs,
             progress=not args.quiet,
         )
         run.save_table("severity", table)
-        summary = table.groupby(["label", "family"], as_index=False)[["c", "c_prime"]].mean()
+        columns = [c for c in ("c", "c_prime", "delta") if c in table]
+        summary = table.groupby(["label", "family"], as_index=False)[columns].mean()
         print(summary.to_string(index=False, float_format=lambda v: f"{v:8.4f}"))
         run.save_summary({"severity": json.loads(summary.to_json(orient="records"))})
         print(f"\nwritten to {run.dir}")
@@ -607,6 +609,12 @@ def build_parser() -> argparse.ArgumentParser:
         default="index",
         choices=["index", "nearest"],
         help="'index' follows the paper's definition; 'nearest' reproduces the original script",
+    )
+    p.add_argument(
+        "--delta-pairs",
+        type=int,
+        default=8,
+        help="frame pairs used to measure the change of the Dirichlet datum; 0 skips it",
     )
     _masks_arg(p)
     p.set_defaults(func=cmd_severity)

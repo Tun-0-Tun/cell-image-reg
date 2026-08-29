@@ -37,6 +37,7 @@ __all__ = [
     "fig_alpha_response",
     "fig_alpha_vs_k",
     "fig_qualitative_perturbation",
+    "fig_response_vs_delta",
 ]
 
 
@@ -369,4 +370,68 @@ def fig_qualitative_perturbation(
 
         fig.colorbar(image, ax=axes[2:4], fraction=0.03, pad=0.02, label="|u| [px]")
         fig.colorbar(last, ax=axes[4], fraction=0.06, pad=0.04)
+        return save(fig, out)
+
+
+# --------------------------------------------------------------------------
+# New figure: does the effect follow the amplitude or the spectrum?
+# --------------------------------------------------------------------------
+def fig_response_vs_delta(
+    robustness: pd.DataFrame, severity: pd.DataFrame, out: Path, metric: str = "mse"
+) -> list[Path]:
+    """Each operator's response against the size of the perturbation it was given.
+
+    ``‖δ‖`` is the RMS change of the Dirichlet datum, which is what the
+    operators actually see; it does not track the contour mismatch ``c`` that
+    the severity ``k`` is built from.
+
+    A linear operator responds with ``MSE ∝ ‖δ‖²``, a slope of 2 on these axes,
+    and the FEM reference must lie on it.  A learned operator that saturates
+    outside its training distribution falls below that slope at large ‖δ‖.
+    Reading where the operators separate answers whether the reduced
+    sensitivity is about perturbation *amplitude* or about its *spectrum*.
+    """
+    delta = severity.groupby(["perturbation", "label", "family"], as_index=False)["delta"].mean()
+    response = robustness.groupby(
+        ["perturbation", "perturbation_label", "operator", "label"], as_index=False
+    )[metric].mean()
+    merged = response.merge(
+        delta.rename(columns={"label": "perturbation_label"}),
+        on=["perturbation", "perturbation_label"],
+        how="inner",
+    )
+
+    with rc() as plt:
+        fig, ax = plt.subplots(figsize=(COLUMN_WIDTH_IN * 0.62, 3.0), layout="constrained")
+
+        for operator, group in merged.groupby("operator"):
+            group = group.sort_values("delta")
+            ax.plot(
+                group["delta"],
+                group[metric],
+                marker="o",
+                markersize=4,
+                label=group["label"].iloc[0],
+                **{**operator_kwargs(operator), "linestyle": "none"},
+            )
+
+        # Slope-2 reference through the smallest perturbation of the reference operator.
+        reference = merged[merged["operator"] == "fem"].sort_values("delta")
+        if not reference.empty:
+            d0, r0 = reference["delta"].iloc[0], reference[metric].iloc[0]
+            grid = np.linspace(merged["delta"].min(), merged["delta"].max(), 50)
+            ax.plot(
+                grid,
+                r0 * (grid / d0) ** 2,
+                color="#999999",
+                linewidth=0.9,
+                linestyle=":",
+                label=r"linear operator, $\propto\|\delta\|^2$",
+            )
+
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_xlabel(r"$\|\delta\|$, RMS change of the boundary datum [px]")
+        ax.set_ylabel(_METRIC_AXIS[metric].replace(" difference", " response"))
+        ax.legend(loc="upper left")
         return save(fig, out)

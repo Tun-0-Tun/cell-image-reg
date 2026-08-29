@@ -22,6 +22,7 @@ from .perturb import (
     PERTURBATIONS,
     PerturbationSpec,
     alpha_for_k,
+    boundary_datum_shift,
     contour_mismatch,
     perturbed_masks,
 )
@@ -45,12 +46,18 @@ def severity_table(
     n_points: int = 100,
     prefer: str = "stored",
     matching: str = "index",
+    delta_pairs: int | None = 8,
     progress: bool = True,
 ) -> pd.DataFrame:
     """Positional and tangent mismatch of every perturbation, and ``alpha(k)``.
 
     One row per (sequence, perturbation): ``c`` and ``c'`` averaged over frames,
     and ``alpha = (k - c) / c'`` for each requested ``k``.
+
+    Also reports ``delta``, the RMS change of the Dirichlet datum itself, over
+    the first ``delta_pairs`` consecutive frame pairs (``None`` for all, ``0``
+    to skip).  This is the magnitude the operators actually see, and it does not
+    track ``c``: see :func:`cellreg.perturb.boundary_datum_shift`.
     """
     seqs = sequences.resolve(sources)
     names = perturbations or PERTURBATION_ORDER
@@ -88,6 +95,11 @@ def severity_table(
                 "frames": len(cs),
                 "c": float(np.mean(cs)),
                 "c_prime": float(np.mean(cps)),
+                "delta": (
+                    boundary_datum_shift(masks, stack, n_points, delta_pairs)
+                    if delta_pairs != 0
+                    else float("nan")
+                ),
             }
             for k in k_values:
                 row[f"alpha_k{k:g}"] = float(

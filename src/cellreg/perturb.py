@@ -38,6 +38,7 @@ __all__ = [
     "contour_mismatch",
     "contour_tangent",
     "alpha_for_k",
+    "boundary_datum_shift",
     "stored_masks",
     "perturbed_masks",
 ]
@@ -381,6 +382,35 @@ def contour_mismatch(
         np.linalg.norm(contour_tangent(contour_a) - contour_tangent(contour_b), axis=1).mean()
     )
     return c, c_prime
+
+
+def boundary_datum_shift(
+    clean: np.ndarray, perturbed: np.ndarray, n_points: int = 100, max_pairs: int | None = None
+) -> float:
+    """RMS change of the Dirichlet datum itself, ``‖δ‖``.
+
+    This is the quantity the sensitivity quotient divides by, and it is *not*
+    the same as the positional contour mismatch ``c``.  Perturbing the mask
+    moves the contour samples and also re-matches them against the target
+    contour, so the prescribed displacement can change far more than the
+    contour positions do.  Measured over consecutive frame pairs and averaged.
+
+    Reporting it matters: two perturbation families can share ``c`` and differ
+    threefold in ``‖δ‖``, in which case comparing operators "at fixed severity
+    k" compares them at very different perturbation magnitudes.
+    """
+    from .contours.extract import boundary_displacement
+
+    n_pairs = len(clean) - 1
+    if max_pairs is not None:
+        n_pairs = min(n_pairs, max_pairs)
+
+    shifts = []
+    for t in range(n_pairs):
+        _, u_clean = boundary_displacement(clean[t + 1], clean[t], n_points)
+        _, u_perturbed = boundary_displacement(perturbed[t + 1], perturbed[t], n_points)
+        shifts.append(float(np.sqrt(np.mean(np.sum((u_perturbed - u_clean) ** 2, axis=1)))))
+    return float(np.mean(shifts)) if shifts else float("nan")
 
 
 def alpha_for_k(c: float, c_prime: float, k: float) -> float:

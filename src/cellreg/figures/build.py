@@ -23,6 +23,7 @@ FIGURES = {
     "perturbation_response": ("robustness", "robustness_difference.csv"),
     "alpha_response": ("robustness", "robustness_difference.csv"),
     "alpha_vs_k": ("robustness", "robustness_difference.csv"),
+    "response_vs_delta": ("robustness", "robustness.csv"),
 }
 
 
@@ -94,5 +95,12 @@ def _build_one(
         return paper.fig_alpha_response(difference, severity, out, k=3.0)
     if name == "alpha_vs_k":
         return paper.fig_alpha_vs_k(difference, severity, out)
+    if name == "response_vs_delta":
+        robustness = _artifact("robustness", "robustness.csv", robustness_run)
+        if "delta" not in severity:
+            raise FileNotFoundError(
+                "the severity run predates the delta measurement; re-run `cellreg severity`"
+            )
+        return paper.fig_response_vs_delta(robustness, severity, out)
 
     raise KeyError(name)  # pragma: no cover
