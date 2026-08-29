@@ -1,0 +1,201 @@
+"""Sensitivity of the operators to perturbations of the segmentation mask.
+
+For each perturbation family and each operator ``A``, the field ``A(u0 + d)``
+computed on the perturbed masks is compared with ``A(u0)`` computed on the
+clean masks of the same sequence.  Each operator is therefore compared against
+itself, and the FEM reference is recomputed on the perturbed masks rather than
+reused, so both operators see the same perturbation.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from . import sequences
+from .contours.extract import contour_image, contour_points
+from .fem.operator import FEMConfig
+from .metrics.fields import field_metrics
+from .operators import Operator
+from .perturb import (
+    PERTURBATION_ORDER,
+    PERTURBATIONS,
+    PerturbationSpec,
+    alpha_for_k,
+    contour_mismatch,
+    perturbed_masks,
+)
+from .runs import Run
+
+__all__ = ["perturb_sequence", "severity_table", "robustness_table", "operator_difference"]
+
+
+def perturb_sequence(masks: np.ndarray, spec: PerturbationSpec) -> np.ndarray:
+    """Apply one perturbation to every frame of a mask stack."""
+    return np.stack([spec.apply(frame) for frame in masks])
+
+
+# --------------------------------------------------------------------------
+# severity: c, c', alpha
+# --------------------------------------------------------------------------
+def severity_table(
+    sources: list[str] | None = None,
+    perturbations: list[str] | None = None,
+    k_values: tuple[float, ...] = (1.0, 2.0, 3.0, 4.0),
+    n_points: int = 100,
+    prefer: str = "stored",
+    matching: str = "index",
+    progress: bool = True,
+) -> pd.DataFrame:
+    """Positional and tangent mismatch of every perturbation, and ``alpha(k)``.
+
+    One row per (sequence, perturbation): ``c`` and ``c'`` averaged over frames,
+    and ``alpha = (k - c) / c'`` for each requested ``k``.
+    """
+    seqs = sequences.resolve(sources)
+    names = perturbations or PERTURBATION_ORDER
+    records = []
+
+    for seq in seqs:
+        masks = sequences.load_masks(seq.source)
+        clean = [contour_points(contour_image(m), n_points) for m in masks]
+
+        for name in names:
+            spec = PERTURBATIONS[name]
+            stack, origin = perturbed_masks(seq.source, name, masks, prefer=prefer)
+            if progress:
+                print(f"  {seq.sid} {spec.label:6s} ({name}, {origin})", flush=True)
+            cs, cps = [], []
+            for perturbed_frame, clean_contour in zip(stack, clean, strict=True):
+                try:
+                    perturbed = contour_points(contour_image(perturbed_frame), n_points)
+                except ValueError:
+                    continue  # perturbation destroyed the contour on this frame
+                c, c_prime = contour_mismatch(clean_contour, perturbed, matching=matching)
+                cs.append(c)
+                cps.append(c_prime)
+
+            if not cs:
+                continue
+            row = {
+                "sid": seq.sid,
+                "source": seq.source,
+                "perturbation": name,
+                "label": spec.label,
+                "family": spec.family,
+                "masks": origin,
+                "matching": matching,
+                "frames": len(cs),
+                "c": float(np.mean(cs)),
+                "c_prime": float(np.mean(cps)),
+            }
+            for k in k_values:
+                row[f"alpha_k{k:g}"] = float(
+                    np.mean([alpha_for_k(c, cp, k) for c, cp in zip(cs, cps, strict=True)])
+                )
+            records.append(row)
+
+    return pd.DataFrame.from_records(records)
+
+
+# --------------------------------------------------------------------------
+# response of the operators
+# --------------------------------------------------------------------------
+def robustness_table(
+    operators: list[Operator],
+    sources: list[str] | None = None,
+    perturbations: list[str] | None = None,
+    cfg: FEMConfig | None = None,
+    device: str = "cpu",
+    inside_mask_only: bool = False,
+    prefer: str = "stored",
+    run: Run | None = None,
+    progress: bool = True,
+) -> pd.DataFrame:
+    """Deviation of each operator's field under each perturbation.
+
+    Columns: ``operator, label, sid, source, perturbation, mse, epe, jde``.
+    With ``inside_mask_only`` the averages are restricted to the nucleus of the
+    clean mask; the published numbers average over the whole frame.
+    """
+    seqs = sequences.resolve(sources)
+    names = perturbations or PERTURBATION_ORDER
+    records = []
+
+    for seq in seqs:
+        clean_masks = sequences.load_masks(seq.source)
+        region = clean_masks[1:] if inside_mask_only else None
+
+        baseline: dict[str, np.ndarray] = {}
+        for operator in operators:
+            if progress:
+                print(f"  {seq.sid} clean   {operator.name}", flush=True)
+            baseline[operator.name] = operator.fields(
+                seq.source, masks=clean_masks, cfg=cfg, device=device
+            )
+
+        for name in names:
+            spec = PERTURBATIONS[name]
+            stack, origin = perturbed_masks(seq.source, name, clean_masks, prefer=prefer)
+            for operator in operators:
+                if progress:
+                    print(f"  {seq.sid} {spec.label:6s} {operator.name} ({origin})", flush=True)
+                try:
+                    fields = operator.fields(seq.source, masks=stack, cfg=cfg, device=device)
+                except Exception as error:  # a perturbation can break contour tracing
+                    print(f"    skipped: {type(error).__name__}: {error}")
+                    continue
+                metrics = field_metrics(fields, baseline[operator.name], mask=region)
+                records.append(
+                    {
+                        "operator": operator.name,
+                        "label": operator.label,
+                        "sid": seq.sid,
+                        "source": seq.source,
+                        "perturbation": name,
+                        "perturbation_label": spec.label,
+                        "family": spec.family,
+                        "masks": origin,
+                        **metrics,
+                    }
+                )
+
+    table = pd.DataFrame.from_records(records)
+    if run is not None and not table.empty:
+        run.save_table("robustness_raw", table)
+    return table
+
+
+def operator_difference(
+    table: pd.DataFrame, reference: str = "fem", other: str = "uno"
+) -> pd.DataFrame:
+    """``reference - other`` per perturbation, with the spread across sequences.
+
+    Positive values mean the second operator responds *less* strongly to the
+    perturbation, which is the sign convention of the paper's figures.
+    """
+    metrics = ["mse", "epe", "jde"]
+    pivot = table.pivot_table(
+        index=["perturbation", "perturbation_label", "family", "sid"],
+        columns="operator",
+        values=metrics,
+    )
+    missing = [op for op in (reference, other) if op not in table["operator"].unique()]
+    if missing:
+        raise KeyError(f"operators missing from the table: {missing}")
+
+    difference = pd.DataFrame(
+        {metric: pivot[(metric, reference)] - pivot[(metric, other)] for metric in metrics}
+    ).reset_index()
+
+    aggregated = difference.groupby(
+        ["perturbation", "perturbation_label", "family"], as_index=False
+    ).agg({m: ["mean", "std"] for m in metrics})
+    aggregated.columns = [
+        c[0] if not c[1] else f"{c[0]}_{c[1]}" for c in aggregated.columns.to_flat_index()
+    ]
+    aggregated["reference"] = reference
+    aggregated["other"] = other
+
+    order = {name: i for i, name in enumerate(PERTURBATION_ORDER)}
+    return aggregated.sort_values("perturbation", key=lambda s: s.map(order)).reset_index(drop=True)

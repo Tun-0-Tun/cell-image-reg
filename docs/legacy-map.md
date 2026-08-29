@@ -1,0 +1,101 @@
+# Where everything from `cell_image_registration` went
+
+The old tree had two parallel copies of the FEM pipeline (`Base/FEM_implementation`
+and `FNO/`), scripts with absolute paths to `/home/a.pevtsov` and
+`/Users/space/PycharmProjects`, and configuration edited in place between runs.
+This maps the old files onto the new package. Anything not listed was dead code, a
+duplicate, or a one-off script whose behaviour is now a command-line flag.
+
+## FEM pipeline
+
+| Old | New | Notes |
+|---|---|---|
+| `chain_code.py` (both copies) | `contours/chain_code.py` | trimmed to `trace_boundary`; attribution kept |
+| `GetContour.py` | `contours/extract.py` | `diplib` import dropped (`skeletonize` was never called) |
+| `ResampleContourPoints2D.py` | `contours/extract.py:resample_contour` | |
+| `getMesh.py` | `fem/mesh.py` | the `triangle`-based variant was already commented out |
+| `auxiliary_functions.py` | `fem/assembly.py` | `stima4`, `f`, `g`, `u_d` were unused |
+| `SolveFEM.py` | `fem/solve.py` | dense saddle-point solve kept as `--fem-solver dense_saddle` |
+| `algo_ff_built_FEM_LAME.py` | `fem/operator.py` | `meshtype` only ever took `'inner'` |
+| `ff_get_shape_one_step.py` | `fem/operator.py`, `inference.py` | `par` dict replaced by `FEMConfig` |
+| `Base/datasets_generation/base_dataset_generation.py` | `data/pairs.py` | paths were hard-coded to one machine |
+| `FEM_implementation/split_data.py` | `data/splits.py` | ran on import, with no seed |
+
+## Training and inference
+
+| Old | New | Notes |
+|---|---|---|
+| `train.py`, `UFNO_train.py`, `new_loss_train.py` | `training.py` | three near-identical loops; γ is now a parameter |
+| `optuna_train.py` | — | not carried over; no recorded sweep result depends on it |
+| `dataloaders.py` | `data/torch_dataset.py` | `group_collate_fn` dropped all but the first group of each batch (see below) |
+| `inference_model.py` | `inference.py` | model choice was selected by editing comments |
+| `count_params.py` | `models.py:count_parameters` | |
+
+## Evaluation
+
+| Old | New |
+|---|---|
+| `utils/points_error_calculation.py` | `metrics/landmarks.py` (the Fréchet and drawing helpers were unused) |
+| `utils/dots_remap_backward.py` | `metrics/landmarks.py:compose_backward` |
+| `error_calculate.py`, `error_calculate_for_plot.py` | `eval_accuracy.py` |
+| `Base/metric_field_diff.py` | `metrics/fields.py` + `eval_robustness.py` |
+| `Base/compute_alphas.py`, `compute_alphas_fixed_k.py` | `perturb.py` + `eval_robustness.py:severity_table` |
+| `Base/image_augmentation.py` | `perturb.py` |
+| `Base/plot_*.py`, `plot_errors_from_npz.py` | `figures/paper.py` |
+| `Base/recompute_all_alphas.sh` | `scripts/reproduce.sh` |
+
+## Checkpoints
+
+The old tree records no link between a checkpoint and the numbers it produced.
+`cellreg identify` infers the architecture from the state-dict shapes; that is how
+the table below was built. **The epoch used for the published table is not
+recoverable**, so these are candidates, not certainties.
+
+| Model | Params | Legacy directories with matching shapes | Imported from |
+|---|---|---|---|
+| `fno_small` | 1.59 M | `exp_results/exp7`, `exp_results_new_loss/exp1–3`, `models_new_loss/exp1` | `exp_results/exp7/fno_epoch161.pth` |
+| `fno_large` | 4.21 M | `exp_results/exp1` | `exp_results/exp1/fno_epoch81.pth` |
+| `fno_intensity_small` | 1.59 M | same shapes as `fno_small` | `exp_results_new_loss/exp3/fno_epoch201.pth` |
+| `fno_intensity_large` | 6.31 M | `exp_results_new_loss/exp4`, `exp5` | `exp_results_new_loss/exp5/best_fno_model_val.pth` |
+| `fno_intensity_channel` | 1.59 M (3 ch) | `exp_results_intensety/exp1–4` | `exp_results_intensety/exp2/fno_epoch301.pth` |
+| `uno` | 14.40 M | `exp_results_UFNO/exp5`, `exp6`, `exp7` | `exp_results_UFNO/exp5/ufno_epoch301.pth` |
+
+`exp_results/exp2–exp6` and `exp_results_UFNO/exp1–exp4` match no variant in the
+paper; they are abandoned configurations.
+
+The imported `uno` checkpoint reproduces the old `Experiments/ufno_exp5` results
+exactly (B1: I 9.44, B 9.17, L 7.36), which confirms that pairing. It does **not**
+reproduce the U-NO row of the paper's Table 2 (I 9.10, B 9.11, L 7.36), so the
+published row came from a run whose weights are not identifiable in the tree.
+
+## Data
+
+| Old | New |
+|---|---|
+| `Base/base_data/<seq>_RA_body.tif` | `data/raw/sequences/<seq>/mask.tif` |
+| `Base/base_data/<seq>_RA.tif` | `data/raw/sequences/<seq>/image.tif` |
+| `FNO/results to send/<seq>/<seq>_spots{I,B,L}.mat` | `data/raw/sequences/<seq>/spots{I,B,L}.mat` |
+| `Base/datasets/deformation_dataset_base/<seq>_RA_body_<pert>.tif` | `data/raw/perturbed/<seq>/<pert>.tif` |
+| `FNO/dataset/`, `split_*` (1.9 GB of per-pair `.npy`) | rebuilt by `cellreg build-pairs` |
+| `Base/global_result_df_2.csv` | `data/raw/legacy/legacy_robustness_metrics.csv` (reference only) |
+
+`scripts/import_legacy_data.py` performs the copy. Everything else in the old tree
+is derived and is regenerated by the commands.
+
+## Bugs found while porting
+
+1. **`group_collate_fn` discarded data.** It grouped a batch by sequence, then
+   returned only `collated_batches[0]`. Any batch spanning two sequences lost
+   everything after the first group.
+2. **Boundary rasterisation swapped the bounds check**, dropping ~25 of 100
+   Dirichlet samples per pair on B1 and 3–8 on B3. See `paper-todo-answers.md`.
+3. **The figure legend was inverted**: "Baseline Method" was the neural model and
+   "Our Method" was FEM.
+4. **The dataset was incomplete**: B4 contributed 213 of its 595 pairs.
+5. **The saddle-point solve was ill-conditioned.** `np.linalg.lstsq` on the dense
+   Lagrange-multiplier system is ~1e-4 px from the eliminated sparse solve and
+   about seven times slower.
+
+None of these were fixed silently: 1 and 4 are fixed (they only affect future
+training), 2 and 5 are preserved as defaults for compatibility and are switchable,
+3 is fixed in the new figure code.

@@ -1,0 +1,124 @@
+"""Resolving "which operator" from the command line, once, for every command.
+
+An operator is either the FEM reference or a trained model.  A model is named
+either by a run id (preferred: the run records how it was trained) or by a
+checkpoint path (for the legacy weights, whose training configuration is only
+partly recoverable).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+
+from . import paths, runs
+from .fem.operator import FEMConfig
+from .models import MODELS, get_spec
+
+__all__ = ["Operator", "resolve_operator", "FEM"]
+
+
+@dataclass
+class Operator:
+    """A named way of turning a mask sequence into displacement fields."""
+
+    name: str  # short id used in tables and file names
+    label: str  # human label used in figures
+    kind: str  # "fem" or "model"
+    model: str | None = None
+    checkpoint: Path | None = None
+    run_id: str | None = None
+
+    def fields(
+        self,
+        source: str,
+        masks: np.ndarray | None = None,
+        cfg: FEMConfig | None = None,
+        device: str = "cpu",
+        progress: bool = False,
+    ) -> np.ndarray:
+        from .inference import sequence_fields
+
+        return sequence_fields(
+            "fem" if self.kind == "fem" else self.model,
+            source,
+            masks=masks,
+            checkpoint=None if self.kind == "fem" else str(self.checkpoint),
+            model_name=self.model,
+            cfg=cfg,
+            device=device,
+            progress=progress,
+        )
+
+    def to_dict(self) -> dict:
+        return {
+            "name": self.name,
+            "label": self.label,
+            "kind": self.kind,
+            "model": self.model,
+            "checkpoint": str(self.checkpoint) if self.checkpoint else None,
+            "run_id": self.run_id,
+        }
+
+
+FEM = Operator(name="fem", label="FEM", kind="fem")
+
+
+def resolve_operator(
+    spec: str, checkpoint: str | None = None, run_id: str | None = None
+) -> Operator:
+    """Turn a command-line operator spec into an :class:`Operator`.
+
+    Accepted forms::
+
+        fem                       the finite-element reference
+        <model>                   with --checkpoint or --run
+        <model>@<run_id>          weights from a run's best checkpoint
+        <model>:<path.pth>        weights from an explicit file
+
+    With neither suffix nor flag, falls back to
+    ``data/raw/checkpoints/<model>.pth`` if it exists, which is where the
+    imported legacy weights land.
+    """
+    if spec == "fem":
+        return FEM
+
+    model = spec
+    if "@" in spec:
+        model, run_id = spec.split("@", 1)
+    elif ":" in spec:
+        model, checkpoint = spec.split(":", 1)
+
+    if model not in MODELS:
+        raise KeyError(f"unknown operator {model!r}; known: fem, {', '.join(sorted(MODELS))}")
+
+    path: Path | None = None
+    if run_id:
+        record = runs.load_run(run_id)
+        path = record["dir"] / "checkpoints" / "best.pth"
+        if not path.exists():
+            path = record["dir"] / "checkpoints" / "last.pth"
+    elif checkpoint:
+        path = Path(checkpoint)
+    else:
+        candidate = paths.RAW / "checkpoints" / f"{model}.pth"
+        if candidate.exists():
+            path = candidate
+
+    if path is None or not path.exists():
+        raise FileNotFoundError(
+            f"no weights for {model!r}: pass --checkpoint PATH or --run RUN_ID "
+            f"(looked for {paths.RAW / 'checkpoints' / f'{model}.pth'})"
+        )
+
+    name = f"{model}@{run_id}" if run_id else model
+    return Operator(
+        name=name,
+        label=get_spec(model).label,
+        kind="model",
+        model=model,
+        checkpoint=path,
+        run_id=run_id,
+    )
