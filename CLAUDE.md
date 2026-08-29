@@ -93,9 +93,10 @@ and `results/`.
 T1–T7 are done; T8 (final polish) is open. The `\TD{...}` markers in the `.tex`
 are the open items, split into figure work (track F) and computation (track E).
 
-`docs/paper-todo-answers.md` answers every `\TD` that the code can answer, and
-lists the places where the manuscript and the implementation disagree. Read it
-before editing the `.tex`.
+`docs/paper-todo-answers.ru.md` (Russian, detailed) and
+`docs/paper-todo-answers.md` (English, shorter) answer every `\TD` that the code
+can answer, and list the places where the manuscript and the implementation
+disagree. Read one of them before editing the `.tex`.
 
 Open computational items and the command that closes each:
 

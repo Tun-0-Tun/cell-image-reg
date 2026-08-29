@@ -3,6 +3,9 @@
 Every entry below was read off the implementation or measured with the commands
 named. Line references are to `../Math26_FNO_segm_stability/Math26-fno-segm-stab.tex`.
 
+Russian version: [`paper-todo-answers.ru.md`](paper-todo-answers.ru.md), which is
+the fuller of the two.
+
 Three kinds of entry:
 
 - **Answer** — the code settles it; paste the fact into the paper.
@@ -119,19 +122,41 @@ tangential slip and gives `c` about 10% smaller. This repository defaults to the
 index matching that Eq. (10) describes; `--matching nearest` reproduces the
 published numbers.
 
-Measured (`cellreg severity`, index matching, stored masks, mean over sequences):
+Measured (`cellreg severity`, run `severity-all`: stored masks, index matching,
+mean over the four sequences):
 
-| Label | Family | c [px] | c' [–] |
-|---|---|---|---|
-| N±1 | normal | ≈1.08 | ≈0.015 |
-| N±2 | normal | ≈2.00 | ≈0.021 |
-| N±3 | normal | ≈3.01 | ≈0.025 |
-| T1, T2 | trigonometric, low | ≈1.94 | ≈0.10 |
-| T3, T4 | trigonometric, high | ≈3.3 | ≈0.12 |
-| NL1–NL3 | nonlinear | ≈0.9–1.5 | ≈0.11 |
+| Label | Family | c [px] | c' [–] | α at k=3 |
+|---|---|---|---|---|
+| N−3 | normal | 3.001 | 0.017 | 0.08 |
+| N−2 | normal | 1.984 | 0.018 | 62.0 |
+| N−1 | normal | 1.073 | 0.013 | 178.1 |
+| N+1 | normal | 1.084 | 0.015 | 161.3 |
+| N+2 | normal | 1.998 | 0.020 | 55.5 |
+| N+3 | normal | 3.018 | 0.018 | −0.57 |
+| T1 | trigonometric, low | 1.919 | 0.064 | 17.4 |
+| T2 | trigonometric, low | 1.965 | 0.069 | 15.2 |
+| T3 | trigonometric, high | 3.483 | 0.103 | −4.55 |
+| T4 | trigonometric, high | 2.942 | 0.089 | 0.99 |
+| NL1 | nonlinear | 2.616 | 0.073 | 7.9 |
+| NL2 | nonlinear | 1.829 | 0.058 | 39.3 |
+| NL3 | nonlinear | 0.965 | 0.029 | 98.2 |
 
-The ordering the paper relies on holds: normal offsets have the smallest `c'` per
-unit `c` (largest α), high-amplitude trigonometric warps the largest.
+The claim the paper actually needs holds cleanly: a normal offset barely turns the
+tangents (c' ≈ 0.013–0.020) while a trigonometric warp turns them 5–7× more
+(c' ≈ 0.064–0.103).
+
+**The α ordering, however, is contaminated by the choice of k.** N±3 and T3 all
+have c ≈ 3, so at k = 3 they land near α = 0 for that reason alone, not because of
+their spectral content. And the ordering is *not* stable in k, contrary to §3.3:
+α of N−1 runs from −2.4 to 268 over k ∈ {1,2,3,4} while α of T3 runs from −24 to
++5.3, and they cross. What is stable in k is the ratio c'/c, which does not depend
+on k at all. Reporting c'/c instead of α would say the same thing without the
+artefact.
+
+**Discrepancy — the nonlinear families are ordered backwards.** Table 3 has NL1 to
+NL3 increasing in strength (3 → 4 → 5 px). Measured on the stored masks they
+*decrease*: c = 2.62 → 1.83 → 0.96 and c' = 0.073 → 0.058 → 0.029. Either the
+labels are swapped or the tabulated parameters are not the ones used.
 
 ---
 

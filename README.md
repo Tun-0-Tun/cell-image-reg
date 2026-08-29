@@ -142,9 +142,10 @@ be. See `docs/legacy-map.md`.
 
 ## Reading order
 
-- `docs/paper-todo-answers.md` — every `\TD` in the manuscript that the code can
-  answer, and the places where the paper and the implementation disagree. **Read
-  this before editing the `.tex`.**
+- `docs/paper-todo-answers.ru.md` — every `\TD` in the manuscript that the code
+  can answer, and the places where the paper and the implementation disagree, in
+  Russian and in detail. **Read this before editing the `.tex`.**
+  `docs/paper-todo-answers.md` is the shorter English version.
 - `docs/legacy-map.md` — where each old file went, which checkpoint is which, and
   the bugs found while porting.
 - `CLAUDE.md` — the conventions that are easy to get wrong.
