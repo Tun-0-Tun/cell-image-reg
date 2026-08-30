@@ -87,8 +87,12 @@ The full experiment plan runs from one script, pinned to one GPU and one CPU
 core so it cannot take over the machine:
 
 ```bash
+# on the laptop: the repository carries no data, so send the 33 MB it needs
+uv run python scripts/pack_data.py && scp cellreg-data.tar.gz server:~/cellreg/
+
+# on the server
 uv sync --extra nn
-rsync -av laptop:cellreg/data/raw/ data/raw/     # the repo carries no data
+tar xzf cellreg-data.tar.gz && uv run cellreg check-data --verify-hashes
 SMOKE=1 bash scripts/run_server.sh core          # ~10 min, checks the chain
 GPU=0 bash scripts/run_server.sh                 # the real plan
 ```
@@ -131,6 +135,7 @@ be. See `docs/legacy-map.md`.
 | Command | What it does |
 |---|---|
 | `info` | paths, data status, environment |
+| `check-data` | verify the raw inputs are complete and intact |
 | `build-pairs` | solve the FEM problem for every training pair |
 | `train` | train one operator (`--split random \| frame_disjoint \| loso`) |
 | `eval-landmarks` | registration error on the I/B/L landmarks → Table 2 |

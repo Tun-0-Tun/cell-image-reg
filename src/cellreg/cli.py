@@ -189,6 +189,73 @@ def cmd_info(args) -> int:
     return 0
 
 
+def cmd_check_data(args) -> int:
+    """Verify the raw inputs before a long run starts.
+
+    A missing perturbed stack does not fail loudly by itself -- `--masks stored`
+    quietly regenerates one, and a regenerated T3 is a much milder perturbation
+    than the stored original.  Catching it here costs two seconds; catching it
+    afterwards costs the run.
+    """
+    import hashlib
+
+    from . import sequences
+    from .perturb import PERTURBATION_ORDER
+
+    missing: list[str] = []
+
+    print("sequences")
+    for seq in sequences.SEQUENCES:
+        parts = {"mask": seq.mask_path, "image": seq.image_path}
+        parts |= {f"spots{k}": seq.landmark_path(k) for k in ("I", "B", "L")}
+        absent = [n for n, p in parts.items() if not p.exists()]
+        if absent:
+            missing += [f"{seq.source}/{n}" for n in absent]
+            print(f"  {seq.sid}  {seq.source:16s}  MISSING: {', '.join(absent)}")
+            continue
+        frames = sequences.frame_count(seq.source)
+        height, width = sequences.frame_shape(seq.source)
+        print(f"  {seq.sid}  {seq.source:16s}  {frames:3d} frames  {height}x{width}  ok")
+
+    print("\nperturbed masks")
+    for seq in sequences.SEQUENCES:
+        directory = paths.RAW / "perturbed" / seq.source
+        absent = [n for n in PERTURBATION_ORDER if not (directory / f"{n}.tif").exists()]
+        if absent:
+            missing += [f"perturbed/{seq.source}/{n}" for n in absent]
+            print(f"  {seq.sid}  missing {len(absent)}/{len(PERTURBATION_ORDER)}: {absent[0]} ...")
+        else:
+            print(f"  {seq.sid}  {len(PERTURBATION_ORDER)}/{len(PERTURBATION_ORDER)}  ok")
+
+    manifest = paths.RAW / "MANIFEST.sha256"
+    if args.verify_hashes and manifest.exists():
+        print("\nchecksums")
+        bad = 0
+        for line in manifest.read_text().splitlines():
+            digest, _, name = line.partition("  ")
+            path = paths.ROOT / name
+            if not path.exists():
+                continue
+            h = hashlib.sha256()
+            with path.open("rb") as fh:
+                while block := fh.read(1 << 20):
+                    h.update(block)
+            if h.hexdigest() != digest:
+                bad += 1
+                print(f"  CORRUPT {name}")
+        print(f"  {'all files match' if bad == 0 else f'{bad} file(s) differ'}")
+        if bad:
+            missing.append(f"{bad} corrupt file(s)")
+    elif args.verify_hashes:
+        print(f"\nno {manifest.name}; pack the data with scripts/pack_data.py to get one")
+
+    if missing:
+        print(f"\n{len(missing)} item(s) missing or corrupt -- see docs/server-run.md")
+        return 1
+    print("\nraw data complete")
+    return 0
+
+
 def cmd_build_pairs(args) -> int:
     from . import sequences
     from .data.pairs import build_sequence
@@ -617,6 +684,14 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("info", help="paths, data status and environment")
     p.set_defaults(func=cmd_info)
+
+    p = sub.add_parser("check-data", help="verify the raw inputs before a long run")
+    p.add_argument(
+        "--verify-hashes",
+        action="store_true",
+        help="also check the files against data/raw/MANIFEST.sha256",
+    )
+    p.set_defaults(func=cmd_check_data)
 
     p = sub.add_parser("build-pairs", help="solve the FEM problem for every training pair")
     _sequences_arg(p)

@@ -120,9 +120,16 @@ LOSO, the spectral-mode sweep, and every table. One GPU, one CPU core,
 resumable, and it packages its own results. See `docs/server-run.md`.
 
 ```bash
+uv run python scripts/pack_data.py          # 33 MB of raw inputs -> one archive
 SMOKE=1 bash scripts/run_server.sh core     # ~10 min, own data-smoke/ runs-smoke/
 GPU=0 bash scripts/run_server.sh            # the real plan, ~1 day
 ```
+
+Data never goes through git. `scripts/pack_data.py` packs it with a sha256
+manifest, `cellreg check-data --verify-hashes` verifies it, and the driver runs
+that check before anything else. The perturbation steps use `--masks
+stored_only` so a missing stack fails loudly instead of silently regenerating a
+much milder T3.
 
 Add a stage by adding a `step` line; a finished step is skipped on the next run,
 so nothing is recomputed. Do not add a code path that writes results outside a

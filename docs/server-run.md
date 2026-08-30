@@ -9,23 +9,80 @@ git clone <repo> cellreg && cd cellreg
 uv sync --extra nn
 ```
 
-The repository carries no data. Copy the raw inputs across (about 260 MB: four
-mask stacks, four intensity stacks, twelve landmark files, thirteen perturbed
-mask stacks per sequence):
+## Getting the data there
+
+The repository carries no data — `data/` is gitignored — so the raw inputs
+travel separately. What the plan needs is **33 MB**: four mask stacks, four
+intensity stacks, twelve landmark files and the 52 perturbed mask stacks. The
+trained checkpoints are *not* needed, because the plan retrains from scratch.
+
+Whichever route you use, finish with
 
 ```bash
-# from the laptop
-rsync -av data/raw/ server:~/cellreg/data/raw/
+uv run cellreg check-data          # add --verify-hashes after route 1
 ```
 
-Then check that it sees everything:
+which lists every missing file and exits non-zero. The driver runs it first, so
+an incomplete transfer stops the job in two seconds instead of six hours in.
+
+### Route 1: one archive (recommended)
 
 ```bash
-uv run cellreg info
+# on the laptop
+uv run python scripts/pack_data.py            # -> cellreg-data.tar.gz, ~26 MB
+scp cellreg-data.tar.gz server:~/cellreg/
+
+# on the server
+cd ~/cellreg && tar xzf cellreg-data.tar.gz
+uv run cellreg check-data --verify-hashes
 ```
 
-Every sequence should print `built=no` and no `MISSING`. The checkpoints listed
-are the old ones; the plan does not use them, it retrains from scratch.
+The archive carries a `MANIFEST.sha256`, so `--verify-hashes` checks the
+transfer rather than assuming it.
+
+### Route 2: rsync
+
+Push from the laptop; a server usually cannot reach back the other way.
+
+```bash
+# on the laptop, note the trailing slashes
+rsync -av --progress data/raw/ server:~/cellreg/data/raw/
+```
+
+Resumable, and the natural choice if you will be re-sending after a change.
+
+### Route 3: the data is already on that server
+
+The original project ran on a server, and its scripts point at
+`/home/a.pevtsov/FNO/...` and `/home/a.pevtsov/Base/...`. If those trees are
+still there, nothing needs transferring — import in place:
+
+```bash
+# on the server
+uv run python scripts/import_legacy_data.py \
+    --legacy /home/a.pevtsov --with-perturbed
+uv run cellreg check-data
+```
+
+Use `--dry-run` first to see what it would take from where. It needs
+`Base/base_data`, `FNO/results to send` and
+`Base/datasets/deformation_dataset_base`; add `--with-checkpoints` only if you
+also want the old weights for comparison.
+
+### Scratch storage
+
+If `$HOME` is small, keep the checkout where it is and put the data and the
+outputs on scratch:
+
+```bash
+export CELLREG_DATA=/scratch/$USER/cellreg-data
+export CELLREG_RUNS=/scratch/$USER/cellreg-runs
+```
+
+Both are read by `cellreg.paths`, and the driver passes them through. Unpack the
+data archive under `$CELLREG_DATA/..` or rsync straight into
+`$CELLREG_DATA/raw/`. The derived dataset built by the `data` stage lands in
+`$CELLREG_DATA/derived` and is about 2.7 GB.
 
 ## Run it
 
@@ -158,4 +215,7 @@ recomputation.
 | CUDA out of memory | `BATCH=8` or `BATCH=4`; B2 is 512×512 and is the heaviest |
 | the job takes every core | `OMP_NUM_THREADS` was overridden; the driver sets it to 1 unless you set it yourself |
 | `import neuralop` fails | `uv sync --extra nn`; neuraloperator 0.2.0 has undeclared imports, which the extra supplies |
+| `raw data is incomplete` at startup | the transfer is short; `cellreg check-data` names the files |
+| `no stored masks for <seq>/<pert>` | the perturbed stacks did not arrive; without them a regenerated T3 is far milder than the one the study used, so the plan refuses to substitute |
+| `another driver is running` | a second driver on the same runs directory; if the lock is stale, `rmdir runs/.driver.lock` |
 | a step failed, the rest ran | intended; read `runs/logs/<step>.log`, fix, re-run the same command — finished steps are skipped |

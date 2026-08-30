@@ -140,6 +140,18 @@ echo "  stages   ${STAGES[*]:-all}"
 echo
 
 # --------------------------------------------------------------------------
+# Preflight: is the raw data actually here?
+# --------------------------------------------------------------------------
+if [[ "$DRY" != "1" ]]; then
+    if ! "${CELLREG[@]}" check-data; then
+        echo
+        echo "raw data is incomplete -- see docs/server-run.md for how to get it here"
+        exit 1
+    fi
+    echo
+fi
+
+# --------------------------------------------------------------------------
 # Stage: dataset
 # --------------------------------------------------------------------------
 # Rebuilt from scratch, which also fixes the incomplete B4 in the old dataset
@@ -264,21 +276,21 @@ if want core || want eval; then
         fi
 
         # Perturbation severity, including the change of the Dirichlet datum.
-        step severity severity --sequences all --masks stored --matching index
+        step severity severity --sequences all --masks stored_only --matching index
 
         # Table 5, both regions.  `frame` reproduces the published metric,
         # `intersection` is the well-posed comparison.
         step robustness-frame robustness --operators "${OPS[@]}" --sequences all \
-            --masks stored --region frame --reference fem "${COMPARE[@]+"${COMPARE[@]}"}" \
+            --masks stored_only --region frame --reference fem "${COMPARE[@]+"${COMPARE[@]}"}" \
             "${ROBUST_ARGS[@]+"${ROBUST_ARGS[@]}"}" --device auto
         step robustness-intersection robustness --operators "${OPS[@]}" --sequences all \
-            --masks stored --region intersection --reference fem "${COMPARE[@]+"${COMPARE[@]}"}" \
+            --masks stored_only --region intersection --reference fem "${COMPARE[@]+"${COMPARE[@]}"}" \
             "${ROBUST_ARGS[@]+"${ROBUST_ARGS[@]}"}" --device auto
 
         # Where in the nucleus a contour perturbation lands.
         step depth-profile depth-profile --operators "${OPS[@]}" --sequences all \
             --perturbations "${PERTURBATIONS[@]}" \
-            --masks stored --device auto
+            --masks stored_only --device auto
 
         # Table 6, on the GPU this time.
         step runtime-gpu runtime --operators "${OPS[@]}" --source Series015 \
@@ -295,11 +307,11 @@ if want modes; then
     if [[ ${#MODE_OPS[@]} -gt 1 ]]; then
         step modes-table2 eval-landmarks --operators "${MODE_OPS[@]}" --sequences all --device auto
         step modes-depth depth-profile --operators "${MODE_OPS[@]}" --sequences all \
-            --perturbations "${PERTURBATIONS[@]}" --masks stored --device auto
+            --perturbations "${PERTURBATIONS[@]}" --masks stored_only --device auto
         MODE_COMPARE=()
         done_run train-uno-s0 && MODE_COMPARE=(--compare "uno@train-uno-s0")
         step modes-robustness robustness --operators "${MODE_OPS[@]}" --sequences all \
-            --masks stored --region intersection --reference fem \
+            --masks stored_only --region intersection --reference fem \
             "${MODE_COMPARE[@]+"${MODE_COMPARE[@]}"}" \
             "${ROBUST_ARGS[@]+"${ROBUST_ARGS[@]}"}" --device auto
     fi
