@@ -406,13 +406,15 @@ def fig_response_vs_delta(
 
         for operator, group in merged.groupby("operator"):
             group = group.sort_values("delta")
+            # operator_kwargs also carries a marker and a line style; this plot
+            # wants points only, so override both rather than passing twice.
+            style = {**operator_kwargs(operator), "linestyle": "none", "marker": "o"}
             ax.plot(
                 group["delta"],
                 group[metric],
-                marker="o",
                 markersize=4,
                 label=group["label"].iloc[0],
-                **{**operator_kwargs(operator), "linestyle": "none"},
+                **style,
             )
 
         # Slope-2 reference through the smallest perturbation of the reference operator.

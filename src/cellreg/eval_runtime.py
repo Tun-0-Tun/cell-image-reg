@@ -37,6 +37,22 @@ def device_description(device: str) -> str:
     return f"CPU ({platform.processor() or platform.machine()})"
 
 
+def _release(device: str) -> None:
+    """Drop cached allocator blocks between operators."""
+    import gc
+
+    gc.collect()
+    try:
+        import torch
+
+        if device == "cuda":
+            torch.cuda.empty_cache()
+        elif device == "mps" and hasattr(torch, "mps"):
+            torch.mps.empty_cache()
+    except ImportError:
+        pass
+
+
 def _time(fn, repeats: int) -> tuple[float, float]:
     samples = []
     for _ in range(repeats):
@@ -152,5 +168,11 @@ def benchmark(
                 "note": f"batch={many.shape[0]}",
             }
         )
+
+        # Each operator holds a model and two full-frame batches; on a shared or
+        # small GPU, keeping all of them alive across the loop is what runs it
+        # out of memory.
+        del model, batch, many
+        _release(device)
 
     return pd.DataFrame.from_records(records)
