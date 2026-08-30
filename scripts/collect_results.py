@@ -19,7 +19,7 @@ import json
 import socket
 import sys
 import tarfile
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -77,7 +77,7 @@ def summarise() -> dict:
     table = list_runs()
     return {
         "host": socket.gethostname(),
-        "created": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "created": datetime.now(UTC).isoformat(timespec="seconds"),
         "runs": json.loads(table.to_json(orient="records")) if not table.empty else [],
     }
 
@@ -88,7 +88,7 @@ def main() -> int:
     ap.add_argument("--out", type=Path, help="archive path")
     args = ap.parse_args()
 
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%d")
+    stamp = datetime.now(UTC).strftime("%Y%m%d")
     out = args.out or paths.RUNS.parent / f"cellreg-results-{socket.gethostname()}-{stamp}.tar.gz"
 
     members = list(iter_members(args.with_checkpoints))
