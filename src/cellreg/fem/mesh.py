@@ -27,7 +27,18 @@ def mesh_polygon(
     far larger than the nucleus, so gmsh falls back on the spacing of the
     polygon vertices; the default is kept for bit-comparability.
     """
-    import pygmsh
+    try:
+        import pygmsh
+    except OSError as error:  # gmsh loads a shared library at import time
+        raise RuntimeError(
+            f"gmsh could not load its shared libraries ({error}).\n"
+            "On a headless server this is usually libGLU.so.1. Fix it with one of:\n"
+            "  sudo apt-get install -y libglu1-mesa\n"
+            "  micromamba create -y -p ~/glu -c conda-forge libglu && "
+            "export LD_LIBRARY_PATH=$HOME/glu/lib:$LD_LIBRARY_PATH\n"
+            "then check with: python -c 'import gmsh; gmsh.initialize()'\n"
+            "See docs/server-run.md."
+        ) from error
 
     # gmsh chatters on stdout; keep the logs readable.
     with contextlib.redirect_stdout(io.StringIO()):

@@ -215,6 +215,7 @@ recomputation.
 | CUDA out of memory | `BATCH=8` or `BATCH=4`; B2 is 512×512 and is the heaviest |
 | the job takes every core | `OMP_NUM_THREADS` was overridden; the driver sets it to 1 unless you set it yourself |
 | `import neuralop` fails | `uv sync --extra nn`; neuraloperator 0.2.0 has undeclared imports, which the extra supplies |
+| `libGLU.so.1: cannot open shared object file` | gmsh loads OpenGL libraries even when meshing headless. With root: `apt-get install -y libglu1-mesa`. Without: `micromamba create -y -p ~/glu -c conda-forge libglu` then `export LD_LIBRARY_PATH=$HOME/glu/lib:$LD_LIBRARY_PATH`, and put that export in `~/.bashrc` so a new tmux session keeps it. Check with `python -c "import gmsh; gmsh.initialize()"` |
 | `raw data is incomplete` at startup | the transfer is short; `cellreg check-data` names the files |
 | `no stored masks for <seq>/<pert>` | the perturbed stacks did not arrive; without them a regenerated T3 is far milder than the one the study used, so the plan refuses to substitute |
 | `another driver is running` | a second driver on the same runs directory; if the lock is stale, `rmdir runs/.driver.lock` |
