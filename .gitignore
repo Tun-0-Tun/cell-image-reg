@@ -1,7 +1,12 @@
-# Data and outputs are reproducible; only code and small result tables are tracked.
+# Data and results are reproducible and are never pushed: the server rebuilds
+# them, and the archive from scripts/collect_results.py brings them back.
 data/
+data-smoke/
 runs/
-results/figures/*.png
+runs-smoke/
+results/*
+!results/README.md
+cellreg-results-*.tar.gz
 
 .venv/
 __pycache__/

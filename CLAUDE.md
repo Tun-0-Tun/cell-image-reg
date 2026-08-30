@@ -115,12 +115,34 @@ Open computational items and the command that closes each:
 
 ## Reproducing on a GPU server
 
+`scripts/run_server.sh` is the whole plan: dataset, six models, repeated seeds,
+LOSO, the spectral-mode sweep, and every table. One GPU, one CPU core,
+resumable, and it packages its own results. See `docs/server-run.md`.
+
 ```bash
-export CELLREG_DATA=/scratch/$USER/cellreg-data CELLREG_RUNS=/scratch/$USER/cellreg-runs
-uv sync --extra nn
-cellreg build-pairs --sequences all          # ~2.7 GB, ~25 min
-bash scripts/reproduce.sh gpu
+SMOKE=1 bash scripts/run_server.sh core     # ~10 min, own data-smoke/ runs-smoke/
+GPU=0 bash scripts/run_server.sh            # the real plan, ~1 day
 ```
 
-On a laptop, add `--stride 4` to `build-pairs` and `--max-batches-per-epoch` to
-`train`; everything else runs unchanged on CPU.
+Add a stage by adding a `step` line; a finished step is skipped on the next run,
+so nothing is recomputed. Do not add a code path that writes results outside a
+named run.
+
+## Defects corrected for the clean re-run
+
+These were in the original code and are fixed here. Two are switchable because
+the released checkpoints depend on the old behaviour.
+
+- **Rasterisation bounds** (`--raster-bounds`, default `fixed`). The original
+  check had H and W swapped and dropped 25 of 100 Dirichlet samples on B1, 3-8
+  on B3 - a third of the perturbation energy on B1 - while leaving FEM
+  untouched. `legacy` reproduces it and is what the imported checkpoints need.
+- **Incomplete dataset.** The old training set held 213 of B4's 595 pairs.
+  Rebuilding gives 2752.
+- **Batch construction.** The old collate returned only the first sequence group
+  of each batch.
+- **Pseudo-replication in the statistics** (`stats --cluster`, default `sid`).
+- **Comparison region for robustness** (`robustness --region`, default `frame`
+  to reproduce the published metric; use `intersection` for the well-posed one).
+- **FEM solver** (`--fem-solver`, default `sparse_direct`). `dense_saddle`
+  restores the original dense least-squares solve; they agree to 1e-4 px.

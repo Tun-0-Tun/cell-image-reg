@@ -105,6 +105,46 @@ MODELS: dict[str, ModelSpec] = {
 }
 
 
+def _uno_with_modes(modes: int, hidden: int = 64, suffix: str = "") -> ModelSpec:
+    """U-NO with a different spectral truncation.
+
+    Varying the number of retained modes is the experiment the manuscript's
+    Discussion calls the direct test of its proposed mechanism.  If the
+    operator's sensitivity inside the nucleus comes from mixing information
+    through global Fourier modes, it has to follow this number.
+
+    At fixed ``hidden`` the parameter count scales roughly as ``modes**2``, so
+    the plain sweep confounds spectral truncation with capacity: 4 modes is
+    0.5M parameters and 32 modes is 25M.  The ``_matched`` variants hold the
+    parameter count near the baseline's 14.4M by adjusting ``hidden``, which is
+    what separates the two explanations.
+    """
+    return ModelSpec(
+        name=f"uno_modes{modes}{suffix}",
+        label=f"U-NO ({modes} modes{', matched' if suffix else ''})",
+        arch="UNO",
+        kwargs=dict(
+            in_channels=2,
+            out_channels=2,
+            n_modes=(modes, modes),
+            hidden_channels=hidden,
+            n_layers=6,
+            uno_out_channels=[hidden] * 6,
+            uno_n_modes=[(modes, modes)] * 6,
+            uno_scalings=[[1.0, 1.0]] * 6,
+        ),
+        gamma=0.0,
+    )
+
+
+#: Plain sweep: modes vary, width fixed, so parameters vary with the modes.
+MODELS.update({f"uno_modes{m}": _uno_with_modes(m) for m in (4, 8, 16, 32)})
+
+#: Capacity-matched controls, both within 3% of the baseline's 14.4M parameters.
+MODELS["uno_modes8_matched"] = _uno_with_modes(8, hidden=184, suffix="_matched")
+MODELS["uno_modes32_matched"] = _uno_with_modes(32, hidden=48, suffix="_matched")
+
+
 def get_spec(name: str) -> ModelSpec:
     try:
         return MODELS[name]

@@ -22,6 +22,10 @@ class FEMConfig:
     the original scripts: ``n_points`` from ``par['pntsN']``, ``young`` and
     ``poisson`` from the call in ``ff_get_shape_one_step``, ``mesh_size`` from
     ``getMesh``.  Only ``poisson`` affects the solution; ``young`` cancels.
+
+    ``raster_bounds`` belongs to the model input rather than to the FEM solve,
+    but it rides along here because this object is already threaded through the
+    whole pipeline and the two must stay consistent within one experiment.
     """
 
     n_points: int = 100
@@ -29,6 +33,7 @@ class FEMConfig:
     poisson: float = 0.4
     mesh_size: float = 1000.0
     solver: str = "sparse_direct"
+    raster_bounds: str = "fixed"  # "fixed" | "legacy"; see rasterize_boundary
     stats: dict = field(default_factory=dict, compare=False, repr=False)
 
     def to_dict(self) -> dict:
@@ -38,6 +43,7 @@ class FEMConfig:
             "poisson": self.poisson,
             "mesh_size": self.mesh_size,
             "solver": self.solver,
+            "raster_bounds": self.raster_bounds,
         }
 
 
@@ -103,23 +109,38 @@ def _interpolate_to_grid(
 
 
 def rasterize_boundary(
-    nodes: np.ndarray, values: np.ndarray, shape: tuple[int, int]
+    nodes: np.ndarray, values: np.ndarray, shape: tuple[int, int], bounds: str = "fixed"
 ) -> np.ndarray:
     """Write the boundary datum into a ``(H, W, 2)`` image, zero elsewhere.
 
     This is the operator ``R`` of the paper: the support of the result encodes
     the geometry of the contour and its values the Dirichlet data.
 
-    Note the index order of the original code, kept here: a boundary point
-    ``(x, y)`` is written to ``image[y, x]`` but bounds-checked against
-    ``x < H`` and ``y < W``.  For non-square frames that drops the few samples
-    whose coordinates fall between the two dimensions.
+    A boundary point is ``(x, y)`` = ``(column, row)`` and is written to
+    ``image[y, x]``.
+
+    ``bounds`` selects the range check:
+
+    ``"fixed"``
+        ``x < W`` and ``y < H``, which keeps every sample inside the frame.
+
+    ``"legacy"``
+        ``x < H`` and ``y < W``, the original code's check, with the two
+        dimensions swapped.  On a frame taller than it is wide this discards
+        every sample whose row exceeds the width: 25 of 100 on sequence B1 and
+        3-8 on B3, which is a third of the perturbation energy on B1.  It is
+        kept because the released checkpoints were trained on inputs built this
+        way, and evaluating them on corrected inputs would change their
+        distribution.  New training should use ``"fixed"``.
     """
     height, width = shape
+    if bounds not in ("fixed", "legacy"):
+        raise ValueError(f"bounds must be 'fixed' or 'legacy', got {bounds!r}")
+    x_limit, y_limit = (width, height) if bounds == "fixed" else (height, width)
+
     out = np.zeros((height, width, 2), dtype=np.float32)
-    coords = np.asarray(nodes).astype(int)
-    for k, (x, y) in enumerate(coords):
-        if 0 <= x < height and 0 <= y < width:
+    for k, (x, y) in enumerate(np.asarray(nodes).astype(int)):
+        if 0 <= x < x_limit and 0 <= y < y_limit:
             out[y, x, 0] = values[k, 0]
             out[y, x, 1] = values[k, 1]
     return out

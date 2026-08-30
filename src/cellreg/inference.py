@@ -30,7 +30,7 @@ def boundary_inputs(masks: np.ndarray, cfg: FEMConfig | None = None) -> np.ndarr
     out = np.zeros((len(masks) - 1, height, width, 2), dtype=np.float32)
     for t in range(len(masks) - 1):
         nodes, values = boundary_displacement(masks[t + 1], masks[t], cfg.n_points)
-        out[t] = rasterize_boundary(nodes, values, (height, width))
+        out[t] = rasterize_boundary(nodes, values, (height, width), cfg.raster_bounds)
     return out
 
 

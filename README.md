@@ -83,18 +83,22 @@ done
 
 ## On a GPU server
 
-Point the data and output roots at scratch space and let the device resolve
-itself:
+The full experiment plan runs from one script, pinned to one GPU and one CPU
+core so it cannot take over the machine:
 
 ```bash
-export CELLREG_DATA=/scratch/$USER/cellreg-data
-export CELLREG_RUNS=/scratch/$USER/cellreg-runs
 uv sync --extra nn
-bash scripts/reproduce.sh gpu
+rsync -av laptop:cellreg/data/raw/ data/raw/     # the repo carries no data
+SMOKE=1 bash scripts/run_server.sh core          # ~10 min, checks the chain
+GPU=0 bash scripts/run_server.sh                 # the real plan
 ```
 
-Nothing else changes: `--device auto` picks CUDA, then Apple MPS, then CPU, and
-every path in the project comes from `cellreg.paths`.
+It is resumable: each step is a named run and a finished one is skipped. At the
+end it writes `cellreg-results-<host>-<date>.tar.gz`, which unpacks at the
+repository root and lets every figure and table be rebuilt locally with no GPU.
+
+`docs/server-run.md` has the stages, the timings, the knobs and what differs
+from the published run.
 
 ## How results are stored
 
@@ -136,6 +140,7 @@ be. See `docs/legacy-map.md`.
 | `runtime` | cost of one registration → Table 6 |
 | `figures` | rebuild the manuscript figures |
 | `runs` | list or inspect runs |
+| `depth-profile` | how far into the nucleus a contour perturbation propagates |
 | `identify` | infer which architecture a checkpoint belongs to |
 
 `cellreg <command> --help` for options.
@@ -148,6 +153,8 @@ be. See `docs/legacy-map.md`.
   `docs/paper-todo-answers.md` is the shorter English version.
 - `docs/legacy-map.md` — where each old file went, which checkpoint is which, and
   the bugs found while porting.
+- `docs/server-run.md` — running the plan on a GPU server and bringing the
+  results back.
 - `CLAUDE.md` — the conventions that are easy to get wrong.
 
 ## Tests

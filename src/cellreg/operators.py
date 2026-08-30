@@ -30,6 +30,9 @@ class Operator:
     model: str | None = None
     checkpoint: Path | None = None
     run_id: str | None = None
+    #: how this model's inputs were rasterised during training; must match, or
+    #: the model is evaluated on a different input distribution than it saw.
+    raster_bounds: str = "fixed"
 
     def fields(
         self,
@@ -39,7 +42,12 @@ class Operator:
         device: str = "cpu",
         progress: bool = False,
     ) -> np.ndarray:
+        import dataclasses
+
         from .inference import sequence_fields
+
+        if cfg is not None and cfg.raster_bounds != self.raster_bounds:
+            cfg = dataclasses.replace(cfg, raster_bounds=self.raster_bounds)
 
         return sequence_fields(
             "fem" if self.kind == "fem" else self.model,
@@ -60,6 +68,7 @@ class Operator:
             "model": self.model,
             "checkpoint": str(self.checkpoint) if self.checkpoint else None,
             "run_id": self.run_id,
+            "raster_bounds": self.raster_bounds,
         }
 
 
@@ -67,7 +76,10 @@ FEM = Operator(name="fem", label="FEM", kind="fem")
 
 
 def resolve_operator(
-    spec: str, checkpoint: str | None = None, run_id: str | None = None
+    spec: str,
+    checkpoint: str | None = None,
+    run_id: str | None = None,
+    raster_bounds: str = "fixed",
 ) -> Operator:
     """Turn a command-line operator spec into an :class:`Operator`.
 
@@ -97,6 +109,8 @@ def resolve_operator(
     path: Path | None = None
     if run_id:
         record = runs.load_run(run_id)
+        # The run knows how it was trained; that always wins over the flag.
+        raster_bounds = record["config"].get("raster_bounds", raster_bounds)
         path = record["dir"] / "checkpoints" / "best.pth"
         if not path.exists():
             path = record["dir"] / "checkpoints" / "last.pth"
@@ -121,4 +135,5 @@ def resolve_operator(
         model=model,
         checkpoint=path,
         run_id=run_id,
+        raster_bounds=raster_bounds,
     )

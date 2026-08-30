@@ -44,6 +44,7 @@ class TrainConfig:
     num_workers: int = 0
     early_stopping_patience: int = 0  # 0 disables
     max_batches_per_epoch: int = 0  # 0 = all; >0 shortens an epoch for smoke runs
+    raster_bounds: str = "fixed"
     split_scheme: str = "random"
     split_seed: int = 0
     held_out: str | None = None
@@ -166,10 +167,20 @@ def train(
 
     needs_channel = spec.in_channels == 3
     train_set = PairDataset(
-        stores, split, "train", with_intensity_channel=needs_channel, with_images=gamma > 0
+        stores,
+        split,
+        "train",
+        with_intensity_channel=needs_channel,
+        with_images=gamma > 0,
+        raster_bounds=cfg.raster_bounds,
     )
     val_set = PairDataset(
-        stores, split, "val", with_intensity_channel=needs_channel, with_images=gamma > 0
+        stores,
+        split,
+        "val",
+        with_intensity_channel=needs_channel,
+        with_images=gamma > 0,
+        raster_bounds=cfg.raster_bounds,
     )
     train_loader = make_loader(train_set, cfg.batch_size, True, cfg.num_workers, cfg.seed)
     val_loader = make_loader(val_set, cfg.batch_size, False, cfg.num_workers, cfg.seed)
@@ -254,6 +265,7 @@ def train(
         "label": spec.label,
         "n_params": n_params,
         "gamma": gamma,
+        "raster_bounds": cfg.raster_bounds,
         "device": device,
         "epochs_run": epoch + 1,
         "best_epoch": best_epoch,

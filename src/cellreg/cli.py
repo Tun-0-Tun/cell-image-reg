@@ -17,6 +17,27 @@ from . import paths
 __all__ = ["main", "build_parser"]
 
 
+def _limit_threads() -> None:
+    """Honour OMP_NUM_THREADS inside torch as well as in BLAS.
+
+    The server driver pins the job to one core; torch keeps its own thread pool
+    that ignores the environment unless told, which would otherwise saturate the
+    machine during the CPU-bound FEM and evaluation steps.
+    """
+    import os
+
+    threads = os.environ.get("OMP_NUM_THREADS")
+    if not threads:
+        return
+    try:
+        import torch
+
+        torch.set_num_threads(int(threads))
+        torch.set_num_interop_threads(1)
+    except (ImportError, RuntimeError, ValueError):
+        pass
+
+
 # --------------------------------------------------------------------------
 # shared argument groups
 # --------------------------------------------------------------------------
@@ -32,6 +53,14 @@ def _add_fem_args(parser: argparse.ArgumentParser) -> None:
         choices=["sparse_direct", "dense_saddle"],
         help="sparse_direct is the default; dense_saddle reproduces the original",
     )
+    group.add_argument(
+        "--raster-bounds",
+        default="fixed",
+        choices=["fixed", "legacy"],
+        help="bounds check when rasterising the boundary datum; 'legacy' reproduces "
+        "the original swapped check, which drops a quarter of B1's samples. Use it "
+        "only to evaluate the imported legacy checkpoints.",
+    )
 
 
 def _fem_config(args):
@@ -43,6 +72,7 @@ def _fem_config(args):
         poisson=args.poisson,
         mesh_size=args.mesh_size,
         solver=args.fem_solver,
+        raster_bounds=args.raster_bounds,
     )
 
 
@@ -92,7 +122,10 @@ def _masks_arg(parser: argparse.ArgumentParser) -> None:
 def _resolve_operators(args):
     from .operators import resolve_operator
 
-    return [resolve_operator(spec, args.checkpoint, args.run_id) for spec in args.operators]
+    bounds = getattr(args, "raster_bounds", "fixed")
+    return [
+        resolve_operator(spec, args.checkpoint, args.run_id, bounds) for spec in args.operators
+    ]
 
 
 def _resolve_device(name: str) -> str:
@@ -221,6 +254,7 @@ def cmd_train(args) -> int:
         num_workers=args.num_workers,
         early_stopping_patience=args.patience,
         max_batches_per_epoch=args.max_batches_per_epoch,
+        raster_bounds=args.raster_bounds,
         split_scheme=args.split,
         split_seed=args.split_seed,
         held_out=args.held_out,
@@ -609,6 +643,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--num-workers", type=int, default=0)
     p.add_argument("--patience", type=int, default=0, help="early stopping; 0 disables")
     p.add_argument("--max-batches-per-epoch", type=int, default=0, help="shorten epochs for smoke runs")
+    p.add_argument(
+        "--raster-bounds", default="fixed", choices=["fixed", "legacy"],
+        help="'fixed' corrects the original swapped bounds check; use 'legacy' only to "
+        "reproduce the released checkpoints",
+    )
     p.add_argument("--split", default="random", choices=["random", "frame_disjoint", "loso"])
     p.add_argument("--split-seed", type=int, default=0)
     p.add_argument("--held-out", help="sequence to hold out (required for --split loso)")
@@ -725,6 +764,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    _limit_threads()
     parser = build_parser()
     args = parser.parse_args(argv)
     if not hasattr(args, "quiet"):
