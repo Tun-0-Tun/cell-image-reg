@@ -28,7 +28,13 @@ from .perturb import (
 )
 from .runs import Run
 
-__all__ = ["perturb_sequence", "severity_table", "robustness_table", "operator_difference"]
+__all__ = [
+    "perturb_sequence",
+    "severity_table",
+    "robustness_table",
+    "operator_difference",
+    "depth_profile",
+]
 
 
 def perturb_sequence(masks: np.ndarray, spec: PerturbationSpec) -> np.ndarray:
@@ -240,3 +246,82 @@ def operator_difference(
 
     order = {name: i for i, name in enumerate(PERTURBATION_ORDER)}
     return aggregated.sort_values("perturbation", key=lambda s: s.map(order)).reset_index(drop=True)
+
+
+# --------------------------------------------------------------------------
+# where in the nucleus the perturbation lands
+# --------------------------------------------------------------------------
+DEPTH_BINS = ((0, 3), (3, 6), (6, 12), (12, 24), (24, 48), (48, 10_000))
+
+
+def depth_profile(
+    operators: list[Operator],
+    sources: list[str] | None = None,
+    perturbations: list[str] | None = None,
+    cfg: FEMConfig | None = None,
+    device: str = "cpu",
+    prefer: str = "stored",
+    bins: tuple[tuple[int, int], ...] = DEPTH_BINS,
+    progress: bool = True,
+) -> pd.DataFrame:
+    """How far into the nucleus a perturbation of the contour propagates.
+
+    This separates the two candidate explanations of the robustness result.
+    A solution of an elliptic Dirichlet problem attenuates boundary data with
+    depth, so FEM's response must be a boundary layer that decays to nothing.
+    A response that were instead an artefact of rebuilding the mesh would be
+    spatially unstructured and present at every depth.
+
+    The learned operators mix information through global Fourier modes of the
+    whole frame and have no mechanism for depth-dependent attenuation, so the
+    comparison is a direct test of whether they inherit that property.
+
+    Returns one row per (operator, sequence, perturbation, depth bin) with the
+    mean end-point deviation there, measured inside the intersection of the
+    clean and perturbed nucleus.
+    """
+    from scipy import ndimage
+
+    cfg = cfg or FEMConfig()
+    seqs = sequences.resolve(sources)
+    names = perturbations or PERTURBATION_ORDER
+    records = []
+
+    for seq in seqs:
+        clean_masks = sequences.load_masks(seq.source)
+        baseline = {
+            op.name: op.fields(seq.source, masks=clean_masks, cfg=cfg, device=device)
+            for op in operators
+        }
+
+        for name in names:
+            spec = PERTURBATIONS[name]
+            stack, _ = perturbed_masks(seq.source, name, clean_masks, prefer=prefer)
+            interior = clean_masks[1:] & stack[1:]
+            depth = np.stack([ndimage.distance_transform_edt(f) for f in interior])
+
+            for operator in operators:
+                if progress:
+                    print(f"  {seq.sid} {spec.label:6s} {operator.name}", flush=True)
+                fields = operator.fields(seq.source, masks=stack, cfg=cfg, device=device)
+                deviation = np.linalg.norm(fields - baseline[operator.name], axis=-1)
+
+                for low, high in bins:
+                    where = interior & (depth >= low) & (depth < high)
+                    if where.sum() < 50:
+                        continue
+                    records.append(
+                        {
+                            "operator": operator.name,
+                            "label": operator.label,
+                            "sid": seq.sid,
+                            "perturbation": name,
+                            "perturbation_label": spec.label,
+                            "depth_min": low,
+                            "depth_max": high,
+                            "pixels": int(where.sum()),
+                            "deviation": float(deviation[where].mean()),
+                        }
+                    )
+
+    return pd.DataFrame.from_records(records)

@@ -432,6 +432,51 @@ def cmd_robustness(args) -> int:
     return 0
 
 
+def cmd_depth_profile(args) -> int:
+    from .eval_robustness import depth_profile
+    from .runs import Run
+
+    operators = _resolve_operators(args)
+    cfg = _fem_config(args)
+    device = _resolve_device(args.device)
+
+    run = Run.create(
+        "depth-profile",
+        name=args.name,
+        note=args.note,
+        overwrite=args.overwrite,
+        config={
+            "operators": [o.to_dict() for o in operators],
+            "sequences": list(args.sequences),
+            "perturbations": args.perturbations,
+            "masks": args.masks,
+            "fem": cfg.to_dict(),
+            "device": device,
+        },
+    )
+    try:
+        table = depth_profile(
+            operators,
+            args.sequences,
+            args.perturbations,
+            cfg=cfg,
+            device=device,
+            prefer=args.masks,
+            progress=not args.quiet,
+        )
+        run.save_table("depth_profile", table)
+        summary = table.pivot_table(
+            index=["perturbation_label", "depth_min"], columns="label", values="deviation"
+        )
+        print(summary.to_string(float_format=lambda v: f"{v:9.4f}"))
+        run.save_summary({"profile": json.loads(table.to_json(orient="records"))})
+        print(f"\nwritten to {run.dir}")
+    except Exception as error:
+        run.fail(f"{type(error).__name__}: {error}")
+        raise
+    return 0
+
+
 def cmd_runtime(args) -> int:
     from .eval_runtime import benchmark
     from .runs import Run
@@ -636,6 +681,17 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--compare", help="operator subtracted")
     _masks_arg(p)
     p.set_defaults(func=cmd_robustness)
+
+    p = sub.add_parser(
+        "depth-profile", help="how far into the nucleus a contour perturbation propagates"
+    )
+    _sequences_arg(p)
+    _operators_arg(p)
+    _add_fem_args(p)
+    _add_run_args(p)
+    p.add_argument("--perturbations", nargs="*")
+    _masks_arg(p)
+    p.set_defaults(func=cmd_depth_profile)
 
     p = sub.add_parser("runtime", help="cost of one registration")
     _operators_arg(p)
