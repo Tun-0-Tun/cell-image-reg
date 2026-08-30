@@ -119,7 +119,7 @@ def robustness_table(
     perturbations: list[str] | None = None,
     cfg: FEMConfig | None = None,
     device: str = "cpu",
-    inside_mask_only: bool = False,
+    region: str = "frame",
     prefer: str = "stored",
     run: Run | None = None,
     progress: bool = True,
@@ -127,8 +127,27 @@ def robustness_table(
     """Deviation of each operator's field under each perturbation.
 
     Columns: ``operator, label, sid, source, perturbation, mse, epe, jde``.
-    With ``inside_mask_only`` the averages are restricted to the nucleus of the
-    clean mask; the published numbers average over the whole frame.
+
+    ``region`` chooses where the averages are taken, and the choice decides the
+    answer:
+
+    ``"frame"``
+        The whole image, which is what the published numbers do.  The FEM field
+        is identically zero outside the nucleus while a spectral operator is
+        not, and a perturbation moves the domain boundary itself, so most of
+        the average comes from the annulus between the clean and perturbed
+        boundaries.  That measures *that the mask moved*, not how the interior
+        solution responded.
+
+    ``"clean_mask"``
+        Inside the clean nucleus.  Well posed only where the perturbation
+        expands the mask; under erosion the perturbed FEM field is zero on a
+        ring inside the clean mask, which inflates the FEM response.
+
+    ``"intersection"``
+        Inside both the clean and the perturbed nucleus.  Both fields solve the
+        same problem there, so this is the region where the comparison means
+        what it claims to mean.  Recommended.
     """
     seqs = sequences.resolve(sources)
     names = perturbations or PERTURBATION_ORDER
@@ -136,7 +155,6 @@ def robustness_table(
 
     for seq in seqs:
         clean_masks = sequences.load_masks(seq.source)
-        region = clean_masks[1:] if inside_mask_only else None
 
         baseline: dict[str, np.ndarray] = {}
         for operator in operators:
@@ -149,6 +167,16 @@ def robustness_table(
         for name in names:
             spec = PERTURBATIONS[name]
             stack, origin = perturbed_masks(seq.source, name, clean_masks, prefer=prefer)
+            # The field at index t is posed on the nucleus of frame t+1.
+            if region == "frame":
+                where = None
+            elif region == "clean_mask":
+                where = clean_masks[1:]
+            elif region == "intersection":
+                where = clean_masks[1:] & stack[1:]
+            else:
+                raise ValueError(f"unknown region {region!r}")
+
             for operator in operators:
                 if progress:
                     print(f"  {seq.sid} {spec.label:6s} {operator.name} ({origin})", flush=True)
@@ -157,7 +185,7 @@ def robustness_table(
                 except Exception as error:  # a perturbation can break contour tracing
                     print(f"    skipped: {type(error).__name__}: {error}")
                     continue
-                metrics = field_metrics(fields, baseline[operator.name], mask=region)
+                metrics = field_metrics(fields, baseline[operator.name], mask=where)
                 records.append(
                     {
                         "operator": operator.name,
@@ -168,6 +196,7 @@ def robustness_table(
                         "perturbation_label": spec.label,
                         "family": spec.family,
                         "masks": origin,
+                        "region": region,
                         **metrics,
                     }
                 )

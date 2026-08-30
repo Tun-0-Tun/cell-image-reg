@@ -389,7 +389,7 @@ def cmd_robustness(args) -> int:
             "operators": [o.to_dict() for o in operators],
             "sequences": list(args.sequences),
             "perturbations": args.perturbations,
-            "inside_mask_only": args.inside_mask_only,
+            "region": args.region,
             "masks": args.masks,
             "fem": cfg.to_dict(),
             "device": device,
@@ -402,7 +402,7 @@ def cmd_robustness(args) -> int:
             args.perturbations,
             cfg=cfg,
             device=device,
-            inside_mask_only=args.inside_mask_only,
+            region=args.region,
             prefer=args.masks,
             run=run,
             progress=not args.quiet,
@@ -625,7 +625,13 @@ def build_parser() -> argparse.ArgumentParser:
     _add_fem_args(p)
     _add_run_args(p)
     p.add_argument("--perturbations", nargs="*")
-    p.add_argument("--inside-mask-only", action="store_true", help="average inside the nucleus only")
+    p.add_argument(
+        "--region",
+        default="frame",
+        choices=["frame", "clean_mask", "intersection"],
+        help="where the field metrics are averaged; 'frame' reproduces the published "
+        "numbers, 'intersection' is the well-posed comparison",
+    )
     p.add_argument("--reference", default="fem", help="operator subtracted from")
     p.add_argument("--compare", help="operator subtracted")
     _masks_arg(p)
