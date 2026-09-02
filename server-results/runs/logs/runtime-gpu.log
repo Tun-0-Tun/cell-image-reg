@@ -1,0 +1,11 @@
+[64, 64, 64, 64, 64, 64]
+                                            operator                   label           device  preprocess_ms  solve_ms  solve_std_ms  batched_ms  total_ms                 note
+                                                 fem                     FEM     CPU (x86_64)           5.53    205.24          4.71         NaN    210.76 solver=sparse_direct
+                        fno_small@train-fno_small-s0             FNO (small) NVIDIA RTX A6000           5.53      5.83          0.01        5.67     11.35              batch=8
+                        fno_large@train-fno_large-s0             FNO (large) NVIDIA RTX A6000           5.53      4.25          0.00        3.99      9.77              batch=8
+    fno_intensity_small@train-fno_intensity_small-s0 FNO + intensity (small) NVIDIA RTX A6000           5.53      5.83          0.00        5.36     11.35              batch=8
+    fno_intensity_large@train-fno_intensity_large-s0 FNO + intensity (large) NVIDIA RTX A6000           5.53      5.89          0.01        5.37     11.42              batch=8
+fno_intensity_channel@train-fno_intensity_channel-s0 FNO + intensity channel NVIDIA RTX A6000           5.53      5.83          0.01        5.41     11.36              batch=8
+                                    uno@train-uno-s0                    U-NO NVIDIA RTX A6000           5.53     14.26          0.01       12.49     19.79              batch=8
+
+written to /home/a.pevtsov/cell-image-reg/runs/runtime-gpu

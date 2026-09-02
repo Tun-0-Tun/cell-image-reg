@@ -1,0 +1,19 @@
+model: fno_intensity_large
+epochs: 100
+batch_size: 16
+lr: 0.001
+optimizer: adam
+weight_decay: 0.0
+scheduler: none
+gamma: null
+seed: 2
+device: auto
+num_workers: 0
+early_stopping_patience: 15
+max_batches_per_epoch: 0
+raster_bounds: fixed
+split_scheme: random
+split_seed: 0
+held_out: null
+sequences:
+- all

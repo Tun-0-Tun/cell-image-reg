@@ -1,0 +1,15 @@
+sequences:
+- Series015
+- Series020-021
+- Series036
+- Series060
+fem:
+  n_points: 100
+  young: 100000.0
+  poisson: 0.4
+  mesh_size: 1000.0
+  solver: sparse_direct
+  raster_bounds: fixed
+stride: 1
+max_pairs: null
+dtype: float32

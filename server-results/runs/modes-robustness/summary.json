@@ -1,0 +1,812 @@
+{
+  "per_operator": [
+    {
+      "label": "FEM",
+      "perturbation_label": "N+1",
+      "mse": 0.0049718002,
+      "epe": 0.0038678665,
+      "jde": 0.0056945735
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "N+2",
+      "mse": 0.0075020581,
+      "epe": 0.0048050451,
+      "jde": 0.0064899618
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "N+3",
+      "mse": 0.0097604424,
+      "epe": 0.0055323703,
+      "jde": 0.0065131291
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "N-1",
+      "mse": 0.0054197198,
+      "epe": 0.0040211104,
+      "jde": 0.0058939207
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "N-2",
+      "mse": 0.0082742158,
+      "epe": 0.0051769975,
+      "jde": 0.006800211
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "N-3",
+      "mse": 0.0101032647,
+      "epe": 0.0057229447,
+      "jde": 0.0067682656
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "NL1",
+      "mse": 0.0060334732,
+      "epe": 0.0043489215,
+      "jde": 0.0054224748
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "NL2",
+      "mse": 0.0050048384,
+      "epe": 0.003988702,
+      "jde": 0.0044364085
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "NL3",
+      "mse": 0.0033486291,
+      "epe": 0.0030111198,
+      "jde": 0.002924023
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "T1",
+      "mse": 0.0056197804,
+      "epe": 0.0043594054,
+      "jde": 0.0050785589
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "T2",
+      "mse": 0.0042463518,
+      "epe": 0.0038351855,
+      "jde": 0.0048279574
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "T3",
+      "mse": 0.0243370628,
+      "epe": 0.0094471147,
+      "jde": 0.0087291241
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "T4",
+      "mse": 0.0184835054,
+      "epe": 0.0083488906,
+      "jde": 0.0081909086
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "N+1",
+      "mse": 0.0036418356,
+      "epe": 0.0235992642,
+      "jde": 0.0062561898
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "N+2",
+      "mse": 0.0061628269,
+      "epe": 0.0288926009,
+      "jde": 0.008178934
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "N+3",
+      "mse": 0.0081889774,
+      "epe": 0.032325842,
+      "jde": 0.0091998633
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "N-1",
+      "mse": 0.0035252976,
+      "epe": 0.0229605697,
+      "jde": 0.0061318401
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "N-2",
+      "mse": 0.0055073406,
+      "epe": 0.0279714596,
+      "jde": 0.00798677
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "N-3",
+      "mse": 0.0082149169,
+      "epe": 0.033511267,
+      "jde": 0.0090816987
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "NL1",
+      "mse": 0.0063221461,
+      "epe": 0.0322066112,
+      "jde": 0.007987552
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "NL2",
+      "mse": 0.0059907049,
+      "epe": 0.0300675482,
+      "jde": 0.006794598
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "NL3",
+      "mse": 0.0031677519,
+      "epe": 0.0228558006,
+      "jde": 0.0048938431
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "T1",
+      "mse": 0.0050164929,
+      "epe": 0.0292890677,
+      "jde": 0.0072022039
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "T2",
+      "mse": 0.0051679736,
+      "epe": 0.0291627697,
+      "jde": 0.0073238942
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "T3",
+      "mse": 0.0325703919,
+      "epe": 0.0690176571,
+      "jde": 0.0145682459
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "T4",
+      "mse": 0.0236057595,
+      "epe": 0.0604967084,
+      "jde": 0.0133103163
+    },
+    {
+      "label": "U-NO (16 modes)",
+      "perturbation_label": "N+1",
+      "mse": 0.0034113267,
+      "epe": 0.0203135782,
+      "jde": 0.0052586505
+    },
+    {
+      "label": "U-NO (16 modes)",
+      "perturbation_label": "N+2",
+      "mse": 0.0056566515,
+      "epe": 0.0242945524,
+      "jde": 0.0068448512
+    },
+    {
+      "label": "U-NO (16 modes)",
+      "perturbation_label": "N+3",
+      "mse": 0.0077869138,
+      "epe": 0.0271005346,
+      "jde": 0.0077507186
+    },
+    {
+      "label": "U-NO (16 modes)",
+      "perturbation_label": "N-1",
+      "mse": 0.0034593207,
+      "epe": 0.019638896,
+      "jde": 0.0052528857
+    },
+    {
+      "label": "U-NO (16 modes)",
+      "perturbation_label": "N-2",
+      "mse": 0.0055404271,
+      "epe": 0.0230404516,
+      "jde": 0.0067568992
+    },
+    {
+      "label": "U-NO (16 modes)",
+      "perturbation_label": "N-3",
+      "mse": 0.008015525,
+      "epe": 0.0266315001,
+      "jde": 0.0076677476
+    },
+    {
+      "label": "U-NO (16 modes)",
+      "perturbation_label": "NL1",
+      "mse": 0.0057782988,
+      "epe": 0.0271743042,
+      "jde": 0.0066800566
+    },
+    {
+      "label": "U-NO (16 modes)",
+      "perturbation_label": "NL2",
+      "mse": 0.0046171529,
+      "epe": 0.0247068587,
+      "jde": 0.0056564943
+    },
+    {
+      "label": "U-NO (16 modes)",
+      "perturbation_label": "NL3",
+      "mse": 0.0030989776,
+      "epe": 0.0197547381,
+      "jde": 0.0041982195
+    },
+    {
+      "label": "U-NO (16 modes)",
+      "perturbation_label": "T1",
+      "mse": 0.0046218405,
+      "epe": 0.0251139714,
+      "jde": 0.0060112804
+    },
+    {
+      "label": "U-NO (16 modes)",
+      "perturbation_label": "T2",
+      "mse": 0.0047959373,
+      "epe": 0.0252086525,
+      "jde": 0.0061472465
+    },
+    {
+      "label": "U-NO (16 modes)",
+      "perturbation_label": "T3",
+      "mse": 0.0325260782,
+      "epe": 0.0687552961,
+      "jde": 0.0134812592
+    },
+    {
+      "label": "U-NO (16 modes)",
+      "perturbation_label": "T4",
+      "mse": 0.024370034,
+      "epe": 0.0595948836,
+      "jde": 0.0122380083
+    },
+    {
+      "label": "U-NO (32 modes)",
+      "perturbation_label": "N+1",
+      "mse": 0.0033761649,
+      "epe": 0.0198759558,
+      "jde": 0.0071628791
+    },
+    {
+      "label": "U-NO (32 modes)",
+      "perturbation_label": "N+2",
+      "mse": 0.0060528351,
+      "epe": 0.025750977,
+      "jde": 0.0092709645
+    },
+    {
+      "label": "U-NO (32 modes)",
+      "perturbation_label": "N+3",
+      "mse": 0.0098939583,
+      "epe": 0.0333073037,
+      "jde": 0.0105766739
+    },
+    {
+      "label": "U-NO (32 modes)",
+      "perturbation_label": "N-1",
+      "mse": 0.0032633576,
+      "epe": 0.0188218551,
+      "jde": 0.0070063
+    },
+    {
+      "label": "U-NO (32 modes)",
+      "perturbation_label": "N-2",
+      "mse": 0.0051869858,
+      "epe": 0.0230299649,
+      "jde": 0.0088782982
+    },
+    {
+      "label": "U-NO (32 modes)",
+      "perturbation_label": "N-3",
+      "mse": 0.0080213438,
+      "epe": 0.0294366428,
+      "jde": 0.0101058053
+    },
+    {
+      "label": "U-NO (32 modes)",
+      "perturbation_label": "NL1",
+      "mse": 0.0071563835,
+      "epe": 0.0306920703,
+      "jde": 0.0092321516
+    },
+    {
+      "label": "U-NO (32 modes)",
+      "perturbation_label": "NL2",
+      "mse": 0.0050522495,
+      "epe": 0.0259888405,
+      "jde": 0.0076665918
+    },
+    {
+      "label": "U-NO (32 modes)",
+      "perturbation_label": "NL3",
+      "mse": 0.0029393157,
+      "epe": 0.0190728283,
+      "jde": 0.0056012615
+    },
+    {
+      "label": "U-NO (32 modes)",
+      "perturbation_label": "T1",
+      "mse": 0.0049877321,
+      "epe": 0.025704735,
+      "jde": 0.0082351244
+    },
+    {
+      "label": "U-NO (32 modes)",
+      "perturbation_label": "T2",
+      "mse": 0.0047404601,
+      "epe": 0.0255058119,
+      "jde": 0.0083286657
+    },
+    {
+      "label": "U-NO (32 modes)",
+      "perturbation_label": "T3",
+      "mse": 0.0369209957,
+      "epe": 0.0737003675,
+      "jde": 0.0168525291
+    },
+    {
+      "label": "U-NO (32 modes)",
+      "perturbation_label": "T4",
+      "mse": 0.0332822723,
+      "epe": 0.0629943516,
+      "jde": 0.0149945101
+    },
+    {
+      "label": "U-NO (32 modes, matched)",
+      "perturbation_label": "N+1",
+      "mse": 0.0041694919,
+      "epe": 0.0278701838,
+      "jde": 0.0079785178
+    },
+    {
+      "label": "U-NO (32 modes, matched)",
+      "perturbation_label": "N+2",
+      "mse": 0.0072288673,
+      "epe": 0.0353661389,
+      "jde": 0.0103378157
+    },
+    {
+      "label": "U-NO (32 modes, matched)",
+      "perturbation_label": "N+3",
+      "mse": 0.0111768477,
+      "epe": 0.0436349344,
+      "jde": 0.0119639157
+    },
+    {
+      "label": "U-NO (32 modes, matched)",
+      "perturbation_label": "N-1",
+      "mse": 0.0041726299,
+      "epe": 0.0268484568,
+      "jde": 0.0077176928
+    },
+    {
+      "label": "U-NO (32 modes, matched)",
+      "perturbation_label": "N-2",
+      "mse": 0.00640259,
+      "epe": 0.0329851308,
+      "jde": 0.0098406569
+    },
+    {
+      "label": "U-NO (32 modes, matched)",
+      "perturbation_label": "N-3",
+      "mse": 0.0092105893,
+      "epe": 0.0404011989,
+      "jde": 0.0112079096
+    },
+    {
+      "label": "U-NO (32 modes, matched)",
+      "perturbation_label": "NL1",
+      "mse": 0.008177896,
+      "epe": 0.0404292345,
+      "jde": 0.0105499791
+    },
+    {
+      "label": "U-NO (32 modes, matched)",
+      "perturbation_label": "NL2",
+      "mse": 0.0067594821,
+      "epe": 0.0373053281,
+      "jde": 0.0091773052
+    },
+    {
+      "label": "U-NO (32 modes, matched)",
+      "perturbation_label": "NL3",
+      "mse": 0.0034218613,
+      "epe": 0.0262364801,
+      "jde": 0.0065537723
+    },
+    {
+      "label": "U-NO (32 modes, matched)",
+      "perturbation_label": "T1",
+      "mse": 0.0061987978,
+      "epe": 0.0357167036,
+      "jde": 0.0094147086
+    },
+    {
+      "label": "U-NO (32 modes, matched)",
+      "perturbation_label": "T2",
+      "mse": 0.0062116223,
+      "epe": 0.0358201154,
+      "jde": 0.0095263783
+    },
+    {
+      "label": "U-NO (32 modes, matched)",
+      "perturbation_label": "T3",
+      "mse": 0.0356618483,
+      "epe": 0.0824457277,
+      "jde": 0.0182964948
+    },
+    {
+      "label": "U-NO (32 modes, matched)",
+      "perturbation_label": "T4",
+      "mse": 0.0262231966,
+      "epe": 0.0720524918,
+      "jde": 0.0166213198
+    },
+    {
+      "label": "U-NO (4 modes)",
+      "perturbation_label": "N+1",
+      "mse": 0.0092233162,
+      "epe": 0.0564726507,
+      "jde": 0.0034661783
+    },
+    {
+      "label": "U-NO (4 modes)",
+      "perturbation_label": "N+2",
+      "mse": 0.0105032997,
+      "epe": 0.0608792007,
+      "jde": 0.0036721775
+    },
+    {
+      "label": "U-NO (4 modes)",
+      "perturbation_label": "N+3",
+      "mse": 0.0122385462,
+      "epe": 0.0636339746,
+      "jde": 0.0039247088
+    },
+    {
+      "label": "U-NO (4 modes)",
+      "perturbation_label": "N-1",
+      "mse": 0.0076817698,
+      "epe": 0.0517663052,
+      "jde": 0.0031851927
+    },
+    {
+      "label": "U-NO (4 modes)",
+      "perturbation_label": "N-2",
+      "mse": 0.0088277132,
+      "epe": 0.0571428481,
+      "jde": 0.0034525907
+    },
+    {
+      "label": "U-NO (4 modes)",
+      "perturbation_label": "N-3",
+      "mse": 0.0104602231,
+      "epe": 0.0609899927,
+      "jde": 0.0036736482
+    },
+    {
+      "label": "U-NO (4 modes)",
+      "perturbation_label": "NL1",
+      "mse": 0.0137595935,
+      "epe": 0.0679743616,
+      "jde": 0.0042747266
+    },
+    {
+      "label": "U-NO (4 modes)",
+      "perturbation_label": "NL2",
+      "mse": 0.0135368631,
+      "epe": 0.0677080192,
+      "jde": 0.0041323309
+    },
+    {
+      "label": "U-NO (4 modes)",
+      "perturbation_label": "NL3",
+      "mse": 0.008145991,
+      "epe": 0.0541126514,
+      "jde": 0.0030337921
+    },
+    {
+      "label": "U-NO (4 modes)",
+      "perturbation_label": "T1",
+      "mse": 0.0115824612,
+      "epe": 0.0648015765,
+      "jde": 0.0039584516
+    },
+    {
+      "label": "U-NO (4 modes)",
+      "perturbation_label": "T2",
+      "mse": 0.012597832,
+      "epe": 0.0665504783,
+      "jde": 0.0039978567
+    },
+    {
+      "label": "U-NO (4 modes)",
+      "perturbation_label": "T3",
+      "mse": 0.0763770854,
+      "epe": 0.1567425728,
+      "jde": 0.0111465054
+    },
+    {
+      "label": "U-NO (4 modes)",
+      "perturbation_label": "T4",
+      "mse": 0.0621262495,
+      "epe": 0.1457056087,
+      "jde": 0.0100898703
+    },
+    {
+      "label": "U-NO (8 modes)",
+      "perturbation_label": "N+1",
+      "mse": 0.0035294813,
+      "epe": 0.0216930257,
+      "jde": 0.0039003276
+    },
+    {
+      "label": "U-NO (8 modes)",
+      "perturbation_label": "N+2",
+      "mse": 0.0063685333,
+      "epe": 0.0260124898,
+      "jde": 0.0052225431
+    },
+    {
+      "label": "U-NO (8 modes)",
+      "perturbation_label": "N+3",
+      "mse": 0.0091599433,
+      "epe": 0.0285477778,
+      "jde": 0.006183747
+    },
+    {
+      "label": "U-NO (8 modes)",
+      "perturbation_label": "N-1",
+      "mse": 0.0033143507,
+      "epe": 0.0209571891,
+      "jde": 0.003756722
+    },
+    {
+      "label": "U-NO (8 modes)",
+      "perturbation_label": "N-2",
+      "mse": 0.0064504573,
+      "epe": 0.026991548,
+      "jde": 0.0051570486
+    },
+    {
+      "label": "U-NO (8 modes)",
+      "perturbation_label": "N-3",
+      "mse": 0.009870586,
+      "epe": 0.0335928155,
+      "jde": 0.0061792998
+    },
+    {
+      "label": "U-NO (8 modes)",
+      "perturbation_label": "NL1",
+      "mse": 0.006594255,
+      "epe": 0.0286322054,
+      "jde": 0.0054908094
+    },
+    {
+      "label": "U-NO (8 modes)",
+      "perturbation_label": "NL2",
+      "mse": 0.0049934512,
+      "epe": 0.0262442436,
+      "jde": 0.0045309842
+    },
+    {
+      "label": "U-NO (8 modes)",
+      "perturbation_label": "NL3",
+      "mse": 0.0032816529,
+      "epe": 0.02126035,
+      "jde": 0.0032784824
+    },
+    {
+      "label": "U-NO (8 modes)",
+      "perturbation_label": "T1",
+      "mse": 0.0051614762,
+      "epe": 0.0268661012,
+      "jde": 0.0046963369
+    },
+    {
+      "label": "U-NO (8 modes)",
+      "perturbation_label": "T2",
+      "mse": 0.0054769591,
+      "epe": 0.0274956725,
+      "jde": 0.0047688528
+    },
+    {
+      "label": "U-NO (8 modes)",
+      "perturbation_label": "T3",
+      "mse": 0.0289452486,
+      "epe": 0.0646428335,
+      "jde": 0.0113786987
+    },
+    {
+      "label": "U-NO (8 modes)",
+      "perturbation_label": "T4",
+      "mse": 0.0215417184,
+      "epe": 0.058891423,
+      "jde": 0.0102983828
+    }
+  ],
+  "difference": [
+    {
+      "perturbation": "linear_diff_-3",
+      "perturbation_label": "N-3",
+      "family": "normal",
+      "mse_mean": 0.0018883478,
+      "mse_std": 0.0076708604,
+      "epe_mean": -0.0277883223,
+      "epe_std": 0.0057461878,
+      "jde_mean": -0.002313433,
+      "jde_std": 0.0020138503,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "linear_diff_-2",
+      "perturbation_label": "N-2",
+      "family": "normal",
+      "mse_mean": 0.0027668752,
+      "mse_std": 0.0072558342,
+      "epe_mean": -0.0227944621,
+      "epe_std": 0.0032515999,
+      "jde_mean": -0.001186559,
+      "jde_std": 0.0021696758,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "linear_diff_-1",
+      "perturbation_label": "N-1",
+      "family": "normal",
+      "mse_mean": 0.0018944221,
+      "mse_std": 0.0048655001,
+      "epe_mean": -0.0189394593,
+      "epe_std": 0.0028583008,
+      "jde_mean": -0.0002379194,
+      "jde_std": 0.0018390118,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "linear_diff_1",
+      "perturbation_label": "N+1",
+      "family": "normal",
+      "mse_mean": 0.0013299646,
+      "mse_std": 0.0038629933,
+      "epe_mean": -0.0197313977,
+      "epe_std": 0.0021159684,
+      "jde_mean": -0.0005616163,
+      "jde_std": 0.0015400259,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "linear_diff_2",
+      "perturbation_label": "N+2",
+      "family": "normal",
+      "mse_mean": 0.0013392312,
+      "mse_std": 0.0048696318,
+      "epe_mean": -0.0240875558,
+      "epe_std": 0.0013123004,
+      "jde_mean": -0.0016889722,
+      "jde_std": 0.0019160578,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "linear_diff_3",
+      "perturbation_label": "N+3",
+      "family": "normal",
+      "mse_mean": 0.001571465,
+      "mse_std": 0.0059001864,
+      "epe_mean": -0.0267934717,
+      "epe_std": 0.001034918,
+      "jde_mean": -0.0026867342,
+      "jde_std": 0.0020645132,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "trig_1",
+      "perturbation_label": "T1",
+      "family": "trigonometric",
+      "mse_mean": 0.0006032875,
+      "mse_std": 0.0038534787,
+      "epe_mean": -0.0249296623,
+      "epe_std": 0.0009119134,
+      "jde_mean": -0.002123645,
+      "jde_std": 0.0016051469,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "trig_2",
+      "perturbation_label": "T2",
+      "family": "trigonometric",
+      "mse_mean": -0.0009216219,
+      "mse_std": 0.0012155748,
+      "epe_mean": -0.0253275842,
+      "epe_std": 0.0022523257,
+      "jde_mean": -0.0024959368,
+      "jde_std": 0.0017560999,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "trig3",
+      "perturbation_label": "T3",
+      "family": "trigonometric",
+      "mse_mean": -0.008233329,
+      "mse_std": 0.024803863,
+      "epe_mean": -0.0595705424,
+      "epe_std": 0.0084575975,
+      "jde_mean": -0.0058391218,
+      "jde_std": 0.0041644178,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "trig4",
+      "perturbation_label": "T4",
+      "family": "trigonometric",
+      "mse_mean": -0.0051222541,
+      "mse_std": 0.0159949547,
+      "epe_mean": -0.0521478178,
+      "epe_std": 0.0044983034,
+      "jde_mean": -0.0051194077,
+      "jde_std": 0.0033984745,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "nonlinear1",
+      "perturbation_label": "NL1",
+      "family": "nonlinear",
+      "mse_mean": -0.0002886729,
+      "mse_std": 0.0023480084,
+      "epe_mean": -0.0278576897,
+      "epe_std": 0.0041535504,
+      "jde_mean": -0.0025650772,
+      "jde_std": 0.0017076262,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "nonlinear2",
+      "perturbation_label": "NL2",
+      "family": "nonlinear",
+      "mse_mean": -0.0009858665,
+      "mse_std": 0.0030022211,
+      "epe_mean": -0.0260788462,
+      "epe_std": 0.0068725505,
+      "jde_mean": -0.0023581895,
+      "jde_std": 0.0016633967,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "nonlinear3",
+      "perturbation_label": "NL3",
+      "family": "nonlinear",
+      "mse_mean": 0.0001808772,
+      "mse_std": 0.0032245859,
+      "epe_mean": -0.0198446807,
+      "epe_std": 0.005987985,
+      "jde_mean": -0.00196982,
+      "jde_std": 0.0015962126,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    }
+  ]
+}

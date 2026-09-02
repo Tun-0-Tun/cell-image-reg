@@ -1,0 +1,61 @@
+operators:
+- name: fem
+  label: FEM
+  kind: fem
+  model: null
+  checkpoint: null
+  run_id: null
+  raster_bounds: fixed
+- name: fno_small@train-fno_small-s0
+  label: FNO (small)
+  kind: model
+  model: fno_small
+  checkpoint: /home/a.pevtsov/cell-image-reg/runs/train-fno_small-s0/checkpoints/best.pth
+  run_id: train-fno_small-s0
+  raster_bounds: fixed
+- name: fno_large@train-fno_large-s0
+  label: FNO (large)
+  kind: model
+  model: fno_large
+  checkpoint: /home/a.pevtsov/cell-image-reg/runs/train-fno_large-s0/checkpoints/best.pth
+  run_id: train-fno_large-s0
+  raster_bounds: fixed
+- name: fno_intensity_small@train-fno_intensity_small-s0
+  label: FNO + intensity (small)
+  kind: model
+  model: fno_intensity_small
+  checkpoint: /home/a.pevtsov/cell-image-reg/runs/train-fno_intensity_small-s0/checkpoints/best.pth
+  run_id: train-fno_intensity_small-s0
+  raster_bounds: fixed
+- name: fno_intensity_large@train-fno_intensity_large-s0
+  label: FNO + intensity (large)
+  kind: model
+  model: fno_intensity_large
+  checkpoint: /home/a.pevtsov/cell-image-reg/runs/train-fno_intensity_large-s0/checkpoints/best.pth
+  run_id: train-fno_intensity_large-s0
+  raster_bounds: fixed
+- name: fno_intensity_channel@train-fno_intensity_channel-s0
+  label: FNO + intensity channel
+  kind: model
+  model: fno_intensity_channel
+  checkpoint: /home/a.pevtsov/cell-image-reg/runs/train-fno_intensity_channel-s0/checkpoints/best.pth
+  run_id: train-fno_intensity_channel-s0
+  raster_bounds: fixed
+- name: uno@train-uno-s0
+  label: U-NO
+  kind: model
+  model: uno
+  checkpoint: /home/a.pevtsov/cell-image-reg/runs/train-uno-s0/checkpoints/best.pth
+  run_id: train-uno-s0
+  raster_bounds: fixed
+source: Series015
+n_pairs: 20
+repeats: 5
+device: cuda
+fem:
+  n_points: 100
+  young: 100000.0
+  poisson: 0.4
+  mesh_size: 1000.0
+  solver: sparse_direct
+  raster_bounds: fixed

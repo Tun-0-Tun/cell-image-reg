@@ -1,0 +1,20 @@
+{
+  "model": "uno",
+  "label": "U-NO",
+  "n_params": 14401602,
+  "gamma": 0.0,
+  "raster_bounds": "fixed",
+  "device": "cuda",
+  "epochs_run": 100,
+  "best_epoch": 98,
+  "best_val_loss": 0.018607097798613487,
+  "train_seconds": 6002.43,
+  "split": {
+    "scheme": "loso",
+    "held_out": "Series020-021",
+    "train": 1908,
+    "val": 409,
+    "test": 435
+  },
+  "checkpoint": "checkpoints/best.pth"
+}

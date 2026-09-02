@@ -1,0 +1,82 @@
+{
+  "comparisons": [
+    {
+      "name_a": "uno@train-uno-s0",
+      "name_b": "fem",
+      "n": 4,
+      "mean_difference": -0.1131256918,
+      "ci_low": -0.4000610672,
+      "ci_high": 0.1546806585,
+      "p_value": 0.625,
+      "p_adjusted": 1.0,
+      "test": "wilcoxon",
+      "n_observations": 145,
+      "interpretation": "statistically comparable"
+    },
+    {
+      "name_a": "uno@train-uno-s0",
+      "name_b": "fno_intensity_channel@train-fno_intensity_channel-s0",
+      "n": 4,
+      "mean_difference": -0.2702163111,
+      "ci_low": -0.5116259038,
+      "ci_high": 0.0908023544,
+      "p_value": 0.25,
+      "p_adjusted": 1.0,
+      "test": "wilcoxon",
+      "n_observations": 145,
+      "interpretation": "statistically comparable"
+    },
+    {
+      "name_a": "uno@train-uno-s0",
+      "name_b": "fno_intensity_large@train-fno_intensity_large-s0",
+      "n": 4,
+      "mean_difference": -0.1547534103,
+      "ci_low": -0.4067233607,
+      "ci_high": -0.0187711876,
+      "p_value": 0.25,
+      "p_adjusted": 1.0,
+      "test": "wilcoxon",
+      "n_observations": 145,
+      "interpretation": "statistically comparable"
+    },
+    {
+      "name_a": "uno@train-uno-s0",
+      "name_b": "fno_intensity_small@train-fno_intensity_small-s0",
+      "n": 4,
+      "mean_difference": -0.0361136978,
+      "ci_low": -0.3736076335,
+      "ci_high": 0.1821259247,
+      "p_value": 1.0,
+      "p_adjusted": 1.0,
+      "test": "wilcoxon",
+      "n_observations": 145,
+      "interpretation": "statistically comparable"
+    },
+    {
+      "name_a": "uno@train-uno-s0",
+      "name_b": "fno_large@train-fno_large-s0",
+      "n": 4,
+      "mean_difference": -0.2884900404,
+      "ci_low": -0.6647442634,
+      "ci_high": 0.0626805677,
+      "p_value": 0.375,
+      "p_adjusted": 1.0,
+      "test": "wilcoxon",
+      "n_observations": 145,
+      "interpretation": "statistically comparable"
+    },
+    {
+      "name_a": "uno@train-uno-s0",
+      "name_b": "fno_small@train-fno_small-s0",
+      "n": 4,
+      "mean_difference": -0.0552407792,
+      "ci_low": -0.3690902229,
+      "ci_high": 0.1785881936,
+      "p_value": 1.0,
+      "p_adjusted": 1.0,
+      "test": "wilcoxon",
+      "n_observations": 145,
+      "interpretation": "statistically comparable"
+    }
+  ]
+}

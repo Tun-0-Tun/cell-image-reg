@@ -1,0 +1,326 @@
+{
+  "host": "sinope",
+  "created": "2026-09-02T04:57:45+00:00",
+  "runs": [
+    {
+      "run_id": "build-full",
+      "kind": "build-pairs",
+      "created": "2026-08-31T21:11:08+00:00",
+      "status": "done",
+      "headline": "2752 pairs",
+      "note": null
+    },
+    {
+      "run_id": "train-fno_small-s0",
+      "kind": "train",
+      "created": "2026-08-31T22:12:21+00:00",
+      "status": "done",
+      "headline": "fno_small val=0.044916",
+      "note": null
+    },
+    {
+      "run_id": "train-fno_large-s0",
+      "kind": "train",
+      "created": "2026-08-31T22:59:07+00:00",
+      "status": "done",
+      "headline": "fno_large val=0.035589",
+      "note": null
+    },
+    {
+      "run_id": "train-fno_intensity_small-s0",
+      "kind": "train",
+      "created": "2026-09-01T00:04:20+00:00",
+      "status": "done",
+      "headline": "fno_intensity_small val=0.045778",
+      "note": null
+    },
+    {
+      "run_id": "train-fno_intensity_large-s0",
+      "kind": "train",
+      "created": "2026-09-01T01:07:38+00:00",
+      "status": "done",
+      "headline": "fno_intensity_large val=0.031788",
+      "note": null
+    },
+    {
+      "run_id": "train-fno_intensity_channel-s0",
+      "kind": "train",
+      "created": "2026-09-01T02:10:41+00:00",
+      "status": "done",
+      "headline": "fno_intensity_channel val=0.032317",
+      "note": null
+    },
+    {
+      "run_id": "train-uno-s0",
+      "kind": "train",
+      "created": "2026-09-01T04:09:32+00:00",
+      "status": "done",
+      "headline": "uno val=0.021731",
+      "note": null
+    },
+    {
+      "run_id": "train-uno-s1",
+      "kind": "train",
+      "created": "2026-09-01T06:07:29+00:00",
+      "status": "done",
+      "headline": "uno val=0.022443",
+      "note": null
+    },
+    {
+      "run_id": "train-uno-s2",
+      "kind": "train",
+      "created": "2026-09-01T08:05:49+00:00",
+      "status": "done",
+      "headline": "uno val=0.022921",
+      "note": null
+    },
+    {
+      "run_id": "train-fno_intensity_large-s1",
+      "kind": "train",
+      "created": "2026-09-01T09:08:58+00:00",
+      "status": "done",
+      "headline": "fno_intensity_large val=0.030424",
+      "note": null
+    },
+    {
+      "run_id": "train-fno_intensity_large-s2",
+      "kind": "train",
+      "created": "2026-09-01T10:12:50+00:00",
+      "status": "done",
+      "headline": "fno_intensity_large val=0.032034",
+      "note": null
+    },
+    {
+      "run_id": "loso-uno-Series015",
+      "kind": "train",
+      "created": "2026-09-01T11:50:03+00:00",
+      "status": "done",
+      "headline": "uno val=0.0084357",
+      "note": null
+    },
+    {
+      "run_id": "loso-uno-Series020-021",
+      "kind": "train",
+      "created": "2026-09-01T13:30:12+00:00",
+      "status": "done",
+      "headline": "uno val=0.018607",
+      "note": null
+    },
+    {
+      "run_id": "loso-uno-Series036",
+      "kind": "train",
+      "created": "2026-09-01T15:14:58+00:00",
+      "status": "done",
+      "headline": "uno val=0.029285",
+      "note": null
+    },
+    {
+      "run_id": "loso-uno-Series060",
+      "kind": "train",
+      "created": "2026-09-01T17:14:08+00:00",
+      "status": "done",
+      "headline": "uno val=0.022128",
+      "note": null
+    },
+    {
+      "run_id": "train-uno-framedisjoint",
+      "kind": "train",
+      "created": "2026-09-01T18:30:11+00:00",
+      "status": "done",
+      "headline": "uno val=0.039208",
+      "note": null
+    },
+    {
+      "run_id": "train-uno_modes4-s0",
+      "kind": "train",
+      "created": "2026-09-01T20:28:41+00:00",
+      "status": "done",
+      "headline": "uno_modes4 val=0.12725",
+      "note": null
+    },
+    {
+      "run_id": "train-uno_modes8-s0",
+      "kind": "train",
+      "created": "2026-09-01T22:27:20+00:00",
+      "status": "done",
+      "headline": "uno_modes8 val=0.041244",
+      "note": null
+    },
+    {
+      "run_id": "train-uno_modes16-s0",
+      "kind": "train",
+      "created": "2026-09-02T00:25:27+00:00",
+      "status": "done",
+      "headline": "uno_modes16 val=0.024136",
+      "note": null
+    },
+    {
+      "run_id": "train-uno_modes32-s0",
+      "kind": "train",
+      "created": "2026-09-02T02:25:13+00:00",
+      "status": "done",
+      "headline": "uno_modes32 val=0.017937",
+      "note": null
+    },
+    {
+      "run_id": "train-uno_modes8_matched-s0",
+      "kind": "train",
+      "created": "2026-09-02T02:25:33+00:00",
+      "status": "failed",
+      "headline": "OutOfMemoryError: CUDA out of memory. Tried to allocate 2.89 GiB. GPU 0 has a to",
+      "note": null
+    },
+    {
+      "run_id": "train-uno_modes32_matched-s0",
+      "kind": "train",
+      "created": "2026-09-02T03:59:15+00:00",
+      "status": "done",
+      "headline": "uno_modes32_matched val=0.032763",
+      "note": null
+    },
+    {
+      "run_id": "table2",
+      "kind": "eval",
+      "created": "2026-09-02T04:00:17+00:00",
+      "status": "done",
+      "headline": "fem=4.88, fno_intensity_channel@train-fno_intensity_channel-s0=5.05, fno_intensity_large@train-fno_intensity_large-s0=4.94, fno_intensity_small@train-fno_intensity_small-s0=4.84, fno_large@train-fno_large-s0=5.00, fno_small@train-fno_small-s0=4.89, uno@train-uno-s0=4.72",
+      "note": null
+    },
+    {
+      "run_id": "stats-uno",
+      "kind": "stats",
+      "created": "2026-09-02T04:00:24+00:00",
+      "status": "done",
+      "headline": null,
+      "note": null
+    },
+    {
+      "run_id": "stats-uno-perframe",
+      "kind": "stats",
+      "created": "2026-09-02T04:00:30+00:00",
+      "status": "done",
+      "headline": null,
+      "note": null
+    },
+    {
+      "run_id": "stats-uno-I",
+      "kind": "stats",
+      "created": "2026-09-02T04:00:36+00:00",
+      "status": "done",
+      "headline": null,
+      "note": null
+    },
+    {
+      "run_id": "stats-uno-B",
+      "kind": "stats",
+      "created": "2026-09-02T04:00:42+00:00",
+      "status": "done",
+      "headline": null,
+      "note": null
+    },
+    {
+      "run_id": "stats-uno-L",
+      "kind": "stats",
+      "created": "2026-09-02T04:00:48+00:00",
+      "status": "done",
+      "headline": null,
+      "note": null
+    },
+    {
+      "run_id": "severity",
+      "kind": "severity",
+      "created": "2026-09-02T04:01:07+00:00",
+      "status": "done",
+      "headline": null,
+      "note": null
+    },
+    {
+      "run_id": "robustness-frame",
+      "kind": "robustness",
+      "created": "2026-09-02T04:14:25+00:00",
+      "status": "done",
+      "headline": null,
+      "note": null
+    },
+    {
+      "run_id": "robustness-intersection",
+      "kind": "robustness",
+      "created": "2026-09-02T04:27:44+00:00",
+      "status": "done",
+      "headline": null,
+      "note": null
+    },
+    {
+      "run_id": "depth-profile",
+      "kind": "depth-profile",
+      "created": "2026-09-02T04:33:21+00:00",
+      "status": "done",
+      "headline": null,
+      "note": null
+    },
+    {
+      "run_id": "runtime-gpu",
+      "kind": "runtime",
+      "created": "2026-09-02T04:33:56+00:00",
+      "status": "done",
+      "headline": null,
+      "note": null
+    },
+    {
+      "run_id": "modes-table2",
+      "kind": "eval",
+      "created": "2026-09-02T04:35:04+00:00",
+      "status": "done",
+      "headline": "fem=4.88, uno@train-uno-s0=4.72, uno_modes16@train-uno_modes16-s0=4.90, uno_modes32@train-uno_modes32-s0=4.88, uno_modes32_matched@train-uno_modes32_matched-s0=4.90, uno_modes4@train-uno_modes4-s0=4.69, uno_modes8@train-uno_modes8-s0=4.82",
+      "note": null
+    },
+    {
+      "run_id": "modes-depth",
+      "kind": "depth-profile",
+      "created": "2026-09-02T04:41:25+00:00",
+      "status": "done",
+      "headline": null,
+      "note": null
+    },
+    {
+      "run_id": "modes-robustness",
+      "kind": "robustness",
+      "created": "2026-09-02T04:56:34+00:00",
+      "status": "done",
+      "headline": null,
+      "note": null
+    },
+    {
+      "run_id": "eval-loso-uno-Series015",
+      "kind": "eval",
+      "created": "2026-09-02T04:56:52+00:00",
+      "status": "done",
+      "headline": "fem=8.70, uno@loso-uno-Series015=9.60",
+      "note": null
+    },
+    {
+      "run_id": "eval-loso-uno-Series020-021",
+      "kind": "eval",
+      "created": "2026-09-02T04:57:08+00:00",
+      "status": "done",
+      "headline": "fem=4.47, uno@loso-uno-Series020-021=4.87",
+      "note": null
+    },
+    {
+      "run_id": "eval-loso-uno-Series036",
+      "kind": "eval",
+      "created": "2026-09-02T04:57:26+00:00",
+      "status": "done",
+      "headline": "fem=3.42, uno@loso-uno-Series036=3.73",
+      "note": null
+    },
+    {
+      "run_id": "eval-loso-uno-Series060",
+      "kind": "eval",
+      "created": "2026-09-02T04:57:44+00:00",
+      "status": "done",
+      "headline": "fem=2.95, uno@loso-uno-Series060=3.14",
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "Series015": {
+    "n_pairs": 861,
+    "mesh_nodes_mean": 917.7212543554007,
+    "path": "/home/a.pevtsov/cell-image-reg/data/derived/pairs/Series015"
+  },
+  "Series020-021": {
+    "n_pairs": 435,
+    "mesh_nodes_mean": 860.5264367816092,
+    "path": "/home/a.pevtsov/cell-image-reg/data/derived/pairs/Series020-021"
+  },
+  "Series036": {
+    "n_pairs": 861,
+    "mesh_nodes_mean": 962.8710801393728,
+    "path": "/home/a.pevtsov/cell-image-reg/data/derived/pairs/Series036"
+  },
+  "Series060": {
+    "n_pairs": 595,
+    "mesh_nodes_mean": 962.6235294117647,
+    "path": "/home/a.pevtsov/cell-image-reg/data/derived/pairs/Series060"
+  }
+}

@@ -1,0 +1,24 @@
+/home/a.pevtsov/cell-image-reg/src/cellreg/data/torch_dataset.py:97: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  "target": torch.from_numpy(np.ascontiguousarray(store.targets[k])).float().permute(2, 0, 1),
+split random: {'train': 1924, 'val': 412, 'test': 416}
+[64, 64, 64, 64, 64, 64]
+{
+  "model": "uno_modes8",
+  "label": "U-NO (8 modes)",
+  "n_params": 1709634,
+  "gamma": 0.0,
+  "raster_bounds": "fixed",
+  "device": "cuda",
+  "epochs_run": 100,
+  "best_epoch": 95,
+  "best_val_loss": 0.04124366196578946,
+  "train_seconds": 7111.37,
+  "split": {
+    "scheme": "random",
+    "held_out": null,
+    "train": 1924,
+    "val": 412,
+    "test": 416
+  },
+  "checkpoint": "checkpoints/best.pth"
+}

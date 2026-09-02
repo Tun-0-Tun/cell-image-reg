@@ -1,0 +1,20 @@
+{
+  "model": "uno_modes32",
+  "label": "U-NO (32 modes)",
+  "n_params": 25417026,
+  "gamma": 0.0,
+  "raster_bounds": "fixed",
+  "device": "cuda",
+  "epochs_run": 100,
+  "best_epoch": 99,
+  "best_val_loss": 0.01793677380693884,
+  "train_seconds": 7179.93,
+  "split": {
+    "scheme": "random",
+    "held_out": null,
+    "train": 1924,
+    "val": 412,
+    "test": 416
+  },
+  "checkpoint": "checkpoints/best.pth"
+}

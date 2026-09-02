@@ -1,0 +1,63 @@
+operators:
+- name: fem
+  label: FEM
+  kind: fem
+  model: null
+  checkpoint: null
+  run_id: null
+  raster_bounds: fixed
+- name: uno_modes4@train-uno_modes4-s0
+  label: U-NO (4 modes)
+  kind: model
+  model: uno_modes4
+  checkpoint: /home/a.pevtsov/cell-image-reg/runs/train-uno_modes4-s0/checkpoints/best.pth
+  run_id: train-uno_modes4-s0
+  raster_bounds: fixed
+- name: uno_modes8@train-uno_modes8-s0
+  label: U-NO (8 modes)
+  kind: model
+  model: uno_modes8
+  checkpoint: /home/a.pevtsov/cell-image-reg/runs/train-uno_modes8-s0/checkpoints/best.pth
+  run_id: train-uno_modes8-s0
+  raster_bounds: fixed
+- name: uno_modes16@train-uno_modes16-s0
+  label: U-NO (16 modes)
+  kind: model
+  model: uno_modes16
+  checkpoint: /home/a.pevtsov/cell-image-reg/runs/train-uno_modes16-s0/checkpoints/best.pth
+  run_id: train-uno_modes16-s0
+  raster_bounds: fixed
+- name: uno@train-uno-s0
+  label: U-NO
+  kind: model
+  model: uno
+  checkpoint: /home/a.pevtsov/cell-image-reg/runs/train-uno-s0/checkpoints/best.pth
+  run_id: train-uno-s0
+  raster_bounds: fixed
+- name: uno_modes32@train-uno_modes32-s0
+  label: U-NO (32 modes)
+  kind: model
+  model: uno_modes32
+  checkpoint: /home/a.pevtsov/cell-image-reg/runs/train-uno_modes32-s0/checkpoints/best.pth
+  run_id: train-uno_modes32-s0
+  raster_bounds: fixed
+- name: uno_modes32_matched@train-uno_modes32_matched-s0
+  label: U-NO (32 modes, matched)
+  kind: model
+  model: uno_modes32_matched
+  checkpoint: /home/a.pevtsov/cell-image-reg/runs/train-uno_modes32_matched-s0/checkpoints/best.pth
+  run_id: train-uno_modes32_matched-s0
+  raster_bounds: fixed
+sequences:
+- all
+perturbations: null
+region: intersection
+masks: stored_only
+fem:
+  n_points: 100
+  young: 100000.0
+  poisson: 0.4
+  mesh_size: 1000.0
+  solver: sparse_direct
+  raster_bounds: fixed
+device: cuda

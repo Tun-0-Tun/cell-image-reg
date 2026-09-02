@@ -1,0 +1,365 @@
+operator,label,sid,source,perturbation,perturbation_label,family,masks,region,mse,epe,jde
+fem,FEM,B1,Series015,linear_diff_-3,N-3,normal,stored,intersection,0.03409406915307045,0.01737957075238228,0.01553069707006216
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B1,Series015,linear_diff_-3,N-3,normal,stored,intersection,0.014849620871245861,0.05897287651896477,0.006430206820368767
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B1,Series015,linear_diff_-3,N-3,normal,stored,intersection,0.024968769401311874,0.04324883967638016,0.012951272539794445
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B1,Series015,linear_diff_-3,N-3,normal,stored,intersection,0.021676426753401756,0.033109039068222046,0.014613265171647072
+uno@train-uno-s0,U-NO,B1,Series015,linear_diff_-3,N-3,normal,stored,intersection,0.020893244072794914,0.04318033158779144,0.016960283741354942
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B1,Series015,linear_diff_-3,N-3,normal,stored,intersection,0.0215874332934618,0.039455875754356384,0.01787320151925087
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B1,Series015,linear_diff_-3,N-3,normal,stored,intersection,0.02389201894402504,0.0567125529050827,0.02079843543469906
+fem,FEM,B1,Series015,linear_diff_-2,N-2,normal,stored,intersection,0.026899639517068863,0.01521847490221262,0.015592320822179317
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B1,Series015,linear_diff_-2,N-2,normal,stored,intersection,0.011451681144535542,0.05530522018671036,0.005868508946150541
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B1,Series015,linear_diff_-2,N-2,normal,stored,intersection,0.01625964045524597,0.03522111847996712,0.01064651645720005
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B1,Series015,linear_diff_-2,N-2,normal,stored,intersection,0.013630423694849014,0.02756538614630699,0.012730595655739307
+uno@train-uno-s0,U-NO,B1,Series015,linear_diff_-2,N-2,normal,stored,intersection,0.013304760679602623,0.03580881282687187,0.014654083177447319
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B1,Series015,linear_diff_-2,N-2,normal,stored,intersection,0.013458982110023499,0.02961266040802002,0.015700381249189377
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B1,Series015,linear_diff_-2,N-2,normal,stored,intersection,0.01665075309574604,0.046267054975032806,0.018083883449435234
+fem,FEM,B1,Series015,linear_diff_-1,N-1,normal,stored,intersection,0.01666565239429474,0.011377779766917229,0.012903534807264805
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B1,Series015,linear_diff_-1,N-1,normal,stored,intersection,0.0121459336951375,0.054554883390665054,0.005587353371083736
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B1,Series015,linear_diff_-1,N-1,normal,stored,intersection,0.007851729169487953,0.025952579453587532,0.007349176332354546
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B1,Series015,linear_diff_-1,N-1,normal,stored,intersection,0.0073885987512767315,0.021951086819171906,0.009558835066854954
+uno@train-uno-s0,U-NO,B1,Series015,linear_diff_-1,N-1,normal,stored,intersection,0.00750224431976676,0.02783948741853237,0.010898898355662823
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B1,Series015,linear_diff_-1,N-1,normal,stored,intersection,0.00743889668956399,0.02267756685614586,0.01216350682079792
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B1,Series015,linear_diff_-1,N-1,normal,stored,intersection,0.010350453667342663,0.03700491040945053,0.013864045031368732
+fem,FEM,B1,Series015,linear_diff_1,N+1,normal,stored,intersection,0.015066180378198624,0.010889041237533092,0.012298889458179474
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B1,Series015,linear_diff_1,N+1,normal,stored,intersection,0.014734101481735706,0.06023096293210983,0.006232579704374075
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B1,Series015,linear_diff_1,N+1,normal,stored,intersection,0.008319184184074402,0.02712038718163967,0.007615298964083195
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B1,Series015,linear_diff_1,N+1,normal,stored,intersection,0.007215771358460188,0.022700410336256027,0.009635202586650848
+uno@train-uno-s0,U-NO,B1,Series015,linear_diff_1,N+1,normal,stored,intersection,0.007967973127961159,0.02943337894976139,0.011246376670897007
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B1,Series015,linear_diff_1,N+1,normal,stored,intersection,0.007604808546602726,0.024454627186059952,0.012456405907869339
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B1,Series015,linear_diff_1,N+1,normal,stored,intersection,0.009942262433469296,0.037757549434900284,0.014100044034421444
+fem,FEM,B1,Series015,linear_diff_2,N+2,normal,stored,intersection,0.02414805442094803,0.014023338444530964,0.014591502957046032
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B1,Series015,linear_diff_2,N+2,normal,stored,intersection,0.01664491556584835,0.06463585793972015,0.006759816315025091
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B1,Series015,linear_diff_2,N+2,normal,stored,intersection,0.01690017245709896,0.03540576249361038,0.010919523425400257
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B1,Series015,linear_diff_2,N+2,normal,stored,intersection,0.013676423579454422,0.028999462723731995,0.012839547358453274
+uno@train-uno-s0,U-NO,B1,Series015,linear_diff_2,N+2,normal,stored,intersection,0.015553734265267849,0.03839344158768654,0.015090417116880417
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B1,Series015,linear_diff_2,N+2,normal,stored,intersection,0.015286190435290337,0.03241699934005737,0.01617228053510189
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B1,Series015,linear_diff_2,N+2,normal,stored,intersection,0.018206341192126274,0.04796769842505455,0.01857774890959263
+fem,FEM,B1,Series015,linear_diff_3,N+3,normal,stored,intersection,0.032544173300266266,0.016502797603607178,0.014786210842430592
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B1,Series015,linear_diff_3,N+3,normal,stored,intersection,0.020055480301380157,0.06765194982290268,0.0073130251839756966
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B1,Series015,linear_diff_3,N+3,normal,stored,intersection,0.025522056967020035,0.040243878960609436,0.013112283311784267
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B1,Series015,linear_diff_3,N+3,normal,stored,intersection,0.02075926773250103,0.03440403193235397,0.014676153659820557
+uno@train-uno-s0,U-NO,B1,Series015,linear_diff_3,N+3,normal,stored,intersection,0.022235790267586708,0.04439588263630867,0.01711369678378105
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B1,Series015,linear_diff_3,N+3,normal,stored,intersection,0.022606367245316505,0.039778366684913635,0.018080558627843857
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B1,Series015,linear_diff_3,N+3,normal,stored,intersection,0.026994729414582253,0.05576974153518677,0.020986303687095642
+fem,FEM,B1,Series015,trig_1,T1,trigonometric,stored,intersection,0.017412280663847923,0.01256534829735756,0.011180936358869076
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B1,Series015,trig_1,T1,trigonometric,stored,intersection,0.02035755291581154,0.07504919171333313,0.007519045379012823
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B1,Series015,trig_1,T1,trigonometric,stored,intersection,0.012338965199887753,0.03503189608454704,0.009263046085834503
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B1,Series015,trig_1,T1,trigonometric,stored,intersection,0.009900730103254318,0.02959199622273445,0.010922685265541077
+uno@train-uno-s0,U-NO,B1,Series015,trig_1,T1,trigonometric,stored,intersection,0.01108460407704115,0.037433646619319916,0.012717129662632942
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B1,Series015,trig_1,T1,trigonometric,stored,intersection,0.010631975717842579,0.031751878559589386,0.01398753933608532
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B1,Series015,trig_1,T1,trigonometric,stored,intersection,0.014293763786554337,0.04825623705983162,0.016396671533584595
+fem,FEM,B1,Series015,trig_2,T2,trigonometric,stored,intersection,0.012259838171303272,0.010665256530046463,0.01001952588558197
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B1,Series015,trig_2,T2,trigonometric,stored,intersection,0.022634832188487053,0.0769057348370552,0.007512837648391724
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B1,Series015,trig_2,T2,trigonometric,stored,intersection,0.013456391170620918,0.03813114017248154,0.009369613602757454
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B1,Series015,trig_2,T2,trigonometric,stored,intersection,0.010196157731115818,0.029647137969732285,0.01083117350935936
+uno@train-uno-s0,U-NO,B1,Series015,trig_2,T2,trigonometric,stored,intersection,0.01160604227334261,0.037675641477108,0.012652626261115074
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B1,Series015,trig_2,T2,trigonometric,stored,intersection,0.010673861019313335,0.03199264034628868,0.013678603805601597
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B1,Series015,trig_2,T2,trigonometric,stored,intersection,0.015017036348581314,0.049806009978055954,0.016428008675575256
+fem,FEM,B1,Series015,trig3,T3,trigonometric,stored,intersection,0.07072510570287704,0.026845688000321388,0.018315818160772324
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B1,Series015,trig3,T3,trigonometric,stored,intersection,0.10408397018909454,0.16083069145679474,0.016611801460385323
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B1,Series015,trig3,T3,trigonometric,stored,intersection,0.06276195496320724,0.08421079069375992,0.019405458122491837
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B1,Series015,trig3,T3,trigonometric,stored,intersection,0.046509742736816406,0.07107533514499664,0.019603917375206947
+uno@train-uno-s0,U-NO,B1,Series015,trig3,T3,trigonometric,stored,intersection,0.05685405433177948,0.0841904878616333,0.02235054038465023
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B1,Series015,trig3,T3,trigonometric,stored,intersection,0.05064805597066879,0.07585876435041428,0.02347497269511223
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B1,Series015,trig3,T3,trigonometric,stored,intersection,0.06445172429084778,0.09867142140865326,0.027293208986520767
+fem,FEM,B1,Series015,trig4,T4,trigonometric,stored,intersection,0.05370998755097389,0.023288268595933914,0.017219677567481995
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B1,Series015,trig4,T4,trigonometric,stored,intersection,0.0932578593492508,0.15641257166862488,0.015378848649561405
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B1,Series015,trig4,T4,trigonometric,stored,intersection,0.04340110719203949,0.07096080482006073,0.01739467680454254
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B1,Series015,trig4,T4,trigonometric,stored,intersection,0.03640832006931305,0.06038859114050865,0.01811383105814457
+uno@train-uno-s0,U-NO,B1,Series015,trig4,T4,trigonometric,stored,intersection,0.042435407638549805,0.07166384905576706,0.020832477137446404
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B1,Series015,trig4,T4,trigonometric,stored,intersection,0.03741668537259102,0.06422404944896698,0.02163573168218136
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B1,Series015,trig4,T4,trigonometric,stored,intersection,0.04237046465277672,0.08188780397176743,0.025013627484440804
+fem,FEM,B1,Series015,nonlinear1,NL1,nonlinear,stored,intersection,0.018958350643515587,0.012608333490788937,0.01219070516526699
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B1,Series015,nonlinear1,NL1,nonlinear,stored,intersection,0.02662401832640171,0.0826764851808548,0.008378744125366211
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B1,Series015,nonlinear1,NL1,nonlinear,stored,intersection,0.017657846212387085,0.043045029044151306,0.011686891317367554
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B1,Series015,nonlinear1,NL1,nonlinear,stored,intersection,0.014301409013569355,0.03694084659218788,0.012852239422500134
+uno@train-uno-s0,U-NO,B1,Series015,nonlinear1,NL1,nonlinear,stored,intersection,0.01578305847942829,0.0461813248693943,0.015212895348668098
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B1,Series015,nonlinear1,NL1,nonlinear,stored,intersection,0.016810253262519836,0.04553596302866936,0.016985967755317688
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B1,Series015,nonlinear1,NL1,nonlinear,stored,intersection,0.021863525733351707,0.06326384097337723,0.019915740936994553
+fem,FEM,B1,Series015,nonlinear2,NL2,nonlinear,stored,intersection,0.015545595437288284,0.011440787464380264,0.010414792224764824
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B1,Series015,nonlinear2,NL2,nonlinear,stored,intersection,0.025885585695505142,0.0800274983048439,0.007958801463246346
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B1,Series015,nonlinear2,NL2,nonlinear,stored,intersection,0.0127264941111207,0.0358547605574131,0.009324094280600548
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B1,Series015,nonlinear2,NL2,nonlinear,stored,intersection,0.010224915109574795,0.030041465535759926,0.010661880485713482
+uno@train-uno-s0,U-NO,B1,Series015,nonlinear2,NL2,nonlinear,stored,intersection,0.013189173303544521,0.040363769978284836,0.012863420881330967
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B1,Series015,nonlinear2,NL2,nonlinear,stored,intersection,0.011484037153422832,0.034188948571681976,0.013579552993178368
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B1,Series015,nonlinear2,NL2,nonlinear,stored,intersection,0.015091583132743835,0.05061456933617592,0.016415569931268692
+fem,FEM,B1,Series015,nonlinear3,NL3,nonlinear,stored,intersection,0.011194104328751564,0.009695946238934994,0.006196615751832724
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B1,Series015,nonlinear3,NL3,nonlinear,stored,intersection,0.009794127196073532,0.04629560932517052,0.004416732583194971
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B1,Series015,nonlinear3,NL3,nonlinear,stored,intersection,0.006667799316346645,0.0223684161901474,0.005188394337892532
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B1,Series015,nonlinear3,NL3,nonlinear,stored,intersection,0.006009628530591726,0.01880466379225254,0.006019548047333956
+uno@train-uno-s0,U-NO,B1,Series015,nonlinear3,NL3,nonlinear,stored,intersection,0.006243827752768993,0.023012874647974968,0.006751989480108023
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B1,Series015,nonlinear3,NL3,nonlinear,stored,intersection,0.006151234731078148,0.01971348747611046,0.007624414749443531
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B1,Series015,nonlinear3,NL3,nonlinear,stored,intersection,0.006798986345529556,0.02937263809144497,0.009181941859424114
+fem,FEM,B2,Series020-021,linear_diff_-3,N-3,normal,stored,intersection,0.0028505849186331034,0.003231627866625786,0.0026155728846788406
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B2,Series020-021,linear_diff_-3,N-3,normal,stored,intersection,0.002328762086108327,0.03491778299212456,0.0005931253544986248
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B2,Series020-021,linear_diff_-3,N-3,normal,stored,intersection,0.0012617406900972128,0.01667732186615467,0.0008693957352079451
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B2,Series020-021,linear_diff_-3,N-3,normal,stored,intersection,0.002244120929390192,0.021576689556241035,0.0015657533658668399
+uno@train-uno-s0,U-NO,B2,Series020-021,linear_diff_-3,N-3,normal,stored,intersection,0.0031871888786554337,0.02943018451333046,0.002505261218175292
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B2,Series020-021,linear_diff_-3,N-3,normal,stored,intersection,0.0026691104285418987,0.02344813570380211,0.0029976454097777605
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B2,Series020-021,linear_diff_-3,N-3,normal,stored,intersection,0.0029106815345585346,0.0325801856815815,0.002906951354816556
+fem,FEM,B2,Series020-021,linear_diff_-2,N-2,normal,stored,intersection,0.0028079163748770952,0.0032104086130857468,0.0025724254082888365
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B2,Series020-021,linear_diff_-2,N-2,normal,stored,intersection,0.002065765205770731,0.03248345106840134,0.0005481244879774749
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B2,Series020-021,linear_diff_-2,N-2,normal,stored,intersection,0.0009776079095900059,0.01508977822959423,0.0007672799983993173
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B2,Series020-021,linear_diff_-2,N-2,normal,stored,intersection,0.0018875133246183395,0.02047313190996647,0.0013694537337869406
+uno@train-uno-s0,U-NO,B2,Series020-021,linear_diff_-2,N-2,normal,stored,intersection,0.002639913931488991,0.027387909591197968,0.002144683850929141
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B2,Series020-021,linear_diff_-2,N-2,normal,stored,intersection,0.002048882655799389,0.01996074989438057,0.0025457325391471386
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B2,Series020-021,linear_diff_-2,N-2,normal,stored,intersection,0.002068143105134368,0.027768032625317574,0.0024750351440161467
+fem,FEM,B2,Series020-021,linear_diff_-1,N-1,normal,stored,intersection,0.001930273836478591,0.0025319713167846203,0.00223926012404263
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B2,Series020-021,linear_diff_-1,N-1,normal,stored,intersection,0.0018735856283456087,0.030661355704069138,0.000541026471182704
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B2,Series020-021,linear_diff_-1,N-1,normal,stored,intersection,0.000821723195258528,0.01339651644229889,0.0006505763158202171
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B2,Series020-021,linear_diff_-1,N-1,normal,stored,intersection,0.0015262070810422301,0.01819874532520771,0.0011103324359282851
+uno@train-uno-s0,U-NO,B2,Series020-021,linear_diff_-1,N-1,normal,stored,intersection,0.0019108385313302279,0.023269327357411385,0.0017102176789194345
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B2,Series020-021,linear_diff_-1,N-1,normal,stored,intersection,0.001520942198112607,0.01734153926372528,0.002012574812397361
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B2,Series020-021,linear_diff_-1,N-1,normal,stored,intersection,0.001505545456893742,0.023790743201971054,0.002002122113481164
+fem,FEM,B2,Series020-021,linear_diff_1,N+1,normal,stored,intersection,0.0019459131872281432,0.0025414875708520412,0.0022480988409370184
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B2,Series020-021,linear_diff_1,N+1,normal,stored,intersection,0.0020361256320029497,0.03250548616051674,0.0005757144535891712
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B2,Series020-021,linear_diff_1,N+1,normal,stored,intersection,0.0008124730666168034,0.01345934346318245,0.0006850415375083685
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B2,Series020-021,linear_diff_1,N+1,normal,stored,intersection,0.0015754816122353077,0.01908113993704319,0.00117179611697793
+uno@train-uno-s0,U-NO,B2,Series020-021,linear_diff_1,N+1,normal,stored,intersection,0.0020251700188964605,0.02431686967611313,0.0017911427421495318
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B2,Series020-021,linear_diff_1,N+1,normal,stored,intersection,0.0016799387522041798,0.018146520480513573,0.002161129843443632
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B2,Series020-021,linear_diff_1,N+1,normal,stored,intersection,0.0015556828584522009,0.024712050333619118,0.002094600349664688
+fem,FEM,B2,Series020-021,linear_diff_2,N+2,normal,stored,intersection,0.0024576298892498016,0.002942293183878064,0.0025893619749695063
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B2,Series020-021,linear_diff_2,N+2,normal,stored,intersection,0.0022220152895897627,0.03368844836950302,0.0005546729662455618
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B2,Series020-021,linear_diff_2,N+2,normal,stored,intersection,0.0010407782392576337,0.015355135314166546,0.0008098176913335919
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B2,Series020-021,linear_diff_2,N+2,normal,stored,intersection,0.001967156771570444,0.02102653868496418,0.0014181468868628144
+uno@train-uno-s0,U-NO,B2,Series020-021,linear_diff_2,N+2,normal,stored,intersection,0.002752708736807108,0.028086340054869652,0.0022167793940752745
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B2,Series020-021,linear_diff_2,N+2,normal,stored,intersection,0.0021889465861022472,0.021394601091742516,0.0026882507372647524
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B2,Series020-021,linear_diff_2,N+2,normal,stored,intersection,0.0021782023832201958,0.029214713722467422,0.0025942653883248568
+fem,FEM,B2,Series020-021,linear_diff_3,N+3,normal,stored,intersection,0.0030733386520296335,0.0033556551206856966,0.002592876087874174
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B2,Series020-021,linear_diff_3,N+3,normal,stored,intersection,0.002546383533626795,0.035938166081905365,0.0006283490802161396
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B2,Series020-021,linear_diff_3,N+3,normal,stored,intersection,0.0013040653429925442,0.016836071386933327,0.0009382466087117791
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B2,Series020-021,linear_diff_3,N+3,normal,stored,intersection,0.0022805454209446907,0.021968966349959373,0.0016306162578985095
+uno@train-uno-s0,U-NO,B2,Series020-021,linear_diff_3,N+3,normal,stored,intersection,0.003149281721562147,0.028751211240887642,0.0025214804336428642
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B2,Series020-021,linear_diff_3,N+3,normal,stored,intersection,0.002617157530039549,0.0236738920211792,0.00310782203450799
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B2,Series020-021,linear_diff_3,N+3,normal,stored,intersection,0.0026841196231544018,0.03169165924191475,0.0030062547884881496
+fem,FEM,B2,Series020-021,trig_1,T1,trigonometric,stored,intersection,0.0022599268704652786,0.0028927912935614586,0.0020215793047100306
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B2,Series020-021,trig_1,T1,trigonometric,stored,intersection,0.00256907194852829,0.03598018363118172,0.0006169474218040705
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B2,Series020-021,trig_1,T1,trigonometric,stored,intersection,0.0013669236795976758,0.01752181351184845,0.0008745036902837455
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B2,Series020-021,trig_1,T1,trigonometric,stored,intersection,0.0021881398279219866,0.022906573489308357,0.0014362528454512358
+uno@train-uno-s0,U-NO,B2,Series020-021,trig_1,T1,trigonometric,stored,intersection,0.00283535267226398,0.028966018930077553,0.0021774154156446457
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B2,Series020-021,trig_1,T1,trigonometric,stored,intersection,0.0023290514945983887,0.021707462146878242,0.002620684914290905
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B2,Series020-021,trig_1,T1,trigonometric,stored,intersection,0.002540299668908119,0.03102060966193676,0.002614415716379881
+fem,FEM,B2,Series020-021,trig_2,T2,trigonometric,stored,intersection,0.002127718413248658,0.0027433105278760195,0.002124670660123229
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B2,Series020-021,trig_2,T2,trigonometric,stored,intersection,0.0024248859845101833,0.03598012775182724,0.0005885543650947511
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B2,Series020-021,trig_2,T2,trigonometric,stored,intersection,0.0012143742060288787,0.016531027853488922,0.0008216862916015089
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B2,Series020-021,trig_2,T2,trigonometric,stored,intersection,0.0020355635788291693,0.021628079935908318,0.0013787283096462488
+uno@train-uno-s0,U-NO,B2,Series020-021,trig_2,T2,trigonometric,stored,intersection,0.0027183855418115854,0.028165524825453758,0.002107244683429599
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B2,Series020-021,trig_2,T2,trigonometric,stored,intersection,0.002279432024806738,0.02158931829035282,0.0025726184248924255
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B2,Series020-021,trig_2,T2,trigonometric,stored,intersection,0.0022638365626335144,0.03005254454910755,0.002552063437178731
+fem,FEM,B2,Series020-021,trig3,T3,trigonometric,stored,intersection,0.020594993606209755,0.008098534308373928,0.004484012257307768
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B2,Series020-021,trig3,T3,trigonometric,stored,intersection,0.036051955074071884,0.12823839485645294,0.003076922381296754
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B2,Series020-021,trig3,T3,trigonometric,stored,intersection,0.009315181523561478,0.04827216640114784,0.0034338522236794233
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B2,Series020-021,trig3,T3,trigonometric,stored,intersection,0.01263430155813694,0.05414844676852226,0.004830056335777044
+uno@train-uno-s0,U-NO,B2,Series020-021,trig3,T3,trigonometric,stored,intersection,0.011153006926178932,0.05789681151509285,0.005395023617893457
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B2,Series020-021,trig3,T3,trigonometric,stored,intersection,0.014661516062915325,0.06041799113154411,0.0074120755307376385
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B2,Series020-021,trig3,T3,trigonometric,stored,intersection,0.018957769498229027,0.08173434436321259,0.007467468269169331
+fem,FEM,B2,Series020-021,trig4,T4,trigonometric,stored,intersection,0.014950092881917953,0.0072836424224078655,0.004170204978436232
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B2,Series020-021,trig4,T4,trigonometric,stored,intersection,0.030035274103283882,0.11671552807092667,0.0026446746196597815
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B2,Series020-021,trig4,T4,trigonometric,stored,intersection,0.007952154614031315,0.045462265610694885,0.0031608198769390583
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B2,Series020-021,trig4,T4,trigonometric,stored,intersection,0.011355205439031124,0.051864951848983765,0.004667315166443586
+uno@train-uno-s0,U-NO,B2,Series020-021,trig4,T4,trigonometric,stored,intersection,0.01023795921355486,0.05586967244744301,0.005259428173303604
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B2,Series020-021,trig4,T4,trigonometric,stored,intersection,0.010961349122226238,0.05028824135661125,0.006720269564539194
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B2,Series020-021,trig4,T4,trigonometric,stored,intersection,0.01613120175898075,0.07699009776115417,0.006849861703813076
+fem,FEM,B2,Series020-021,nonlinear1,NL1,nonlinear,stored,intersection,0.0022481922060251236,0.002748488914221525,0.0022964337840676308
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B2,Series020-021,nonlinear1,NL1,nonlinear,stored,intersection,0.0027417486999183893,0.03720042482018471,0.000652104732580483
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B2,Series020-021,nonlinear1,NL1,nonlinear,stored,intersection,0.0012723708059638739,0.017170151695609093,0.0009061205200850964
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B2,Series020-021,nonlinear1,NL1,nonlinear,stored,intersection,0.002206321805715561,0.02303501032292843,0.001520165940746665
+uno@train-uno-s0,U-NO,B2,Series020-021,nonlinear1,NL1,nonlinear,stored,intersection,0.003118604188784957,0.03079943358898163,0.002356754383072257
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B2,Series020-021,nonlinear1,NL1,nonlinear,stored,intersection,0.002558967564254999,0.024224530905485153,0.0028454966377466917
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B2,Series020-021,nonlinear1,NL1,nonlinear,stored,intersection,0.0025941692292690277,0.032263100147247314,0.0027545522898435593
+fem,FEM,B2,Series020-021,nonlinear2,NL2,nonlinear,stored,intersection,0.002100978046655655,0.0027200416661798954,0.0018001202261075377
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B2,Series020-021,nonlinear2,NL2,nonlinear,stored,intersection,0.0026779375039041042,0.03570994734764099,0.0006426574545912445
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B2,Series020-021,nonlinear2,NL2,nonlinear,stored,intersection,0.0011052986374124885,0.015738891437649727,0.0008097655954770744
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B2,Series020-021,nonlinear2,NL2,nonlinear,stored,intersection,0.0018245500978082418,0.020753642544150352,0.0012878808192908764
+uno@train-uno-s0,U-NO,B2,Series020-021,nonlinear2,NL2,nonlinear,stored,intersection,0.0025159111246466637,0.027006162330508232,0.001935384119860828
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B2,Series020-021,nonlinear2,NL2,nonlinear,stored,intersection,0.0021121487952768803,0.020413445308804512,0.0023383370134979486
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B2,Series020-021,nonlinear2,NL2,nonlinear,stored,intersection,0.0019787955097854137,0.027521450072526932,0.0022680172696709633
+fem,FEM,B2,Series020-021,nonlinear3,NL3,nonlinear,stored,intersection,0.0004934588796459138,0.0008349745185114443,0.0008576022810302675
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B2,Series020-021,nonlinear3,NL3,nonlinear,stored,intersection,0.0016111030708998442,0.029230155050754547,0.0004902919172309339
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B2,Series020-021,nonlinear3,NL3,nonlinear,stored,intersection,0.0008369834977202117,0.013027209788560867,0.0006176579045131803
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B2,Series020-021,nonlinear3,NL3,nonlinear,stored,intersection,0.0014024470001459122,0.017677586525678635,0.0010110208531841636
+uno@train-uno-s0,U-NO,B2,Series020-021,nonlinear3,NL3,nonlinear,stored,intersection,0.0017540629487484694,0.022706827148795128,0.00156067730858922
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B2,Series020-021,nonlinear3,NL3,nonlinear,stored,intersection,0.0014513052301481366,0.016414502635598183,0.0018482414307072759
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B2,Series020-021,nonlinear3,NL3,nonlinear,stored,intersection,0.0013543607201427221,0.022636376321315765,0.0018523503094911575
+fem,FEM,B3,Series036,linear_diff_-3,N-3,normal,stored,intersection,0.0015113640110939741,0.0011509943287819624,0.004585582762956619
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B3,Series036,linear_diff_-3,N-3,normal,stored,intersection,0.013848772272467613,0.07536980509757996,0.004363739863038063
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B3,Series036,linear_diff_-3,N-3,normal,stored,intersection,0.0051069180481135845,0.026925096288323402,0.005874393507838249
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B3,Series036,linear_diff_-3,N-3,normal,stored,intersection,0.003553347894921899,0.022898495197296143,0.00767208356410265
+uno@train-uno-s0,U-NO,B3,Series036,linear_diff_-3,N-3,normal,stored,intersection,0.003091561608016491,0.02416369691491127,0.008695948868989944
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B3,Series036,linear_diff_-3,N-3,normal,stored,intersection,0.002694364869967103,0.022560251876711845,0.00970135722309351
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B3,Series036,linear_diff_-3,N-3,normal,stored,intersection,0.003999547567218542,0.031888045370578766,0.01065798569470644
+fem,FEM,B3,Series036,linear_diff_-2,N-2,normal,stored,intersection,0.0016116983024403453,0.0012031137011945248,0.0046767303720116615
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B3,Series036,linear_diff_-2,N-2,normal,stored,intersection,0.012473548762500286,0.0731341540813446,0.004162774886935949
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B3,Series036,linear_diff_-2,N-2,normal,stored,intersection,0.003388132667168975,0.021782012656331062,0.004895769990980625
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B3,Series036,linear_diff_-2,N-2,normal,stored,intersection,0.0031310035847127438,0.020317936316132545,0.006838744040578604
+uno@train-uno-s0,U-NO,B3,Series036,linear_diff_-2,N-2,normal,stored,intersection,0.002756549743935466,0.020900223404169083,0.007808101363480091
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B3,Series036,linear_diff_-2,N-2,normal,stored,intersection,0.0024819110985845327,0.020049072802066803,0.008889704942703247
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B3,Series036,linear_diff_-2,N-2,normal,stored,intersection,0.0034783801529556513,0.02833070419728756,0.009882151149213314
+fem,FEM,B3,Series036,linear_diff_-1,N-1,normal,stored,intersection,0.0015285704284906387,0.0011724771466106176,0.004380836617201567
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B3,Series036,linear_diff_-1,N-1,normal,stored,intersection,0.008853011764585972,0.06006467714905739,0.003683032002300024
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B3,Series036,linear_diff_-1,N-1,normal,stored,intersection,0.002146306913346052,0.017991945147514343,0.003725184593349695
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B3,Series036,linear_diff_-1,N-1,normal,stored,intersection,0.002399489050731063,0.017913436517119408,0.0054374136961996555
+uno@train-uno-s0,U-NO,B3,Series036,linear_diff_-1,N-1,normal,stored,intersection,0.002088321838527918,0.017721766605973244,0.006125432904809713
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B3,Series036,linear_diff_-1,N-1,normal,stored,intersection,0.0019853778649121523,0.016823336482048035,0.007124033756554127
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B3,Series036,linear_diff_-1,N-1,normal,stored,intersection,0.0025158512871712446,0.023030448704957962,0.007904298603534698
+fem,FEM,B3,Series036,linear_diff_1,N+1,normal,stored,intersection,0.0013386959908530116,0.0010861516930162907,0.004270150791853666
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B3,Series036,linear_diff_1,N+1,normal,stored,intersection,0.01128119695931673,0.06619812548160553,0.003967799711972475
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B3,Series036,linear_diff_1,N+1,normal,stored,intersection,0.0025470496620982885,0.019212596118450165,0.004050765186548233
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B3,Series036,linear_diff_1,N+1,normal,stored,intersection,0.002491700230166316,0.01898123137652874,0.005465254187583923
+uno@train-uno-s0,U-NO,B3,Series036,linear_diff_1,N+1,normal,stored,intersection,0.002255660016089678,0.01845546066761017,0.006205469369888306
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B3,Series036,linear_diff_1,N+1,normal,stored,intersection,0.002172415144741535,0.018384521827101707,0.007358812727034092
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B3,Series036,linear_diff_1,N+1,normal,stored,intersection,0.002790696918964386,0.024964969605207443,0.008427204564213753
+fem,FEM,B3,Series036,linear_diff_2,N+2,normal,stored,intersection,0.0015301082748919725,0.0011766742682084441,0.004554282408207655
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B3,Series036,linear_diff_2,N+2,normal,stored,intersection,0.013624967075884342,0.07348820567131042,0.004151096101850271
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B3,Series036,linear_diff_2,N+2,normal,stored,intersection,0.003947674762457609,0.02210201881825924,0.0050682127475738525
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B3,Series036,linear_diff_2,N+2,normal,stored,intersection,0.003590624313801527,0.02354021929204464,0.007039561402052641
+uno@train-uno-s0,U-NO,B3,Series036,linear_diff_2,N+2,normal,stored,intersection,0.003135575680062175,0.02335497736930847,0.008043835870921612
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B3,Series036,linear_diff_2,N+2,normal,stored,intersection,0.003961937502026558,0.027156608179211617,0.009755703620612621
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B3,Series036,linear_diff_2,N+2,normal,stored,intersection,0.004871748387813568,0.034048549830913544,0.010927961207926273
+fem,FEM,B3,Series036,linear_diff_3,N+3,normal,stored,intersection,0.001563670695759356,0.0011924654245376587,0.004494811408221722
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B3,Series036,linear_diff_3,N+3,normal,stored,intersection,0.015970442444086075,0.08030446618795395,0.004365869332104921
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B3,Series036,linear_diff_3,N+3,normal,stored,intersection,0.00509606534615159,0.024066312238574028,0.005915406625717878
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B3,Series036,linear_diff_3,N+3,normal,stored,intersection,0.004130120854824781,0.026823144406080246,0.007846718654036522
+uno@train-uno-s0,U-NO,B3,Series036,linear_diff_3,N+3,normal,stored,intersection,0.0038963572587817907,0.028186839073896408,0.0090494928881526
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B3,Series036,linear_diff_3,N+3,normal,stored,intersection,0.010909795761108398,0.04293111339211464,0.011582426726818085
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B3,Series036,linear_diff_3,N+3,normal,stored,intersection,0.008305151015520096,0.04686252772808075,0.012894849292933941
+fem,FEM,B3,Series036,trig_1,T1,trigonometric,stored,intersection,0.0011174732353538275,0.0009674238390289247,0.003567307023331523
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B3,Series036,trig_1,T1,trigonometric,stored,intersection,0.013387957587838173,0.07510257512331009,0.004294549115002155
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B3,Series036,trig_1,T1,trigonometric,stored,intersection,0.0035124123096466064,0.023031288757920265,0.004766251426190138
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B3,Series036,trig_1,T1,trigonometric,stored,intersection,0.003133372636511922,0.023683719336986542,0.006242422387003899
+uno@train-uno-s0,U-NO,B3,Series036,trig_1,T1,trigonometric,stored,intersection,0.0029577775858342648,0.024809326976537704,0.007320320699363947
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B3,Series036,trig_1,T1,trigonometric,stored,intersection,0.004093957599252462,0.028043020516633987,0.008863053284585476
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B3,Series036,trig_1,T1,trigonometric,stored,intersection,0.004329597111791372,0.03406413644552231,0.01008568238466978
+fem,FEM,B3,Series036,trig_2,T2,trigonometric,stored,intersection,0.0010134476469829679,0.000951901834923774,0.0035313258413225412
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B3,Series036,trig_2,T2,trigonometric,stored,intersection,0.01308215968310833,0.07494349777698517,0.004408846143633127
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B3,Series036,trig_2,T2,trigonometric,stored,intersection,0.0034499377943575382,0.022355904802680016,0.0048258984461426735
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B3,Series036,trig_2,T2,trigonometric,stored,intersection,0.003558652475476265,0.024197373539209366,0.006482326425611973
+uno@train-uno-s0,U-NO,B3,Series036,trig_2,T2,trigonometric,stored,intersection,0.002998405834659934,0.023067140951752663,0.007430644240230322
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B3,Series036,trig_2,T2,trigonometric,stored,intersection,0.0031946119852364063,0.025702111423015594,0.00901537761092186
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B3,Series036,trig_2,T2,trigonometric,stored,intersection,0.004179704003036022,0.033302124589681625,0.010240854695439339
+fem,FEM,B3,Series036,trig3,T3,trigonometric,stored,intersection,0.0029749709647148848,0.0015215401072055101,0.006304929498583078
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B3,Series036,trig3,T3,trigonometric,stored,intersection,0.09360199421644211,0.17455440759658813,0.013576222583651543
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B3,Series036,trig3,T3,trigonometric,stored,intersection,0.020177599042654037,0.05567130073904991,0.012199508026242256
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B3,Series036,trig3,T3,trigonometric,stored,intersection,0.03766598179936409,0.0747019499540329,0.015187997370958328
+uno@train-uno-s0,U-NO,B3,Series036,trig3,T3,trigonometric,stored,intersection,0.04235564172267914,0.07168269157409668,0.016464678570628166
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B3,Series036,trig3,T3,trigonometric,stored,intersection,0.05829697847366333,0.09395311772823334,0.02047106809914112
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B3,Series036,trig3,T3,trigonometric,stored,intersection,0.040026094764471054,0.08471748232841492,0.020886961370706558
+fem,FEM,B3,Series036,trig4,T4,trigonometric,stored,intersection,0.00263573438860476,0.0015271747251972556,0.005851684603840113
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B3,Series036,trig4,T4,trigonometric,stored,intersection,0.0727127194404602,0.15922129154205322,0.01274695061147213
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B3,Series036,trig4,T4,trigonometric,stored,intersection,0.015506652183830738,0.050901465117931366,0.011223077774047852
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B3,Series036,trig4,T4,trigonometric,stored,intersection,0.027612125501036644,0.06330068409442902,0.013420775532722473
+uno@train-uno-s0,U-NO,B3,Series036,trig4,T4,trigonometric,stored,intersection,0.02625439316034317,0.05919863283634186,0.014375332742929459
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B3,Series036,trig4,T4,trigonometric,stored,intersection,0.062050387263298035,0.08087215572595596,0.01707123965024948
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B3,Series036,trig4,T4,trigonometric,stored,intersection,0.022415561601519585,0.06422846019268036,0.018157364800572395
+fem,FEM,B3,Series036,nonlinear1,NL1,nonlinear,stored,intersection,0.0012063630856573582,0.001020773546770215,0.0036992840468883514
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B3,Series036,nonlinear1,NL1,nonlinear,stored,intersection,0.015105501748621464,0.07969213277101517,0.004792007151991129
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B3,Series036,nonlinear1,NL1,nonlinear,stored,intersection,0.004129186272621155,0.024213487282395363,0.005509448703378439
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B3,Series036,nonlinear1,NL1,nonlinear,stored,intersection,0.0034734150394797325,0.025529157370328903,0.006786310113966465
+uno@train-uno-s0,U-NO,B3,Series036,nonlinear1,NL1,nonlinear,stored,intersection,0.003091620048508048,0.02503020502626896,0.007578684017062187
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B3,Series036,nonlinear1,NL1,nonlinear,stored,intersection,0.0065913572907447815,0.03142186254262924,0.00945698656141758
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B3,Series036,nonlinear1,NL1,nonlinear,stored,intersection,0.004949057009071112,0.036759912967681885,0.01078036054968834
+fem,FEM,B3,Series036,nonlinear2,NL2,nonlinear,stored,intersection,0.0008835076587274671,0.000852861674502492,0.0022681523114442825
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B3,Series036,nonlinear2,NL2,nonlinear,stored,intersection,0.011791366152465343,0.07112324237823486,0.003972899634391069
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B3,Series036,nonlinear2,NL2,nonlinear,stored,intersection,0.001976062310859561,0.018398983404040337,0.003423932706937194
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B3,Series036,nonlinear2,NL2,nonlinear,stored,intersection,0.001973191974684596,0.017916565760970116,0.004407187923789024
+uno@train-uno-s0,U-NO,B3,Series036,nonlinear2,NL2,nonlinear,stored,intersection,0.0018402254208922386,0.018348703160881996,0.004958644043654203
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B3,Series036,nonlinear2,NL2,nonlinear,stored,intersection,0.0018189240945503116,0.017797542735934258,0.006001637317240238
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B3,Series036,nonlinear2,NL2,nonlinear,stored,intersection,0.0021662465296685696,0.023307450115680695,0.007065424229949713
+fem,FEM,B3,Series036,nonlinear3,NL3,nonlinear,stored,intersection,0.0008472250774502754,0.0008011797326616943,0.0019372260430827737
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B3,Series036,nonlinear3,NL3,nonlinear,stored,intersection,0.009486302733421326,0.06259425729513168,0.0036666281521320343
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B3,Series036,nonlinear3,NL3,nonlinear,stored,intersection,0.0017689598025754094,0.01731732115149498,0.0032791404519230127
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B3,Series036,nonlinear3,NL3,nonlinear,stored,intersection,0.0019556416664272547,0.017882032319903374,0.004388745408505201
+uno@train-uno-s0,U-NO,B3,Series036,nonlinear3,NL3,nonlinear,stored,intersection,0.0016855956055223942,0.01786031387746334,0.004776478745043278
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B3,Series036,nonlinear3,NL3,nonlinear,stored,intersection,0.0016093659214675426,0.01708921603858471,0.005650932434946299
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B3,Series036,nonlinear3,NL3,nonlinear,stored,intersection,0.002273992635309696,0.023594975471496582,0.0070019676350057125
+fem,FEM,B4,Series060,linear_diff_-3,N-3,normal,stored,intersection,0.0019570407457649708,0.0011295859003439546,0.004341209772974253
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B4,Series060,linear_diff_-3,N-3,normal,stored,intersection,0.010813737288117409,0.0746995061635971,0.00330752064473927
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B4,Series060,linear_diff_-3,N-3,normal,stored,intersection,0.008144916035234928,0.04752000421285629,0.005022137425839901
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B4,Series060,linear_diff_-3,N-3,normal,stored,intersection,0.004588204436004162,0.028941776603460312,0.006819888483732939
+uno@train-uno-s0,U-NO,B4,Series060,linear_diff_-3,N-3,normal,stored,intersection,0.005687673110514879,0.03727085515856743,0.008165300823748112
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B4,Series060,linear_diff_-3,N-3,normal,stored,intersection,0.00513446656987071,0.032282307744026184,0.009851017035543919
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B4,Series060,linear_diff_-3,N-3,normal,stored,intersection,0.006040109321475029,0.04042401164770126,0.01046826597303152
+fem,FEM,B4,Series060,linear_diff_-2,N-2,normal,stored,intersection,0.0017776088789105415,0.0010759927099570632,0.004359367303550243
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B4,Series060,linear_diff_-2,N-2,normal,stored,intersection,0.009319857694208622,0.06764856725931168,0.003230954287573695
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B4,Series060,linear_diff_-2,N-2,normal,stored,intersection,0.00517644826322794,0.035873282700777054,0.004318627994507551
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B4,Series060,linear_diff_-2,N-2,normal,stored,intersection,0.0035127676092088223,0.023805351927876472,0.006088803522288799
+uno@train-uno-s0,U-NO,B4,Series060,linear_diff_-2,N-2,normal,stored,intersection,0.003328138031065464,0.02778889238834381,0.007340211421251297
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B4,Series060,linear_diff_-2,N-2,normal,stored,intersection,0.0027581672184169292,0.022497376427054405,0.008377374149858952
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B4,Series060,linear_diff_-2,N-2,normal,stored,intersection,0.0034130834974348545,0.02957473136484623,0.008921558037400246
+fem,FEM,B4,Series060,linear_diff_-1,N-1,normal,stored,intersection,0.0015543823828920722,0.001002213335596025,0.004052051343023777
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B4,Series060,linear_diff_-1,N-1,normal,stored,intersection,0.007854548282921314,0.061784304678440094,0.0029293589759618044
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B4,Series060,linear_diff_-1,N-1,normal,stored,intersection,0.0024376437067985535,0.026487715542316437,0.0033019508700817823
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B4,Series060,linear_diff_-1,N-1,normal,stored,intersection,0.002522988012060523,0.0204923152923584,0.004904961679130793
+uno@train-uno-s0,U-NO,B4,Series060,linear_diff_-1,N-1,normal,stored,intersection,0.00259978580288589,0.023011697456240654,0.0057928115129470825
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B4,Series060,linear_diff_-1,N-1,normal,stored,intersection,0.0021082134917378426,0.018444977700710297,0.006725084502249956
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B4,Series060,linear_diff_-1,N-1,normal,stored,intersection,0.002318669343367219,0.023567724972963333,0.007100305519998074
+fem,FEM,B4,Series060,linear_diff_1,N+1,normal,stored,intersection,0.0015364111168310046,0.0009547855006530881,0.003961154725402594
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B4,Series060,linear_diff_1,N+1,normal,stored,intersection,0.00884184055030346,0.06695602834224701,0.003088619327172637
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B4,Series060,linear_diff_1,N+1,normal,stored,intersection,0.002439218107610941,0.026979776099324226,0.003250204725190997
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B4,Series060,linear_diff_1,N+1,normal,stored,intersection,0.002362353727221489,0.020491531118750572,0.004762349184602499
+uno@train-uno-s0,U-NO,B4,Series060,linear_diff_1,N+1,normal,stored,intersection,0.0023185391910374165,0.022191347554326057,0.005781770218163729
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B4,Series060,linear_diff_1,N+1,normal,stored,intersection,0.0020474973134696484,0.018518153578042984,0.006675167940557003
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B4,Series060,linear_diff_1,N+1,normal,stored,intersection,0.0023893252946436405,0.024046165868639946,0.007292222231626511
+fem,FEM,B4,Series060,linear_diff_2,N+2,normal,stored,intersection,0.001872439868748188,0.0010778744472190738,0.004224699921905994
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B4,Series060,linear_diff_2,N+2,normal,stored,intersection,0.0095213009044528,0.07170429080724716,0.003223124658688903
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B4,Series060,linear_diff_2,N+2,normal,stored,intersection,0.0035855076275765896,0.031187042593955994,0.004092618357390165
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B4,Series060,linear_diff_2,N+2,normal,stored,intersection,0.003392401384189725,0.023611988872289658,0.006082149222493172
+uno@train-uno-s0,U-NO,B4,Series060,linear_diff_2,N+2,normal,stored,intersection,0.0032092889305204153,0.0257356446236372,0.007364703807979822
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B4,Series060,linear_diff_2,N+2,normal,stored,intersection,0.0027742658276110888,0.02203569933772087,0.00846762303262949
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B4,Series060,linear_diff_2,N+2,normal,stored,intersection,0.003659177338704467,0.0302335936576128,0.009251287207007408
+fem,FEM,B4,Series060,linear_diff_3,N+3,normal,stored,intersection,0.0018605870427563787,0.00107856304384768,0.0041786180809140205
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B4,Series060,linear_diff_3,N+3,normal,stored,intersection,0.010381878353655338,0.07064131647348404,0.0033915915992110968
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B4,Series060,linear_diff_3,N+3,normal,stored,intersection,0.004717585630714893,0.03304484859108925,0.004769051447510719
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B4,Series060,linear_diff_3,N+3,normal,stored,intersection,0.003977721091359854,0.02520599588751793,0.0068493857979774475
+uno@train-uno-s0,U-NO,B4,Series060,linear_diff_3,N+3,normal,stored,intersection,0.0034744804725050926,0.02796943485736847,0.008114783093333244
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B4,Series060,linear_diff_3,N+3,normal,stored,intersection,0.0034425125923007727,0.026845842599868774,0.009535888209939003
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B4,Series060,linear_diff_3,N+3,normal,stored,intersection,0.006723390892148018,0.040215808898210526,0.010968254879117012
+fem,FEM,B4,Series060,trig_1,T1,trigonometric,stored,intersection,0.001689440687187016,0.0010120583465322852,0.003544412786141038
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B4,Series060,trig_1,T1,trigonometric,stored,intersection,0.01001526229083538,0.0730743557214737,0.00340326433070004
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B4,Series060,trig_1,T1,trigonometric,stored,intersection,0.0034276037476956844,0.03187940642237663,0.003881546203047037
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B4,Series060,trig_1,T1,trigonometric,stored,intersection,0.0032651193905621767,0.024273596704006195,0.005443761125206947
+uno@train-uno-s0,U-NO,B4,Series060,trig_1,T1,trigonometric,stored,intersection,0.003188237315043807,0.02594727836549282,0.006593949627131224
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B4,Series060,trig_1,T1,trigonometric,stored,intersection,0.0028959435876458883,0.02131657861173153,0.007469220086932182
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B4,Series060,trig_1,T1,trigonometric,stored,intersection,0.0036315307952463627,0.02952583134174347,0.008562064729630947
+fem,FEM,B4,Series060,trig_2,T2,trigonometric,stored,intersection,0.0015844028675928712,0.0009802731219679117,0.003636307315900922
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B4,Series060,trig_2,T2,trigonometric,stored,intersection,0.012249450199306011,0.07837255299091339,0.003481188789010048
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B4,Series060,trig_2,T2,trigonometric,stored,intersection,0.0037871331442147493,0.032964617013931274,0.004058212973177433
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B4,Series060,trig_2,T2,trigonometric,stored,intersection,0.0033933755476027727,0.02536201849579811,0.005896757822483778
+uno@train-uno-s0,U-NO,B4,Series060,trig_2,T2,trigonometric,stored,intersection,0.0033490608911961317,0.027742771431803703,0.007105061784386635
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B4,Series060,trig_2,T2,trigonometric,stored,intersection,0.0028139352798461914,0.02273917756974697,0.008048063144087791
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B4,Series060,trig_2,T2,trigonometric,stored,intersection,0.003385912161320448,0.03011978231370449,0.00888458639383316
+fem,FEM,B4,Series060,trig3,T3,trigonometric,stored,intersection,0.003053181106224656,0.001322696334682405,0.005811736453324556
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B4,Series060,trig3,T3,trigonometric,stored,intersection,0.07177042216062546,0.1633467972278595,0.01132107526063919
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B4,Series060,trig3,T3,trigonometric,stored,intersection,0.023526258766651154,0.07041707634925842,0.010475976392626762
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B4,Series060,trig3,T3,trigonometric,stored,intersection,0.03329428657889366,0.07509545236825943,0.014303065836429596
+uno@train-uno-s0,U-NO,B4,Series060,trig3,T3,trigonometric,stored,intersection,0.019918864592909813,0.06230063736438751,0.014062740840017796
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B4,Series060,trig3,T3,trigonometric,stored,intersection,0.024077432230114937,0.06457159668207169,0.0160520002245903
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B4,Series060,trig3,T3,trigonometric,stored,intersection,0.01921180449426174,0.06465966254472733,0.017538340762257576
+fem,FEM,B4,Series060,trig4,T4,trigonometric,stored,intersection,0.0026382068172097206,0.0012964766938239336,0.005522067192941904
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B4,Series060,trig4,T4,trigonometric,stored,intersection,0.05249914526939392,0.15047304332256317,0.009589007124304771
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B4,Series060,trig4,T4,trigonometric,stored,intersection,0.019306959584355354,0.06824115663766861,0.009414956904947758
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B4,Series060,trig4,T4,trigonometric,stored,intersection,0.02210448496043682,0.06282530725002289,0.012750111520290375
+uno@train-uno-s0,U-NO,B4,Series060,trig4,T4,trigonometric,stored,intersection,0.01549527794122696,0.055254679173231125,0.012774026952683926
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B4,Series060,trig4,T4,trigonometric,stored,intersection,0.02270066738128662,0.05659295991063118,0.014550799503922462
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B4,Series060,trig4,T4,trigonometric,stored,intersection,0.023975558578968048,0.06510360538959503,0.01646442525088787
+fem,FEM,B4,Series060,nonlinear1,NL1,nonlinear,stored,intersection,0.0017209870275110006,0.0010180901736021042,0.003503476269543171
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B4,Series060,nonlinear1,NL1,nonlinear,stored,intersection,0.010567105375230312,0.07232840359210968,0.0032760503236204386
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B4,Series060,nonlinear1,NL1,nonlinear,stored,intersection,0.0033176166471093893,0.030100153759121895,0.003860777011141181
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B4,Series060,nonlinear1,NL1,nonlinear,stored,intersection,0.003132049459964037,0.023192202672362328,0.005561511032283306
+uno@train-uno-s0,U-NO,B4,Series060,nonlinear1,NL1,nonlinear,stored,intersection,0.003295301692560315,0.02681548148393631,0.006801874376833439
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B4,Series060,nonlinear1,NL1,nonlinear,stored,intersection,0.002664955798536539,0.021585924550890923,0.0076401554979383945
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B4,Series060,nonlinear1,NL1,nonlinear,stored,intersection,0.003304832149296999,0.0294300839304924,0.008749262429773808
+fem,FEM,B4,Series060,nonlinear2,NL2,nonlinear,stored,intersection,0.001489272341132164,0.0009411170613020658,0.0032625694293528795
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B4,Series060,nonlinear2,NL2,nonlinear,stored,intersection,0.01379256322979927,0.08397138863801956,0.003954965155571699
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B4,Series060,nonlinear2,NL2,nonlinear,stored,intersection,0.0041659497655928135,0.03498433902859688,0.004566144198179245
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B4,Series060,nonlinear2,NL2,nonlinear,stored,intersection,0.004445954225957394,0.0301157608628273,0.006269027944654226
+uno@train-uno-s0,U-NO,B4,Series060,nonlinear2,NL2,nonlinear,stored,intersection,0.006417509634047747,0.034551557153463364,0.00742094311863184
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B4,Series060,nonlinear2,NL2,nonlinear,stored,intersection,0.004793887957930565,0.0315554253757,0.008746840059757233
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B4,Series060,nonlinear2,NL2,nonlinear,stored,intersection,0.007801303174346685,0.04777784273028374,0.010960209183394909
+fem,FEM,B4,Series060,nonlinear3,NL3,nonlinear,stored,intersection,0.00085972819942981,0.0007123788236640394,0.00270464806817472
+uno_modes4@train-uno_modes4-s0,U-NO (4 modes),B4,Series060,nonlinear3,NL3,nonlinear,stored,intersection,0.011692430824041367,0.07833058387041092,0.0035615158267319202
+uno_modes8@train-uno_modes8-s0,U-NO (8 modes),B4,Series060,nonlinear3,NL3,nonlinear,stored,intersection,0.003852869151160121,0.03232845291495323,0.00402873707935214
+uno_modes16@train-uno_modes16-s0,U-NO (16 modes),B4,Series060,nonlinear3,NL3,nonlinear,stored,intersection,0.0030281932558864355,0.02465466968715191,0.00537356361746788
+uno@train-uno-s0,U-NO,B4,Series060,nonlinear3,NL3,nonlinear,stored,intersection,0.0029875212348997593,0.027843186631798744,0.006486226804554462
+uno_modes32@train-uno_modes32-s0,U-NO (32 modes),B4,Series060,nonlinear3,NL3,nonlinear,stored,intersection,0.0025453567504882812,0.023074107244610786,0.007281457539647818
+uno_modes32_matched@train-uno_modes32_matched-s0,"U-NO (32 modes, matched)",B4,Series060,nonlinear3,NL3,nonlinear,stored,intersection,0.0032601056154817343,0.029341930523514748,0.008178829215466976

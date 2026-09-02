@@ -1,0 +1,6 @@
+curves: /home/a.pevtsov/cell-image-reg/runs/table2/artifacts/error_curves.csv
+reference: uno@train-uno-s0
+seed: 0
+cluster: sid
+kinds:
+- L

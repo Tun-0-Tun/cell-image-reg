@@ -1,0 +1,20 @@
+{
+  "model": "fno_intensity_channel",
+  "label": "FNO + intensity channel",
+  "n_params": 1588290,
+  "gamma": 0.0,
+  "raster_bounds": "fixed",
+  "device": "cuda",
+  "epochs_run": 100,
+  "best_epoch": 87,
+  "best_val_loss": 0.03231667136323863,
+  "train_seconds": 3776.95,
+  "split": {
+    "scheme": "random",
+    "held_out": null,
+    "train": 1924,
+    "val": 412,
+    "test": 416
+  },
+  "checkpoint": "checkpoints/best.pth"
+}

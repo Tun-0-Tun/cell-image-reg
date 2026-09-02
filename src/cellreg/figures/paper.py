@@ -113,7 +113,11 @@ def fig_error_curves(
     """
     available = list(curves["operator"].unique())
     if operators is None:
-        operators = [o for o in DEFAULT_CURVE_OPERATORS if o in available] or sorted(available)
+        # An operator is named `model@run_id`; match on the model part so the
+        # default selection keeps working once runs are involved.
+        operators = [
+            o for o in available if o.split("@")[0] in DEFAULT_CURVE_OPERATORS
+        ] or sorted(available)
     sids = sids or sorted(curves["sid"].unique())
     labels = curves.drop_duplicates("operator").set_index("operator")["label"].to_dict()
 

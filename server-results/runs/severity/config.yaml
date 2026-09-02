@@ -1,0 +1,10 @@
+sequences:
+- all
+k_values:
+- 1.0
+- 2.0
+- 3.0
+- 4.0
+n_points: 100
+masks: stored_only
+matching: index

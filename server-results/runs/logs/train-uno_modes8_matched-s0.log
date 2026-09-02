@@ -1,0 +1,48 @@
+/home/a.pevtsov/cell-image-reg/src/cellreg/data/torch_dataset.py:97: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  "target": torch.from_numpy(np.ascontiguousarray(store.targets[k])).float().permute(2, 0, 1),
+split random: {'train': 1924, 'val': 412, 'test': 416}
+[184, 184, 184, 184, 184, 184]
+Traceback (most recent call last):
+  File "/home/a.pevtsov/cell-image-reg/.venv/bin/cellreg", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/a.pevtsov/cell-image-reg/src/cellreg/cli.py", line 848, in main
+    return args.func(args)
+           ^^^^^^^^^^^^^^^
+  File "/home/a.pevtsov/cell-image-reg/src/cellreg/cli.py", line 339, in cmd_train
+    summary = train(cfg, stores, split, run)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a.pevtsov/cell-image-reg/src/cellreg/training.py", line 215, in train
+    loss, operator_term, intensity_term = _step(model, batch, gamma, device, criterion)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a.pevtsov/cell-image-reg/src/cellreg/training.py", line 137, in _step
+    prediction = model(inputs)
+                 ^^^^^^^^^^^^^
+  File "/home/a.pevtsov/cell-image-reg/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a.pevtsov/cell-image-reg/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a.pevtsov/cell-image-reg/.venv/lib/python3.11/site-packages/neuralop/models/uno.py", line 223, in forward
+    x = self.fno_blocks[layer_idx](x)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a.pevtsov/cell-image-reg/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a.pevtsov/cell-image-reg/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a.pevtsov/cell-image-reg/.venv/lib/python3.11/site-packages/neuralop/models/fno_block.py", line 114, in forward
+    x_fno = self.convs(x, index)
+            ^^^^^^^^^^^^^^^^^^^^
+  File "/home/a.pevtsov/cell-image-reg/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a.pevtsov/cell-image-reg/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/a.pevtsov/cell-image-reg/.venv/lib/python3.11/site-packages/neuralop/models/spectral_convolution.py", line 340, in forward
+    x = torch.fft.irfftn(out_fft, s=(mode_sizes), norm=self.fft_norm)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.89 GiB. GPU 0 has a total capacity of 47.44 GiB of which 973.38 MiB is free. Including non-PyTorch memory, this process has 46.48 GiB memory in use. Of the allocated memory 43.60 GiB is allocated by PyTorch, and 2.55 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

@@ -1,0 +1,812 @@
+{
+  "per_operator": [
+    {
+      "label": "FEM",
+      "perturbation_label": "N+1",
+      "mse": 0.0049718002,
+      "epe": 0.0038678665,
+      "jde": 0.0056945735
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "N+2",
+      "mse": 0.0075020581,
+      "epe": 0.0048050451,
+      "jde": 0.0064899618
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "N+3",
+      "mse": 0.0097604424,
+      "epe": 0.0055323703,
+      "jde": 0.0065131291
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "N-1",
+      "mse": 0.0054197198,
+      "epe": 0.0040211104,
+      "jde": 0.0058939207
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "N-2",
+      "mse": 0.0082742158,
+      "epe": 0.0051769975,
+      "jde": 0.006800211
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "N-3",
+      "mse": 0.0101032647,
+      "epe": 0.0057229447,
+      "jde": 0.0067682656
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "NL1",
+      "mse": 0.0060334732,
+      "epe": 0.0043489215,
+      "jde": 0.0054224748
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "NL2",
+      "mse": 0.0050048384,
+      "epe": 0.003988702,
+      "jde": 0.0044364085
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "NL3",
+      "mse": 0.0033486291,
+      "epe": 0.0030111198,
+      "jde": 0.002924023
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "T1",
+      "mse": 0.0056197804,
+      "epe": 0.0043594054,
+      "jde": 0.0050785589
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "T2",
+      "mse": 0.0042463518,
+      "epe": 0.0038351855,
+      "jde": 0.0048279574
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "T3",
+      "mse": 0.0243370628,
+      "epe": 0.0094471147,
+      "jde": 0.0087291241
+    },
+    {
+      "label": "FEM",
+      "perturbation_label": "T4",
+      "mse": 0.0184835054,
+      "epe": 0.0083488906,
+      "jde": 0.0081909086
+    },
+    {
+      "label": "FNO (large)",
+      "perturbation_label": "N+1",
+      "mse": 0.0081229895,
+      "epe": 0.0494095394,
+      "jde": 0.0075898859
+    },
+    {
+      "label": "FNO (large)",
+      "perturbation_label": "N+2",
+      "mse": 0.0119389043,
+      "epe": 0.0582171269,
+      "jde": 0.0099199037
+    },
+    {
+      "label": "FNO (large)",
+      "perturbation_label": "N+3",
+      "mse": 0.0161897726,
+      "epe": 0.0658366149,
+      "jde": 0.0116978118
+    },
+    {
+      "label": "FNO (large)",
+      "perturbation_label": "N-1",
+      "mse": 0.0070585773,
+      "epe": 0.0467386926,
+      "jde": 0.0072063586
+    },
+    {
+      "label": "FNO (large)",
+      "perturbation_label": "N-2",
+      "mse": 0.01072725,
+      "epe": 0.0574859446,
+      "jde": 0.0094044652
+    },
+    {
+      "label": "FNO (large)",
+      "perturbation_label": "N-3",
+      "mse": 0.0153143045,
+      "epe": 0.0656013377,
+      "jde": 0.0111053029
+    },
+    {
+      "label": "FNO (large)",
+      "perturbation_label": "NL1",
+      "mse": 0.0178035179,
+      "epe": 0.0706350449,
+      "jde": 0.0109332732
+    },
+    {
+      "label": "FNO (large)",
+      "perturbation_label": "NL2",
+      "mse": 0.0143039895,
+      "epe": 0.0633649295,
+      "jde": 0.0092134142
+    },
+    {
+      "label": "FNO (large)",
+      "perturbation_label": "NL3",
+      "mse": 0.0083479642,
+      "epe": 0.0499951276,
+      "jde": 0.0067167086
+    },
+    {
+      "label": "FNO (large)",
+      "perturbation_label": "T1",
+      "mse": 0.0133211971,
+      "epe": 0.0628994657,
+      "jde": 0.009473692
+    },
+    {
+      "label": "FNO (large)",
+      "perturbation_label": "T2",
+      "mse": 0.0134566864,
+      "epe": 0.0649482673,
+      "jde": 0.0096914812
+    },
+    {
+      "label": "FNO (large)",
+      "perturbation_label": "T3",
+      "mse": 0.0528732883,
+      "epe": 0.1205421425,
+      "jde": 0.0184297852
+    },
+    {
+      "label": "FNO (large)",
+      "perturbation_label": "T4",
+      "mse": 0.0485368646,
+      "epe": 0.1151694003,
+      "jde": 0.0172849833
+    },
+    {
+      "label": "FNO (small)",
+      "perturbation_label": "N+1",
+      "mse": 0.0051642317,
+      "epe": 0.039232647,
+      "jde": 0.0047934942
+    },
+    {
+      "label": "FNO (small)",
+      "perturbation_label": "N+2",
+      "mse": 0.0079268856,
+      "epe": 0.0463058436,
+      "jde": 0.006431757
+    },
+    {
+      "label": "FNO (small)",
+      "perturbation_label": "N+3",
+      "mse": 0.0106848265,
+      "epe": 0.0517926496,
+      "jde": 0.007816018
+    },
+    {
+      "label": "FNO (small)",
+      "perturbation_label": "N-1",
+      "mse": 0.0046020031,
+      "epe": 0.0374161229,
+      "jde": 0.0046103252
+    },
+    {
+      "label": "FNO (small)",
+      "perturbation_label": "N-2",
+      "mse": 0.0068232912,
+      "epe": 0.0449625454,
+      "jde": 0.0060369502
+    },
+    {
+      "label": "FNO (small)",
+      "perturbation_label": "N-3",
+      "mse": 0.010285045,
+      "epe": 0.0532113789,
+      "jde": 0.0073746982
+    },
+    {
+      "label": "FNO (small)",
+      "perturbation_label": "NL1",
+      "mse": 0.0105360369,
+      "epe": 0.0540189994,
+      "jde": 0.0072369363
+    },
+    {
+      "label": "FNO (small)",
+      "perturbation_label": "NL2",
+      "mse": 0.0091237194,
+      "epe": 0.0504623046,
+      "jde": 0.0060053063
+    },
+    {
+      "label": "FNO (small)",
+      "perturbation_label": "NL3",
+      "mse": 0.0049607878,
+      "epe": 0.0388998436,
+      "jde": 0.004288953
+    },
+    {
+      "label": "FNO (small)",
+      "perturbation_label": "T1",
+      "mse": 0.0085092942,
+      "epe": 0.0497207823,
+      "jde": 0.0060717601
+    },
+    {
+      "label": "FNO (small)",
+      "perturbation_label": "T2",
+      "mse": 0.0091969642,
+      "epe": 0.0510406247,
+      "jde": 0.0062707715
+    },
+    {
+      "label": "FNO (small)",
+      "perturbation_label": "T3",
+      "mse": 0.0504116351,
+      "epe": 0.119771352,
+      "jde": 0.0148680143
+    },
+    {
+      "label": "FNO (small)",
+      "perturbation_label": "T4",
+      "mse": 0.0437852796,
+      "epe": 0.1116465591,
+      "jde": 0.0138001021
+    },
+    {
+      "label": "FNO + intensity (large)",
+      "perturbation_label": "N+1",
+      "mse": 0.0064814645,
+      "epe": 0.0456402097,
+      "jde": 0.0081590402
+    },
+    {
+      "label": "FNO + intensity (large)",
+      "perturbation_label": "N+2",
+      "mse": 0.0101240132,
+      "epe": 0.054776228,
+      "jde": 0.0106760429
+    },
+    {
+      "label": "FNO + intensity (large)",
+      "perturbation_label": "N+3",
+      "mse": 0.0133486444,
+      "epe": 0.0610295469,
+      "jde": 0.0124217062
+    },
+    {
+      "label": "FNO + intensity (large)",
+      "perturbation_label": "N-1",
+      "mse": 0.0059814257,
+      "epe": 0.0434334455,
+      "jde": 0.0077165261
+    },
+    {
+      "label": "FNO + intensity (large)",
+      "perturbation_label": "N-2",
+      "mse": 0.0088856196,
+      "epe": 0.0521097174,
+      "jde": 0.0099100785
+    },
+    {
+      "label": "FNO + intensity (large)",
+      "perturbation_label": "N-3",
+      "mse": 0.0127223751,
+      "epe": 0.0600633202,
+      "jde": 0.0114681458
+    },
+    {
+      "label": "FNO + intensity (large)",
+      "perturbation_label": "NL1",
+      "mse": 0.0133114033,
+      "epe": 0.0644780584,
+      "jde": 0.0113471519
+    },
+    {
+      "label": "FNO + intensity (large)",
+      "perturbation_label": "NL2",
+      "mse": 0.011711943,
+      "epe": 0.058613427,
+      "jde": 0.0097920313
+    },
+    {
+      "label": "FNO + intensity (large)",
+      "perturbation_label": "NL3",
+      "mse": 0.007001129,
+      "epe": 0.0462436881,
+      "jde": 0.0073112224
+    },
+    {
+      "label": "FNO + intensity (large)",
+      "perturbation_label": "T1",
+      "mse": 0.0110643075,
+      "epe": 0.0587379839,
+      "jde": 0.0100390762
+    },
+    {
+      "label": "FNO + intensity (large)",
+      "perturbation_label": "T2",
+      "mse": 0.0110024165,
+      "epe": 0.0596454348,
+      "jde": 0.0103739068
+    },
+    {
+      "label": "FNO + intensity (large)",
+      "perturbation_label": "T3",
+      "mse": 0.048894187,
+      "epe": 0.1157893445,
+      "jde": 0.018469093
+    },
+    {
+      "label": "FNO + intensity (large)",
+      "perturbation_label": "T4",
+      "mse": 0.0466510891,
+      "epe": 0.1106219087,
+      "jde": 0.0174094223
+    },
+    {
+      "label": "FNO + intensity (small)",
+      "perturbation_label": "N+1",
+      "mse": 0.0063490943,
+      "epe": 0.0454945769,
+      "jde": 0.0050236792
+    },
+    {
+      "label": "FNO + intensity (small)",
+      "perturbation_label": "N+2",
+      "mse": 0.0093667076,
+      "epe": 0.0533241499,
+      "jde": 0.0067133612
+    },
+    {
+      "label": "FNO + intensity (small)",
+      "perturbation_label": "N+3",
+      "mse": 0.0123540544,
+      "epe": 0.0593610601,
+      "jde": 0.0081443324
+    },
+    {
+      "label": "FNO + intensity (small)",
+      "perturbation_label": "N-1",
+      "mse": 0.0056834973,
+      "epe": 0.0434811991,
+      "jde": 0.0048336297
+    },
+    {
+      "label": "FNO + intensity (small)",
+      "perturbation_label": "N-2",
+      "mse": 0.0083579225,
+      "epe": 0.0522274058,
+      "jde": 0.0063255969
+    },
+    {
+      "label": "FNO + intensity (small)",
+      "perturbation_label": "N-3",
+      "mse": 0.0121574217,
+      "epe": 0.061129882,
+      "jde": 0.0077110296
+    },
+    {
+      "label": "FNO + intensity (small)",
+      "perturbation_label": "NL1",
+      "mse": 0.012291298,
+      "epe": 0.061813348,
+      "jde": 0.0075627495
+    },
+    {
+      "label": "FNO + intensity (small)",
+      "perturbation_label": "NL2",
+      "mse": 0.0108391489,
+      "epe": 0.0581471678,
+      "jde": 0.0063080207
+    },
+    {
+      "label": "FNO + intensity (small)",
+      "perturbation_label": "NL3",
+      "mse": 0.006243971,
+      "epe": 0.0453668619,
+      "jde": 0.0045359468
+    },
+    {
+      "label": "FNO + intensity (small)",
+      "perturbation_label": "T1",
+      "mse": 0.0102941847,
+      "epe": 0.0574912643,
+      "jde": 0.006372275
+    },
+    {
+      "label": "FNO + intensity (small)",
+      "perturbation_label": "T2",
+      "mse": 0.0109882877,
+      "epe": 0.0588110555,
+      "jde": 0.0065687924
+    },
+    {
+      "label": "FNO + intensity (small)",
+      "perturbation_label": "T3",
+      "mse": 0.0560330413,
+      "epe": 0.1329195313,
+      "jde": 0.0154106949
+    },
+    {
+      "label": "FNO + intensity (small)",
+      "perturbation_label": "T4",
+      "mse": 0.0498696566,
+      "epe": 0.125366658,
+      "jde": 0.0143827788
+    },
+    {
+      "label": "FNO + intensity channel",
+      "perturbation_label": "N+1",
+      "mse": 0.0007049673,
+      "epe": 0.0064890707,
+      "jde": 0.0023233795
+    },
+    {
+      "label": "FNO + intensity channel",
+      "perturbation_label": "N+2",
+      "mse": 0.001283839,
+      "epe": 0.0081038671,
+      "jde": 0.0029820583
+    },
+    {
+      "label": "FNO + intensity channel",
+      "perturbation_label": "N+3",
+      "mse": 0.0023191631,
+      "epe": 0.0096106182,
+      "jde": 0.0038277224
+    },
+    {
+      "label": "FNO + intensity channel",
+      "perturbation_label": "N-1",
+      "mse": 0.0004955888,
+      "epe": 0.0053543407,
+      "jde": 0.0017708951
+    },
+    {
+      "label": "FNO + intensity channel",
+      "perturbation_label": "N-2",
+      "mse": 0.0005575029,
+      "epe": 0.0058663228,
+      "jde": 0.00174861
+    },
+    {
+      "label": "FNO + intensity channel",
+      "perturbation_label": "N-3",
+      "mse": 0.0006797695,
+      "epe": 0.0063558891,
+      "jde": 0.0016664236
+    },
+    {
+      "label": "FNO + intensity channel",
+      "perturbation_label": "NL1",
+      "mse": 0.002089009,
+      "epe": 0.0096714123,
+      "jde": 0.0036827532
+    },
+    {
+      "label": "FNO + intensity channel",
+      "perturbation_label": "NL2",
+      "mse": 0.001389202,
+      "epe": 0.0082860864,
+      "jde": 0.0029824908
+    },
+    {
+      "label": "FNO + intensity channel",
+      "perturbation_label": "NL3",
+      "mse": 0.0007507186,
+      "epe": 0.0064438335,
+      "jde": 0.002070165
+    },
+    {
+      "label": "FNO + intensity channel",
+      "perturbation_label": "T1",
+      "mse": 0.0011934036,
+      "epe": 0.0082722261,
+      "jde": 0.0029422884
+    },
+    {
+      "label": "FNO + intensity channel",
+      "perturbation_label": "T2",
+      "mse": 0.0012519266,
+      "epe": 0.008413841,
+      "jde": 0.0030244919
+    },
+    {
+      "label": "FNO + intensity channel",
+      "perturbation_label": "T3",
+      "mse": 0.0169420833,
+      "epe": 0.0347674866,
+      "jde": 0.0116302099
+    },
+    {
+      "label": "FNO + intensity channel",
+      "perturbation_label": "T4",
+      "mse": 0.0113255874,
+      "epe": 0.0286447471,
+      "jde": 0.0099099302
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "N+1",
+      "mse": 0.0036418356,
+      "epe": 0.0235992642,
+      "jde": 0.0062561898
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "N+2",
+      "mse": 0.0061628269,
+      "epe": 0.0288926009,
+      "jde": 0.008178934
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "N+3",
+      "mse": 0.0081889774,
+      "epe": 0.032325842,
+      "jde": 0.0091998633
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "N-1",
+      "mse": 0.0035252976,
+      "epe": 0.0229605697,
+      "jde": 0.0061318401
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "N-2",
+      "mse": 0.0055073406,
+      "epe": 0.0279714596,
+      "jde": 0.00798677
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "N-3",
+      "mse": 0.0082149169,
+      "epe": 0.033511267,
+      "jde": 0.0090816987
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "NL1",
+      "mse": 0.0063221461,
+      "epe": 0.0322066112,
+      "jde": 0.007987552
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "NL2",
+      "mse": 0.0059907049,
+      "epe": 0.0300675482,
+      "jde": 0.006794598
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "NL3",
+      "mse": 0.0031677519,
+      "epe": 0.0228558006,
+      "jde": 0.0048938431
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "T1",
+      "mse": 0.0050164929,
+      "epe": 0.0292890677,
+      "jde": 0.0072022039
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "T2",
+      "mse": 0.0051679736,
+      "epe": 0.0291627697,
+      "jde": 0.0073238942
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "T3",
+      "mse": 0.0325703919,
+      "epe": 0.0690176571,
+      "jde": 0.0145682459
+    },
+    {
+      "label": "U-NO",
+      "perturbation_label": "T4",
+      "mse": 0.0236057595,
+      "epe": 0.0604967084,
+      "jde": 0.0133103163
+    }
+  ],
+  "difference": [
+    {
+      "perturbation": "linear_diff_-3",
+      "perturbation_label": "N-3",
+      "family": "normal",
+      "mse_mean": 0.0018883478,
+      "mse_std": 0.0076708604,
+      "epe_mean": -0.0277883223,
+      "epe_std": 0.0057461878,
+      "jde_mean": -0.002313433,
+      "jde_std": 0.0020138503,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "linear_diff_-2",
+      "perturbation_label": "N-2",
+      "family": "normal",
+      "mse_mean": 0.0027668752,
+      "mse_std": 0.0072558342,
+      "epe_mean": -0.0227944621,
+      "epe_std": 0.0032515999,
+      "jde_mean": -0.001186559,
+      "jde_std": 0.0021696758,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "linear_diff_-1",
+      "perturbation_label": "N-1",
+      "family": "normal",
+      "mse_mean": 0.0018944221,
+      "mse_std": 0.0048655001,
+      "epe_mean": -0.0189394593,
+      "epe_std": 0.0028583008,
+      "jde_mean": -0.0002379194,
+      "jde_std": 0.0018390118,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "linear_diff_1",
+      "perturbation_label": "N+1",
+      "family": "normal",
+      "mse_mean": 0.0013299646,
+      "mse_std": 0.0038629933,
+      "epe_mean": -0.0197313977,
+      "epe_std": 0.0021159684,
+      "jde_mean": -0.0005616163,
+      "jde_std": 0.0015400259,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "linear_diff_2",
+      "perturbation_label": "N+2",
+      "family": "normal",
+      "mse_mean": 0.0013392312,
+      "mse_std": 0.0048696318,
+      "epe_mean": -0.0240875558,
+      "epe_std": 0.0013123004,
+      "jde_mean": -0.0016889722,
+      "jde_std": 0.0019160578,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "linear_diff_3",
+      "perturbation_label": "N+3",
+      "family": "normal",
+      "mse_mean": 0.001571465,
+      "mse_std": 0.0059001864,
+      "epe_mean": -0.0267934717,
+      "epe_std": 0.001034918,
+      "jde_mean": -0.0026867342,
+      "jde_std": 0.0020645132,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "trig_1",
+      "perturbation_label": "T1",
+      "family": "trigonometric",
+      "mse_mean": 0.0006032875,
+      "mse_std": 0.0038534787,
+      "epe_mean": -0.0249296623,
+      "epe_std": 0.0009119134,
+      "jde_mean": -0.002123645,
+      "jde_std": 0.0016051469,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "trig_2",
+      "perturbation_label": "T2",
+      "family": "trigonometric",
+      "mse_mean": -0.0009216219,
+      "mse_std": 0.0012155748,
+      "epe_mean": -0.0253275842,
+      "epe_std": 0.0022523257,
+      "jde_mean": -0.0024959368,
+      "jde_std": 0.0017560999,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "trig3",
+      "perturbation_label": "T3",
+      "family": "trigonometric",
+      "mse_mean": -0.008233329,
+      "mse_std": 0.024803863,
+      "epe_mean": -0.0595705424,
+      "epe_std": 0.0084575975,
+      "jde_mean": -0.0058391218,
+      "jde_std": 0.0041644178,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "trig4",
+      "perturbation_label": "T4",
+      "family": "trigonometric",
+      "mse_mean": -0.0051222541,
+      "mse_std": 0.0159949547,
+      "epe_mean": -0.0521478178,
+      "epe_std": 0.0044983034,
+      "jde_mean": -0.0051194077,
+      "jde_std": 0.0033984745,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "nonlinear1",
+      "perturbation_label": "NL1",
+      "family": "nonlinear",
+      "mse_mean": -0.0002886729,
+      "mse_std": 0.0023480084,
+      "epe_mean": -0.0278576897,
+      "epe_std": 0.0041535504,
+      "jde_mean": -0.0025650772,
+      "jde_std": 0.0017076262,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "nonlinear2",
+      "perturbation_label": "NL2",
+      "family": "nonlinear",
+      "mse_mean": -0.0009858665,
+      "mse_std": 0.0030022211,
+      "epe_mean": -0.0260788462,
+      "epe_std": 0.0068725505,
+      "jde_mean": -0.0023581895,
+      "jde_std": 0.0016633967,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    },
+    {
+      "perturbation": "nonlinear3",
+      "perturbation_label": "NL3",
+      "family": "nonlinear",
+      "mse_mean": 0.0001808772,
+      "mse_std": 0.0032245859,
+      "epe_mean": -0.0198446807,
+      "epe_std": 0.005987985,
+      "jde_mean": -0.00196982,
+      "jde_std": 0.0015962126,
+      "reference": "fem",
+      "other": "uno@train-uno-s0"
+    }
+  ]
+}

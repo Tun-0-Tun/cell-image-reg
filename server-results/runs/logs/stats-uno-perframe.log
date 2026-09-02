@@ -1,0 +1,9 @@
+          name_a                                               name_b   n  mean_difference    ci_low   ci_high      p_value   p_adjusted     test  n_observations                                                                                       interpretation
+uno@train-uno-s0                                                  fem 435        -0.150371 -0.183376 -0.118041 2.634054e-18 7.902163e-18 wilcoxon             435                                                  uno@train-uno-s0 error significantly lower than fem
+uno@train-uno-s0 fno_intensity_channel@train-fno_intensity_channel-s0 435        -0.318701 -0.382088 -0.256578 5.525630e-22 2.210252e-21 wilcoxon             435 uno@train-uno-s0 error significantly lower than fno_intensity_channel@train-fno_intensity_channel-s0
+uno@train-uno-s0     fno_intensity_large@train-fno_intensity_large-s0 435        -0.217585 -0.249293 -0.186734 1.489648e-34 8.937885e-34 wilcoxon             435     uno@train-uno-s0 error significantly lower than fno_intensity_large@train-fno_intensity_large-s0
+uno@train-uno-s0     fno_intensity_small@train-fno_intensity_small-s0 435        -0.112839 -0.153103 -0.073721 2.238413e-08 2.238413e-08 wilcoxon             435     uno@train-uno-s0 error significantly lower than fno_intensity_small@train-fno_intensity_small-s0
+uno@train-uno-s0                         fno_large@train-fno_large-s0 435        -0.282804 -0.330516 -0.237566 7.442182e-28 3.721091e-27 wilcoxon             435                         uno@train-uno-s0 error significantly lower than fno_large@train-fno_large-s0
+uno@train-uno-s0                         fno_small@train-fno_small-s0 435        -0.153710 -0.201803 -0.106505 3.394973e-09 6.789946e-09 wilcoxon             435                         uno@train-uno-s0 error significantly lower than fno_small@train-fno_small-s0
+
+written to /home/a.pevtsov/cell-image-reg/runs/stats-uno-perframe

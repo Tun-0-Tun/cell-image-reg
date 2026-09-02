@@ -1,0 +1,8 @@
+[64, 64, 64, 64, 64, 64]
+
+              operator label     B3                 mean                     
+                                  B      I      L      B      I      L    all
+                   fem   FEM   3.83   3.28   3.14   3.83   3.28   3.14   3.42
+uno@loso-uno-Series036  U-NO   4.03   3.70   3.46   4.03   3.70   3.46   3.73
+
+written to /home/a.pevtsov/cell-image-reg/runs/eval-loso-uno-Series036

@@ -1,0 +1,365 @@
+operator,label,sid,source,perturbation,perturbation_label,family,masks,region,mse,epe,jde
+fem,FEM,B1,Series015,linear_diff_-3,N-3,normal,stored,intersection,0.03409406915307045,0.01737957075238228,0.01553069707006216
+fno_small@train-fno_small-s0,FNO (small),B1,Series015,linear_diff_-3,N-3,normal,stored,intersection,0.021597372367978096,0.06583200395107269,0.01367526687681675
+fno_large@train-fno_large-s0,FNO (large),B1,Series015,linear_diff_-3,N-3,normal,stored,intersection,0.028886761516332626,0.07002627104520798,0.01981874369084835
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B1,Series015,linear_diff_-3,N-3,normal,stored,intersection,0.022784048691391945,0.06952958554029465,0.013967880047857761
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B1,Series015,linear_diff_-3,N-3,normal,stored,intersection,0.025474553927779198,0.06707551330327988,0.019492503255605698
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B1,Series015,linear_diff_-3,N-3,normal,stored,intersection,0.002252550097182393,0.009826019406318665,0.0033550027292221785
+uno@train-uno-s0,U-NO,B1,Series015,linear_diff_-3,N-3,normal,stored,intersection,0.020893244072794914,0.04318033158779144,0.016960283741354942
+fem,FEM,B1,Series015,linear_diff_-2,N-2,normal,stored,intersection,0.026899639517068863,0.01521847490221262,0.015592320822179317
+fno_small@train-fno_small-s0,FNO (small),B1,Series015,linear_diff_-2,N-2,normal,stored,intersection,0.01285796333104372,0.05222824960947037,0.010909912176430225
+fno_large@train-fno_large-s0,FNO (large),B1,Series015,linear_diff_-2,N-2,normal,stored,intersection,0.017211750149726868,0.05790742114186287,0.016577089205384254
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B1,Series015,linear_diff_-2,N-2,normal,stored,intersection,0.0140149537473917,0.0555761456489563,0.011157798580825329
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B1,Series015,linear_diff_-2,N-2,normal,stored,intersection,0.015848848968744278,0.0549914576113224,0.016626913100481033
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B1,Series015,linear_diff_-2,N-2,normal,stored,intersection,0.0016919341869652271,0.008908752351999283,0.003401553025469184
+uno@train-uno-s0,U-NO,B1,Series015,linear_diff_-2,N-2,normal,stored,intersection,0.013304760679602623,0.03580881282687187,0.014654083177447319
+fem,FEM,B1,Series015,linear_diff_-1,N-1,normal,stored,intersection,0.01666565239429474,0.011377779766917229,0.012903534807264805
+fno_small@train-fno_small-s0,FNO (small),B1,Series015,linear_diff_-1,N-1,normal,stored,intersection,0.008156227879226208,0.04200432449579239,0.00800909660756588
+fno_large@train-fno_large-s0,FNO (large),B1,Series015,linear_diff_-1,N-1,normal,stored,intersection,0.010316217318177223,0.0447208471596241,0.012074779719114304
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B1,Series015,linear_diff_-1,N-1,normal,stored,intersection,0.008836359716951847,0.04463810473680496,0.008124417625367641
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B1,Series015,linear_diff_-1,N-1,normal,stored,intersection,0.009071972221136093,0.04226861521601677,0.01229045633226633
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B1,Series015,linear_diff_-1,N-1,normal,stored,intersection,0.001486411551013589,0.008093755692243576,0.003276475938037038
+uno@train-uno-s0,U-NO,B1,Series015,linear_diff_-1,N-1,normal,stored,intersection,0.00750224431976676,0.02783948741853237,0.010898898355662823
+fem,FEM,B1,Series015,linear_diff_1,N+1,normal,stored,intersection,0.015066180378198624,0.010889041237533092,0.012298889458179474
+fno_small@train-fno_small-s0,FNO (small),B1,Series015,linear_diff_1,N+1,normal,stored,intersection,0.009391974657773972,0.044526878744363785,0.00817442499101162
+fno_large@train-fno_large-s0,FNO (large),B1,Series015,linear_diff_1,N+1,normal,stored,intersection,0.013243579305708408,0.04988586902618408,0.012900146655738354
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B1,Series015,linear_diff_1,N+1,normal,stored,intersection,0.010061200708150864,0.047215644270181656,0.008301390334963799
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B1,Series015,linear_diff_1,N+1,normal,stored,intersection,0.010462671518325806,0.04636283591389656,0.013191859237849712
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B1,Series015,linear_diff_1,N+1,normal,stored,intersection,0.0020233469549566507,0.010193200781941414,0.004243697505444288
+uno@train-uno-s0,U-NO,B1,Series015,linear_diff_1,N+1,normal,stored,intersection,0.007967973127961159,0.02943337894976139,0.011246376670897007
+fem,FEM,B1,Series015,linear_diff_2,N+2,normal,stored,intersection,0.02414805442094803,0.014023338444530964,0.014591502957046032
+fno_small@train-fno_small-s0,FNO (small),B1,Series015,linear_diff_2,N+2,normal,stored,intersection,0.01686912402510643,0.05802642181515694,0.011630495078861713
+fno_large@train-fno_large-s0,FNO (large),B1,Series015,linear_diff_2,N+2,normal,stored,intersection,0.022489231079816818,0.06391243636608124,0.017634809017181396
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B1,Series015,linear_diff_2,N+2,normal,stored,intersection,0.017900584265589714,0.061344049870967865,0.011884701438248158
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B1,Series015,linear_diff_2,N+2,normal,stored,intersection,0.019453369081020355,0.06036875396966934,0.018104512244462967
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B1,Series015,linear_diff_2,N+2,normal,stored,intersection,0.0037170052528381348,0.013461554422974586,0.005754170473664999
+uno@train-uno-s0,U-NO,B1,Series015,linear_diff_2,N+2,normal,stored,intersection,0.015553734265267849,0.03839344158768654,0.015090417116880417
+fem,FEM,B1,Series015,linear_diff_3,N+3,normal,stored,intersection,0.032544173300266266,0.016502797603607178,0.014786210842430592
+fno_small@train-fno_small-s0,FNO (small),B1,Series015,linear_diff_3,N+3,normal,stored,intersection,0.024144720286130905,0.0664142519235611,0.0145349632948637
+fno_large@train-fno_large-s0,FNO (large),B1,Series015,linear_diff_3,N+3,normal,stored,intersection,0.03336316719651222,0.07663916051387787,0.021038589999079704
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B1,Series015,linear_diff_3,N+3,normal,stored,intersection,0.02531970851123333,0.07003352046012878,0.014892145991325378
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B1,Series015,linear_diff_3,N+3,normal,stored,intersection,0.028075914829969406,0.0706193596124649,0.021415729075670242
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B1,Series015,linear_diff_3,N+3,normal,stored,intersection,0.006884199567139149,0.016985151916742325,0.007765637710690498
+uno@train-uno-s0,U-NO,B1,Series015,linear_diff_3,N+3,normal,stored,intersection,0.022235790267586708,0.04439588263630867,0.01711369678378105
+fem,FEM,B1,Series015,trig_1,T1,trigonometric,stored,intersection,0.017412280663847923,0.01256534829735756,0.011180936358869076
+fno_small@train-fno_small-s0,FNO (small),B1,Series015,trig_1,T1,trigonometric,stored,intersection,0.016300473362207413,0.05990270897746086,0.010694921016693115
+fno_large@train-fno_large-s0,FNO (large),B1,Series015,trig_1,T1,trigonometric,stored,intersection,0.021736007183790207,0.06920628994703293,0.01614418625831604
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B1,Series015,trig_1,T1,trigonometric,stored,intersection,0.01749552972614765,0.06363920122385025,0.010968673974275589
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B1,Series015,trig_1,T1,trigonometric,stored,intersection,0.017044026404619217,0.06289348006248474,0.016435932368040085
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B1,Series015,trig_1,T1,trigonometric,stored,intersection,0.0034720581024885178,0.013821943663060665,0.00553562818095088
+uno@train-uno-s0,U-NO,B1,Series015,trig_1,T1,trigonometric,stored,intersection,0.01108460407704115,0.037433646619319916,0.012717129662632942
+fem,FEM,B1,Series015,trig_2,T2,trigonometric,stored,intersection,0.012259838171303272,0.010665256530046463,0.01001952588558197
+fno_small@train-fno_small-s0,FNO (small),B1,Series015,trig_2,T2,trigonometric,stored,intersection,0.018665574491024017,0.0649000033736229,0.010942917317152023
+fno_large@train-fno_large-s0,FNO (large),B1,Series015,trig_2,T2,trigonometric,stored,intersection,0.022516608238220215,0.07227157056331635,0.01639261282980442
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B1,Series015,trig_2,T2,trigonometric,stored,intersection,0.01997114159166813,0.06901507079601288,0.011165020987391472
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B1,Series015,trig_2,T2,trigonometric,stored,intersection,0.01799694076180458,0.06363574415445328,0.016556918621063232
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B1,Series015,trig_2,T2,trigonometric,stored,intersection,0.0034722930286079645,0.013698005117475986,0.005546773783862591
+uno@train-uno-s0,U-NO,B1,Series015,trig_2,T2,trigonometric,stored,intersection,0.01160604227334261,0.037675641477108,0.012652626261115074
+fem,FEM,B1,Series015,trig3,T3,trigonometric,stored,intersection,0.07072510570287704,0.026845688000321388,0.018315818160772324
+fno_small@train-fno_small-s0,FNO (small),B1,Series015,trig3,T3,trigonometric,stored,intersection,0.07543078064918518,0.1301731914281845,0.022214094176888466
+fno_large@train-fno_large-s0,FNO (large),B1,Series015,trig3,T3,trigonometric,stored,intersection,0.07914911210536957,0.11981517821550369,0.02770308032631874
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B1,Series015,trig3,T3,trigonometric,stored,intersection,0.07541416585445404,0.13365395367145538,0.022664794698357582
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B1,Series015,trig3,T3,trigonometric,stored,intersection,0.07266557216644287,0.11814014613628387,0.027112480252981186
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B1,Series015,trig3,T3,trigonometric,stored,intersection,0.0370815135538578,0.04675450176000595,0.01696889102458954
+uno@train-uno-s0,U-NO,B1,Series015,trig3,T3,trigonometric,stored,intersection,0.05685405433177948,0.0841904878616333,0.02235054038465023
+fem,FEM,B1,Series015,trig4,T4,trigonometric,stored,intersection,0.05370998755097389,0.023288268595933914,0.017219677567481995
+fno_small@train-fno_small-s0,FNO (small),B1,Series015,trig4,T4,trigonometric,stored,intersection,0.06354895234107971,0.12189925462007523,0.02085902728140354
+fno_large@train-fno_large-s0,FNO (large),B1,Series015,trig4,T4,trigonometric,stored,intersection,0.061118174344301224,0.10909110307693481,0.0257880762219429
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B1,Series015,trig4,T4,trigonometric,stored,intersection,0.06363500654697418,0.1259230226278305,0.02129453420639038
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B1,Series015,trig4,T4,trigonometric,stored,intersection,0.06142178922891617,0.10694214701652527,0.02545926347374916
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B1,Series015,trig4,T4,trigonometric,stored,intersection,0.025822004303336143,0.03947136178612709,0.014724086970090866
+uno@train-uno-s0,U-NO,B1,Series015,trig4,T4,trigonometric,stored,intersection,0.042435407638549805,0.07166384905576706,0.020832477137446404
+fem,FEM,B1,Series015,nonlinear1,NL1,nonlinear,stored,intersection,0.018958350643515587,0.012608333490788937,0.01219070516526699
+fno_small@train-fno_small-s0,FNO (small),B1,Series015,nonlinear1,NL1,nonlinear,stored,intersection,0.024278949946165085,0.0760604664683342,0.014134416356682777
+fno_large@train-fno_large-s0,FNO (large),B1,Series015,nonlinear1,NL1,nonlinear,stored,intersection,0.035059619694948196,0.08736082166433334,0.020454365760087967
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B1,Series015,nonlinear1,NL1,nonlinear,stored,intersection,0.02554512955248356,0.0803372859954834,0.014482008293271065
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B1,Series015,nonlinear1,NL1,nonlinear,stored,intersection,0.025384066626429558,0.07938648760318756,0.02024862915277481
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B1,Series015,nonlinear1,NL1,nonlinear,stored,intersection,0.0065741403959691525,0.01822955720126629,0.007771370001137257
+uno@train-uno-s0,U-NO,B1,Series015,nonlinear1,NL1,nonlinear,stored,intersection,0.01578305847942829,0.0461813248693943,0.015212895348668098
+fem,FEM,B1,Series015,nonlinear2,NL2,nonlinear,stored,intersection,0.015545595437288284,0.011440787464380264,0.010414792224764824
+fno_small@train-fno_small-s0,FNO (small),B1,Series015,nonlinear2,NL2,nonlinear,stored,intersection,0.018138492479920387,0.06392413377761841,0.011285362765192986
+fno_large@train-fno_large-s0,FNO (large),B1,Series015,nonlinear2,NL2,nonlinear,stored,intersection,0.026297075673937798,0.07478871941566467,0.016986826434731483
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B1,Series015,nonlinear2,NL2,nonlinear,stored,intersection,0.018752630800008774,0.06733157485723495,0.011479238048195839
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B1,Series015,nonlinear2,NL2,nonlinear,stored,intersection,0.0207543782889843,0.06935620307922363,0.01728874258697033
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B1,Series015,nonlinear2,NL2,nonlinear,stored,intersection,0.003952437080442905,0.014533497393131256,0.0057688080705702305
+uno@train-uno-s0,U-NO,B1,Series015,nonlinear2,NL2,nonlinear,stored,intersection,0.013189173303544521,0.040363769978284836,0.012863420881330967
+fem,FEM,B1,Series015,nonlinear3,NL3,nonlinear,stored,intersection,0.011194104328751564,0.009695946238934994,0.006196615751832724
+fno_small@train-fno_small-s0,FNO (small),B1,Series015,nonlinear3,NL3,nonlinear,stored,intersection,0.006610975135117769,0.03461804240942001,0.005689098034054041
+fno_large@train-fno_large-s0,FNO (large),B1,Series015,nonlinear3,NL3,nonlinear,stored,intersection,0.009102427400648594,0.03877073526382446,0.008717551827430725
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B1,Series015,nonlinear3,NL3,nonlinear,stored,intersection,0.0067596593871712685,0.03647918999195099,0.005788914859294891
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B1,Series015,nonlinear3,NL3,nonlinear,stored,intersection,0.008293508552014828,0.037104178220033646,0.009112837724387646
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B1,Series015,nonlinear3,NL3,nonlinear,stored,intersection,0.00202350877225399,0.008931607939302921,0.0029133488424122334
+uno@train-uno-s0,U-NO,B1,Series015,nonlinear3,NL3,nonlinear,stored,intersection,0.006243827752768993,0.023012874647974968,0.006751989480108023
+fem,FEM,B2,Series020-021,linear_diff_-3,N-3,normal,stored,intersection,0.0028505849186331034,0.003231627866625786,0.0026155728846788406
+fno_small@train-fno_small-s0,FNO (small),B2,Series020-021,linear_diff_-3,N-3,normal,stored,intersection,0.0018049224745482206,0.02745327726006508,0.0009269877336919308
+fno_large@train-fno_large-s0,FNO (large),B2,Series020-021,linear_diff_-3,N-3,normal,stored,intersection,0.0033188434317708015,0.038360998034477234,0.0015115718124434352
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B2,Series020-021,linear_diff_-3,N-3,normal,stored,intersection,0.002886021975427866,0.03536276891827583,0.001066588913090527
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B2,Series020-021,linear_diff_-3,N-3,normal,stored,intersection,0.0036988556385040283,0.04253409802913666,0.0022205421701073647
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B2,Series020-021,linear_diff_-3,N-3,normal,stored,intersection,5.599180076387711e-05,0.0028927552048116922,0.0004118632059544325
+uno@train-uno-s0,U-NO,B2,Series020-021,linear_diff_-3,N-3,normal,stored,intersection,0.0031871888786554337,0.02943018451333046,0.002505261218175292
+fem,FEM,B2,Series020-021,linear_diff_-2,N-2,normal,stored,intersection,0.0028079163748770952,0.0032104086130857468,0.0025724254082888365
+fno_small@train-fno_small-s0,FNO (small),B2,Series020-021,linear_diff_-2,N-2,normal,stored,intersection,0.0016240482218563557,0.02613028697669506,0.000853169709444046
+fno_large@train-fno_large-s0,FNO (large),B2,Series020-021,linear_diff_-2,N-2,normal,stored,intersection,0.002962767146527767,0.03599894046783447,0.0013257538666948676
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B2,Series020-021,linear_diff_-2,N-2,normal,stored,intersection,0.002610553987324238,0.03376971185207367,0.0009867014596238732
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B2,Series020-021,linear_diff_-2,N-2,normal,stored,intersection,0.003282771911472082,0.040003836154937744,0.0019643260166049004
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B2,Series020-021,linear_diff_-2,N-2,normal,stored,intersection,6.040505468263291e-05,0.0028483474161475897,0.00044093115138821304
+uno@train-uno-s0,U-NO,B2,Series020-021,linear_diff_-2,N-2,normal,stored,intersection,0.002639913931488991,0.027387909591197968,0.002144683850929141
+fem,FEM,B2,Series020-021,linear_diff_-1,N-1,normal,stored,intersection,0.001930273836478591,0.0025319713167846203,0.00223926012404263
+fno_small@train-fno_small-s0,FNO (small),B2,Series020-021,linear_diff_-1,N-1,normal,stored,intersection,0.0014434733893722296,0.023676808923482895,0.0007730431389063597
+fno_large@train-fno_large-s0,FNO (large),B2,Series020-021,linear_diff_-1,N-1,normal,stored,intersection,0.0025960837956517935,0.032430052757263184,0.0011164122261106968
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B2,Series020-021,linear_diff_-1,N-1,normal,stored,intersection,0.0022944938391447067,0.030444331467151642,0.0008962714346125722
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B2,Series020-021,linear_diff_-1,N-1,normal,stored,intersection,0.0027570773381739855,0.03560129180550575,0.0016247008461505175
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B2,Series020-021,linear_diff_-1,N-1,normal,stored,intersection,5.6180568208219483e-05,0.002604707144200802,0.00045452642370946705
+uno@train-uno-s0,U-NO,B2,Series020-021,linear_diff_-1,N-1,normal,stored,intersection,0.0019108385313302279,0.023269327357411385,0.0017102176789194345
+fem,FEM,B2,Series020-021,linear_diff_1,N+1,normal,stored,intersection,0.0019459131872281432,0.0025414875708520412,0.0022480988409370184
+fno_small@train-fno_small-s0,FNO (small),B2,Series020-021,linear_diff_1,N+1,normal,stored,intersection,0.0014664654154330492,0.024613775312900543,0.0007995988707989454
+fno_large@train-fno_large-s0,FNO (large),B2,Series020-021,linear_diff_1,N+1,normal,stored,intersection,0.0026690561790019274,0.0341862253844738,0.0011833925964310765
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B2,Series020-021,linear_diff_1,N+1,normal,stored,intersection,0.0023560142144560814,0.031753916293382645,0.0009260547230951488
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B2,Series020-021,linear_diff_1,N+1,normal,stored,intersection,0.00295127066783607,0.03767118230462074,0.0017368047265335917
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B2,Series020-021,linear_diff_1,N+1,normal,stored,intersection,8.821702795103192e-05,0.002880524843931198,0.000566624163184315
+uno@train-uno-s0,U-NO,B2,Series020-021,linear_diff_1,N+1,normal,stored,intersection,0.0020251700188964605,0.02431686967611313,0.0017911427421495318
+fem,FEM,B2,Series020-021,linear_diff_2,N+2,normal,stored,intersection,0.0024576298892498016,0.002942293183878064,0.0025893619749695063
+fno_small@train-fno_small-s0,FNO (small),B2,Series020-021,linear_diff_2,N+2,normal,stored,intersection,0.001796585856936872,0.02721482142806053,0.000905391585547477
+fno_large@train-fno_large-s0,FNO (large),B2,Series020-021,linear_diff_2,N+2,normal,stored,intersection,0.003210419323295355,0.03724002093076706,0.0013746321201324463
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B2,Series020-021,linear_diff_2,N+2,normal,stored,intersection,0.0028647498693317175,0.0349244698882103,0.0010473006404936314
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B2,Series020-021,linear_diff_2,N+2,normal,stored,intersection,0.003602926153689623,0.04166096821427345,0.002030318835750222
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B2,Series020-021,linear_diff_2,N+2,normal,stored,intersection,0.00010728021152317524,0.0033304819371551275,0.000634186202660203
+uno@train-uno-s0,U-NO,B2,Series020-021,linear_diff_2,N+2,normal,stored,intersection,0.002752708736807108,0.028086340054869652,0.0022167793940752745
+fem,FEM,B2,Series020-021,linear_diff_3,N+3,normal,stored,intersection,0.0030733386520296335,0.0033556551206856966,0.002592876087874174
+fno_small@train-fno_small-s0,FNO (small),B2,Series020-021,linear_diff_3,N+3,normal,stored,intersection,0.0018913899548351765,0.028325773775577545,0.0009776357328519225
+fno_large@train-fno_large-s0,FNO (large),B2,Series020-021,linear_diff_3,N+3,normal,stored,intersection,0.003324878169223666,0.03872707858681679,0.0015435032546520233
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B2,Series020-021,linear_diff_3,N+3,normal,stored,intersection,0.0030124939512461424,0.03635896369814873,0.0011232754914090037
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B2,Series020-021,linear_diff_3,N+3,normal,stored,intersection,0.0038010154385119677,0.04312261566519737,0.002289630239829421
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B2,Series020-021,linear_diff_3,N+3,normal,stored,intersection,0.00013152470637578517,0.0035021519288420677,0.0006750198663212359
+uno@train-uno-s0,U-NO,B2,Series020-021,linear_diff_3,N+3,normal,stored,intersection,0.003149281721562147,0.028751211240887642,0.0025214804336428642
+fem,FEM,B2,Series020-021,trig_1,T1,trigonometric,stored,intersection,0.0022599268704652786,0.0028927912935614586,0.0020215793047100306
+fno_small@train-fno_small-s0,FNO (small),B2,Series020-021,trig_1,T1,trigonometric,stored,intersection,0.002216596622020006,0.029643168672919273,0.0009443468879908323
+fno_large@train-fno_large-s0,FNO (large),B2,Series020-021,trig_1,T1,trigonometric,stored,intersection,0.0038711230736225843,0.040556054562330246,0.0014211360830813646
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B2,Series020-021,trig_1,T1,trigonometric,stored,intersection,0.0035415885504335165,0.038194190710783005,0.0010907143587246537
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B2,Series020-021,trig_1,T1,trigonometric,stored,intersection,0.004377343691885471,0.04513603448867798,0.00207484676502645
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B2,Series020-021,trig_1,T1,trigonometric,stored,intersection,0.00013695044617634267,0.003549200017005205,0.0006960288155823946
+uno@train-uno-s0,U-NO,B2,Series020-021,trig_1,T1,trigonometric,stored,intersection,0.00283535267226398,0.028966018930077553,0.0021774154156446457
+fem,FEM,B2,Series020-021,trig_2,T2,trigonometric,stored,intersection,0.002127718413248658,0.0027433105278760195,0.002124670660123229
+fno_small@train-fno_small-s0,FNO (small),B2,Series020-021,trig_2,T2,trigonometric,stored,intersection,0.0021017570979893208,0.029261665418744087,0.0009377068490721285
+fno_large@train-fno_large-s0,FNO (large),B2,Series020-021,trig_2,T2,trigonometric,stored,intersection,0.003712206147611141,0.040873024612665176,0.0013885663356631994
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B2,Series020-021,trig_2,T2,trigonometric,stored,intersection,0.0033335594926029444,0.03762008994817734,0.0010818754089996219
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B2,Series020-021,trig_2,T2,trigonometric,stored,intersection,0.004009082913398743,0.04428993910551071,0.002041857223957777
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B2,Series020-021,trig_2,T2,trigonometric,stored,intersection,0.00012180977500975132,0.0034570961724966764,0.0006648138514719903
+uno@train-uno-s0,U-NO,B2,Series020-021,trig_2,T2,trigonometric,stored,intersection,0.0027183855418115854,0.028165524825453758,0.002107244683429599
+fem,FEM,B2,Series020-021,trig3,T3,trigonometric,stored,intersection,0.020594993606209755,0.008098534308373928,0.004484012257307768
+fno_small@train-fno_small-s0,FNO (small),B2,Series020-021,trig3,T3,trigonometric,stored,intersection,0.03482924774289131,0.11277242749929428,0.005384982563555241
+fno_large@train-fno_large-s0,FNO (large),B2,Series020-021,trig3,T3,trigonometric,stored,intersection,0.03125723823904991,0.11721836030483246,0.005716721061617136
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B2,Series020-021,trig3,T3,trigonometric,stored,intersection,0.04687601327896118,0.1339569240808487,0.005936508532613516
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B2,Series020-021,trig3,T3,trigonometric,stored,intersection,0.030989406630396843,0.12345979362726212,0.006739097181707621
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B2,Series020-021,trig3,T3,trigonometric,stored,intersection,0.0044117034412920475,0.017147602513432503,0.0032611044589430094
+uno@train-uno-s0,U-NO,B2,Series020-021,trig3,T3,trigonometric,stored,intersection,0.011153006926178932,0.05789681151509285,0.005395023617893457
+fem,FEM,B2,Series020-021,trig4,T4,trigonometric,stored,intersection,0.014950092881917953,0.0072836424224078655,0.004170204978436232
+fno_small@train-fno_small-s0,FNO (small),B2,Series020-021,trig4,T4,trigonometric,stored,intersection,0.02800152078270912,0.10372591018676758,0.0046327682211995125
+fno_large@train-fno_large-s0,FNO (large),B2,Series020-021,trig4,T4,trigonometric,stored,intersection,0.027033576741814613,0.10934685170650482,0.004973568022251129
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B2,Series020-021,trig4,T4,trigonometric,stored,intersection,0.039117369800806046,0.12475848942995071,0.0051531619392335415
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B2,Series020-021,trig4,T4,trigonometric,stored,intersection,0.02869465760886669,0.11802171915769577,0.006369472946971655
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B2,Series020-021,trig4,T4,trigonometric,stored,intersection,0.00247049517929554,0.01446104422211647,0.002820841269567609
+uno@train-uno-s0,U-NO,B2,Series020-021,trig4,T4,trigonometric,stored,intersection,0.01023795921355486,0.05586967244744301,0.005259428173303604
+fem,FEM,B2,Series020-021,nonlinear1,NL1,nonlinear,stored,intersection,0.0022481922060251236,0.002748488914221525,0.0022964337840676308
+fno_small@train-fno_small-s0,FNO (small),B2,Series020-021,nonlinear1,NL1,nonlinear,stored,intersection,0.002292727120220661,0.03093578666448593,0.0010009489487856627
+fno_large@train-fno_large-s0,FNO (large),B2,Series020-021,nonlinear1,NL1,nonlinear,stored,intersection,0.0038780849426984787,0.04143769294023514,0.0015268864808604121
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B2,Series020-021,nonlinear1,NL1,nonlinear,stored,intersection,0.0035938844084739685,0.03939652815461159,0.001158307190053165
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B2,Series020-021,nonlinear1,NL1,nonlinear,stored,intersection,0.004325279965996742,0.04586002603173256,0.0022329736966639757
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B2,Series020-021,nonlinear1,NL1,nonlinear,stored,intersection,0.00012498915020842105,0.003731763456016779,0.0007230394403450191
+uno@train-uno-s0,U-NO,B2,Series020-021,nonlinear1,NL1,nonlinear,stored,intersection,0.003118604188784957,0.03079943358898163,0.002356754383072257
+fem,FEM,B2,Series020-021,nonlinear2,NL2,nonlinear,stored,intersection,0.002100978046655655,0.0027200416661798954,0.0018001202261075377
+fno_small@train-fno_small-s0,FNO (small),B2,Series020-021,nonlinear2,NL2,nonlinear,stored,intersection,0.0018372838385403156,0.02746809646487236,0.0008969528716988862
+fno_large@train-fno_large-s0,FNO (large),B2,Series020-021,nonlinear2,NL2,nonlinear,stored,intersection,0.0032742696348577738,0.03750303015112877,0.0013044425286352634
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B2,Series020-021,nonlinear2,NL2,nonlinear,stored,intersection,0.0029429965652525425,0.0352872870862484,0.0010367946233600378
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B2,Series020-021,nonlinear2,NL2,nonlinear,stored,intersection,0.0036939457058906555,0.04175006225705147,0.001890568295493722
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B2,Series020-021,nonlinear2,NL2,nonlinear,stored,intersection,0.000137030947371386,0.0032682858873158693,0.0006459700525738299
+uno@train-uno-s0,U-NO,B2,Series020-021,nonlinear2,NL2,nonlinear,stored,intersection,0.0025159111246466637,0.027006162330508232,0.001935384119860828
+fem,FEM,B2,Series020-021,nonlinear3,NL3,nonlinear,stored,intersection,0.0004934588796459138,0.0008349745185114443,0.0008576022810302675
+fno_small@train-fno_small-s0,FNO (small),B2,Series020-021,nonlinear3,NL3,nonlinear,stored,intersection,0.0012950124219059944,0.022070925682783127,0.0007180481916293502
+fno_large@train-fno_large-s0,FNO (large),B2,Series020-021,nonlinear3,NL3,nonlinear,stored,intersection,0.0023045821581035852,0.030124889686703682,0.0010755049297586083
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B2,Series020-021,nonlinear3,NL3,nonlinear,stored,intersection,0.0020939160604029894,0.02845769375562668,0.0008359912899322808
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B2,Series020-021,nonlinear3,NL3,nonlinear,stored,intersection,0.0024811963085085154,0.0330352745950222,0.0015886847395449877
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B2,Series020-021,nonlinear3,NL3,nonlinear,stored,intersection,6.107131048338488e-05,0.0026337120216339827,0.000508723605889827
+uno@train-uno-s0,U-NO,B2,Series020-021,nonlinear3,NL3,nonlinear,stored,intersection,0.0017540629487484694,0.022706827148795128,0.00156067730858922
+fem,FEM,B3,Series036,linear_diff_-3,N-3,normal,stored,intersection,0.0015113640110939741,0.0011509943287819624,0.004585582762956619
+fno_small@train-fno_small-s0,FNO (small),B3,Series036,linear_diff_-3,N-3,normal,stored,intersection,0.008571755141019821,0.05621892958879471,0.008481125347316265
+fno_large@train-fno_large-s0,FNO (large),B3,Series036,linear_diff_-3,N-3,normal,stored,intersection,0.014008811675012112,0.07327374815940857,0.012845851480960846
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B3,Series036,linear_diff_-3,N-3,normal,stored,intersection,0.010520262643694878,0.06420163065195084,0.008868270553648472
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B3,Series036,linear_diff_-3,N-3,normal,stored,intersection,0.010272572748363018,0.062256570905447006,0.01308552734553814
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B3,Series036,linear_diff_-3,N-3,normal,stored,intersection,0.00019702177087310702,0.006921081338077784,0.0015206136740744114
+uno@train-uno-s0,U-NO,B3,Series036,linear_diff_-3,N-3,normal,stored,intersection,0.003091561608016491,0.02416369691491127,0.008695948868989944
+fem,FEM,B3,Series036,linear_diff_-2,N-2,normal,stored,intersection,0.0016116983024403453,0.0012031137011945248,0.0046767303720116615
+fno_small@train-fno_small-s0,FNO (small),B3,Series036,linear_diff_-2,N-2,normal,stored,intersection,0.006509147584438324,0.04858787730336189,0.007019296754151583
+fno_large@train-fno_large-s0,FNO (large),B3,Series036,linear_diff_-2,N-2,normal,stored,intersection,0.010845516808331013,0.06469793617725372,0.010949796997010708
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B3,Series036,linear_diff_-2,N-2,normal,stored,intersection,0.008112148381769657,0.05618709325790405,0.007346498314291239
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B3,Series036,linear_diff_-2,N-2,normal,stored,intersection,0.008146010339260101,0.05438060313463211,0.011299371719360352
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B3,Series036,linear_diff_-2,N-2,normal,stored,intersection,0.00022106569667812437,0.006194419227540493,0.0016387522919103503
+uno@train-uno-s0,U-NO,B3,Series036,linear_diff_-2,N-2,normal,stored,intersection,0.002756549743935466,0.020900223404169083,0.007808101363480091
+fem,FEM,B3,Series036,linear_diff_-1,N-1,normal,stored,intersection,0.0015285704284906387,0.0011724771466106176,0.004380836617201567
+fno_small@train-fno_small-s0,FNO (small),B3,Series036,linear_diff_-1,N-1,normal,stored,intersection,0.00452453875914216,0.04079437255859375,0.005325184669345617
+fno_large@train-fno_large-s0,FNO (large),B3,Series036,linear_diff_-1,N-1,normal,stored,intersection,0.007616469636559486,0.05228697136044502,0.00854800920933485
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B3,Series036,linear_diff_-1,N-1,normal,stored,intersection,0.005669742356985807,0.04696778953075409,0.005590913817286491
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B3,Series036,linear_diff_-1,N-1,normal,stored,intersection,0.0061777993105351925,0.04597809165716171,0.008945140987634659
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B3,Series036,linear_diff_-1,N-1,normal,stored,intersection,0.00022098504996392876,0.005559289827942848,0.0017398812342435122
+uno@train-uno-s0,U-NO,B3,Series036,linear_diff_-1,N-1,normal,stored,intersection,0.002088321838527918,0.017721766605973244,0.006125432904809713
+fem,FEM,B3,Series036,linear_diff_1,N+1,normal,stored,intersection,0.0013386959908530116,0.0010861516930162907,0.004270150791853666
+fno_small@train-fno_small-s0,FNO (small),B3,Series036,linear_diff_1,N+1,normal,stored,intersection,0.005287073086947203,0.04384448751807213,0.005806450266391039
+fno_large@train-fno_large-s0,FNO (large),B3,Series036,linear_diff_1,N+1,normal,stored,intersection,0.008404040709137917,0.05483770743012428,0.008938792161643505
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B3,Series036,linear_diff_1,N+1,normal,stored,intersection,0.006688342429697514,0.05044792965054512,0.00608485983684659
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B3,Series036,linear_diff_1,N+1,normal,stored,intersection,0.006300759967416525,0.04807246848940849,0.009425552561879158
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B3,Series036,linear_diff_1,N+1,normal,stored,intersection,0.00040503873606212437,0.006887868046760559,0.002425365848466754
+uno@train-uno-s0,U-NO,B3,Series036,linear_diff_1,N+1,normal,stored,intersection,0.002255660016089678,0.01845546066761017,0.006205469369888306
+fem,FEM,B3,Series036,linear_diff_2,N+2,normal,stored,intersection,0.0015301082748919725,0.0011766742682084441,0.004554282408207655
+fno_small@train-fno_small-s0,FNO (small),B3,Series036,linear_diff_2,N+2,normal,stored,intersection,0.007405515294522047,0.0506029911339283,0.007596476003527641
+fno_large@train-fno_large-s0,FNO (large),B3,Series036,linear_diff_2,N+2,normal,stored,intersection,0.011991266161203384,0.0654105395078659,0.011423875577747822
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B3,Series036,linear_diff_2,N+2,normal,stored,intersection,0.00903351977467537,0.05796969681978226,0.007907098159193993
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B3,Series036,linear_diff_2,N+2,normal,stored,intersection,0.00874251127243042,0.056815315037965775,0.01206567045301199
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B3,Series036,linear_diff_2,N+2,normal,stored,intersection,0.0007575670606456697,0.008451254107058048,0.0030203843489289284
+uno@train-uno-s0,U-NO,B3,Series036,linear_diff_2,N+2,normal,stored,intersection,0.003135575680062175,0.02335497736930847,0.008043835870921612
+fem,FEM,B3,Series036,linear_diff_3,N+3,normal,stored,intersection,0.001563670695759356,0.0011924654245376587,0.004494811408221722
+fno_small@train-fno_small-s0,FNO (small),B3,Series036,linear_diff_3,N+3,normal,stored,intersection,0.009378400631248951,0.057658370584249496,0.00908196996897459
+fno_large@train-fno_large-s0,FNO (large),B3,Series036,linear_diff_3,N+3,normal,stored,intersection,0.015751680359244347,0.07488762587308884,0.013366684317588806
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B3,Series036,linear_diff_3,N+3,normal,stored,intersection,0.011268281377851963,0.06571009755134583,0.009428524412214756
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B3,Series036,linear_diff_3,N+3,normal,stored,intersection,0.011696961708366871,0.06620416045188904,0.013925394974648952
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B3,Series036,linear_diff_3,N+3,normal,stored,intersection,0.0011875537456944585,0.009642494842410088,0.0037164215464144945
+uno@train-uno-s0,U-NO,B3,Series036,linear_diff_3,N+3,normal,stored,intersection,0.0038963572587817907,0.028186839073896408,0.0090494928881526
+fem,FEM,B3,Series036,trig_1,T1,trigonometric,stored,intersection,0.0011174732353538275,0.0009674238390289247,0.003567307023331523
+fno_small@train-fno_small-s0,FNO (small),B3,Series036,trig_1,T1,trigonometric,stored,intersection,0.008405186235904694,0.05493846535682678,0.007311192341148853
+fno_large@train-fno_large-s0,FNO (large),B3,Series036,trig_1,T1,trigonometric,stored,intersection,0.016144778579473495,0.07279477268457413,0.011544357053935528
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B3,Series036,trig_1,T1,trigonometric,stored,intersection,0.010408179834485054,0.06309128552675247,0.007659624330699444
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B3,Series036,trig_1,T1,trigonometric,stored,intersection,0.013212434016168118,0.06649437546730042,0.011870401911437511
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B3,Series036,trig_1,T1,trigonometric,stored,intersection,0.000737321621272713,0.008516382426023483,0.0030956105329096317
+uno@train-uno-s0,U-NO,B3,Series036,trig_1,T1,trigonometric,stored,intersection,0.0029577775858342648,0.024809326976537704,0.007320320699363947
+fem,FEM,B3,Series036,trig_2,T2,trigonometric,stored,intersection,0.0010134476469829679,0.000951901834923774,0.0035313258413225412
+fno_small@train-fno_small-s0,FNO (small),B3,Series036,trig_2,T2,trigonometric,stored,intersection,0.00808405689895153,0.053557273000478745,0.007298088166862726
+fno_large@train-fno_large-s0,FNO (large),B3,Series036,trig_2,T2,trigonometric,stored,intersection,0.013806730508804321,0.07032927125692368,0.011410379782319069
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B3,Series036,trig_2,T2,trigonometric,stored,intersection,0.010024954564869404,0.061488501727581024,0.007665534969419241
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B3,Series036,trig_2,T2,trigonometric,stored,intersection,0.010965971276164055,0.06410075724124908,0.011988764628767967
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B3,Series036,trig_2,T2,trigonometric,stored,intersection,0.0007212424534372985,0.008664576336741447,0.0031489566899836063
+uno@train-uno-s0,U-NO,B3,Series036,trig_2,T2,trigonometric,stored,intersection,0.002998405834659934,0.023067140951752663,0.007430644240230322
+fem,FEM,B3,Series036,trig3,T3,trigonometric,stored,intersection,0.0029749709647148848,0.0015215401072055101,0.006304929498583078
+fno_small@train-fno_small-s0,FNO (small),B3,Series036,trig3,T3,trigonometric,stored,intersection,0.05630357190966606,0.12459311634302139,0.018086815252900124
+fno_large@train-fno_large-s0,FNO (large),B3,Series036,trig3,T3,trigonometric,stored,intersection,0.058213818818330765,0.12089553475379944,0.02209416963160038
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B3,Series036,trig3,T3,trigonometric,stored,intersection,0.05952872335910797,0.13490207493305206,0.018549000844359398
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B3,Series036,trig3,T3,trigonometric,stored,intersection,0.055118855088949203,0.11493975669145584,0.021706467494368553
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B3,Series036,trig3,T3,trigonometric,stored,intersection,0.014784654602408409,0.04023563116788864,0.01423556637018919
+uno@train-uno-s0,U-NO,B3,Series036,trig3,T3,trigonometric,stored,intersection,0.04235564172267914,0.07168269157409668,0.016464678570628166
+fem,FEM,B3,Series036,trig4,T4,trigonometric,stored,intersection,0.00263573438860476,0.0015271747251972556,0.005851684603840113
+fno_small@train-fno_small-s0,FNO (small),B3,Series036,trig4,T4,trigonometric,stored,intersection,0.04880479350686073,0.11287821829319,0.016729183495044708
+fno_large@train-fno_large-s0,FNO (large),B3,Series036,trig4,T4,trigonometric,stored,intersection,0.05513351410627365,0.11581160873174667,0.020919129252433777
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B3,Series036,trig4,T4,trigonometric,stored,intersection,0.05377641320228577,0.12422756105661392,0.01727854087948799
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B3,Series036,trig4,T4,trigonometric,stored,intersection,0.05430592596530914,0.10823769122362137,0.020075084641575813
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B3,Series036,trig4,T4,trigonometric,stored,intersection,0.00975321140140295,0.03275560960173607,0.01208022516220808
+uno@train-uno-s0,U-NO,B3,Series036,trig4,T4,trigonometric,stored,intersection,0.02625439316034317,0.05919863283634186,0.014375332742929459
+fem,FEM,B3,Series036,nonlinear1,NL1,nonlinear,stored,intersection,0.0012063630856573582,0.001020773546770215,0.0036992840468883514
+fno_small@train-fno_small-s0,FNO (small),B3,Series036,nonlinear1,NL1,nonlinear,stored,intersection,0.009690347127616405,0.059444401413202286,0.008302338421344757
+fno_large@train-fno_large-s0,FNO (large),B3,Series036,nonlinear1,NL1,nonlinear,stored,intersection,0.021131547167897224,0.08399434387683868,0.012661724351346493
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B3,Series036,nonlinear1,NL1,nonlinear,stored,intersection,0.011915436945855618,0.06779707968235016,0.008652902208268642
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B3,Series036,nonlinear1,NL1,nonlinear,stored,intersection,0.014324874617159367,0.07160808891057968,0.012788024730980396
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B3,Series036,nonlinear1,NL1,nonlinear,stored,intersection,0.0009980021277442575,0.009403102099895477,0.003584860125556588
+uno@train-uno-s0,U-NO,B3,Series036,nonlinear1,NL1,nonlinear,stored,intersection,0.003091620048508048,0.02503020502626896,0.007578684017062187
+fem,FEM,B3,Series036,nonlinear2,NL2,nonlinear,stored,intersection,0.0008835076587274671,0.000852861674502492,0.0022681523114442825
+fno_small@train-fno_small-s0,FNO (small),B3,Series036,nonlinear2,NL2,nonlinear,stored,intersection,0.005170656368136406,0.044182732701301575,0.005249459762126207
+fno_large@train-fno_large-s0,FNO (large),B3,Series036,nonlinear2,NL2,nonlinear,stored,intersection,0.008031516335904598,0.054291851818561554,0.00822110939770937
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B3,Series036,nonlinear2,NL2,nonlinear,stored,intersection,0.006561466958373785,0.050818730145692825,0.0055444552563130856
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B3,Series036,nonlinear2,NL2,nonlinear,stored,intersection,0.0060975030064582825,0.046904515475034714,0.008679489605128765
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B3,Series036,nonlinear2,NL2,nonlinear,stored,intersection,0.00041314217378385365,0.006643143482506275,0.0022447537630796432
+uno@train-uno-s0,U-NO,B3,Series036,nonlinear2,NL2,nonlinear,stored,intersection,0.0018402254208922386,0.018348703160881996,0.004958644043654203
+fem,FEM,B3,Series036,nonlinear3,NL3,nonlinear,stored,intersection,0.0008472250774502754,0.0008011797326616943,0.0019372260430827737
+fno_small@train-fno_small-s0,FNO (small),B3,Series036,nonlinear3,NL3,nonlinear,stored,intersection,0.004949470050632954,0.043150436133146286,0.005209288559854031
+fno_large@train-fno_large-s0,FNO (large),B3,Series036,nonlinear3,NL3,nonlinear,stored,intersection,0.009095275774598122,0.05526832863688469,0.008237259462475777
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B3,Series036,nonlinear3,NL3,nonlinear,stored,intersection,0.006269840523600578,0.04951140657067299,0.005503014195710421
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B3,Series036,nonlinear3,NL3,nonlinear,stored,intersection,0.0066951243206858635,0.047981634736061096,0.008560585789382458
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B3,Series036,nonlinear3,NL3,nonlinear,stored,intersection,0.0003491592069622129,0.006537155713886023,0.0021631671115756035
+uno@train-uno-s0,U-NO,B3,Series036,nonlinear3,NL3,nonlinear,stored,intersection,0.0016855956055223942,0.01786031387746334,0.004776478745043278
+fem,FEM,B4,Series060,linear_diff_-3,N-3,normal,stored,intersection,0.0019570407457649708,0.0011295859003439546,0.004341209772974253
+fno_small@train-fno_small-s0,FNO (small),B4,Series060,linear_diff_-3,N-3,normal,stored,intersection,0.009166129864752293,0.06334130465984344,0.006415412761271
+fno_large@train-fno_large-s0,FNO (large),B4,Series060,linear_diff_-3,N-3,normal,stored,intersection,0.015042801387608051,0.08074433356523514,0.010245044715702534
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B4,Series060,linear_diff_-3,N-3,normal,stored,intersection,0.01243935339152813,0.07542554289102554,0.006941379047930241
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B4,Series060,linear_diff_-3,N-3,normal,stored,intersection,0.011443518102169037,0.06838709861040115,0.011074010282754898
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B4,Series060,linear_diff_-3,N-3,normal,stored,intersection,0.0002135141403414309,0.005783700384199619,0.001378214918076992
+uno@train-uno-s0,U-NO,B4,Series060,linear_diff_-3,N-3,normal,stored,intersection,0.005687673110514879,0.03727085515856743,0.008165300823748112
+fem,FEM,B4,Series060,linear_diff_-2,N-2,normal,stored,intersection,0.0017776088789105415,0.0010759927099570632,0.004359367303550243
+fno_small@train-fno_small-s0,FNO (small),B4,Series060,linear_diff_-2,N-2,normal,stored,intersection,0.006302005611360073,0.05290376767516136,0.005365421995520592
+fno_large@train-fno_large-s0,FNO (large),B4,Series060,linear_diff_-2,N-2,normal,stored,intersection,0.011888965964317322,0.07133948057889938,0.008765220642089844
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B4,Series060,linear_diff_-2,N-2,normal,stored,intersection,0.008694034069776535,0.06337667256593704,0.005811389070004225
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B4,Series060,linear_diff_-2,N-2,normal,stored,intersection,0.008264847099781036,0.05906297266483307,0.009749703109264374
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B4,Series060,linear_diff_-2,N-2,normal,stored,intersection,0.0002566065522842109,0.005513772368431091,0.0015132036060094833
+uno@train-uno-s0,U-NO,B4,Series060,linear_diff_-2,N-2,normal,stored,intersection,0.003328138031065464,0.02778889238834381,0.007340211421251297
+fem,FEM,B4,Series060,linear_diff_-1,N-1,normal,stored,intersection,0.0015543823828920722,0.001002213335596025,0.004052051343023777
+fno_small@train-fno_small-s0,FNO (small),B4,Series060,linear_diff_-1,N-1,normal,stored,intersection,0.004283772315829992,0.04318898543715477,0.004333976190537214
+fno_large@train-fno_large-s0,FNO (large),B4,Series060,linear_diff_-1,N-1,normal,stored,intersection,0.007705538533627987,0.05751689895987511,0.007086233235895634
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B4,Series060,linear_diff_-1,N-1,normal,stored,intersection,0.005933393258601427,0.05187457054853439,0.004722916055470705
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B4,Series060,linear_diff_-1,N-1,normal,stored,intersection,0.0059188539162278175,0.04988578334450722,0.008005806244909763
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B4,Series060,linear_diff_-1,N-1,normal,stored,intersection,0.00021877806284464896,0.005159609951078892,0.0016126969130709767
+uno@train-uno-s0,U-NO,B4,Series060,linear_diff_-1,N-1,normal,stored,intersection,0.00259978580288589,0.023011697456240654,0.0057928115129470825
+fem,FEM,B4,Series060,linear_diff_1,N+1,normal,stored,intersection,0.0015364111168310046,0.0009547855006530881,0.003961154725402594
+fno_small@train-fno_small-s0,FNO (small),B4,Series060,linear_diff_1,N+1,normal,stored,intersection,0.0045114136300981045,0.043945446610450745,0.004393502604216337
+fno_large@train-fno_large-s0,FNO (large),B4,Series060,linear_diff_1,N+1,normal,stored,intersection,0.008175281807780266,0.058728355914354324,0.007337212096899748
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B4,Series060,linear_diff_1,N+1,normal,stored,intersection,0.006290819961577654,0.05256081745028496,0.004782411735504866
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B4,Series060,linear_diff_1,N+1,normal,stored,intersection,0.006211156025528908,0.05045435205101967,0.008281944319605827
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B4,Series060,linear_diff_1,N+1,normal,stored,intersection,0.00030326645355671644,0.005994689185172319,0.0020578305702656507
+uno@train-uno-s0,U-NO,B4,Series060,linear_diff_1,N+1,normal,stored,intersection,0.0023185391910374165,0.022191347554326057,0.005781770218163729
+fem,FEM,B4,Series060,linear_diff_2,N+2,normal,stored,intersection,0.001872439868748188,0.0010778744472190738,0.004224699921905994
+fno_small@train-fno_small-s0,FNO (small),B4,Series060,linear_diff_2,N+2,normal,stored,intersection,0.005636317189782858,0.0493791401386261,0.0055946651846170425
+fno_large@train-fno_large-s0,FNO (large),B4,Series060,linear_diff_2,N+2,normal,stored,intersection,0.010064700618386269,0.06630551069974899,0.009246298111975193
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B4,Series060,linear_diff_2,N+2,normal,stored,intersection,0.007667976431548595,0.059058383107185364,0.006014344748109579
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B4,Series060,linear_diff_2,N+2,normal,stored,intersection,0.008697246201336384,0.060259874910116196,0.010503670200705528
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B4,Series060,linear_diff_2,N+2,normal,stored,intersection,0.0005535036325454712,0.007172178011387587,0.002519492292776704
+uno@train-uno-s0,U-NO,B4,Series060,linear_diff_2,N+2,normal,stored,intersection,0.0032092889305204153,0.0257356446236372,0.007364703807979822
+fem,FEM,B4,Series060,linear_diff_3,N+3,normal,stored,intersection,0.0018605870427563787,0.00107856304384768,0.0041786180809140205
+fno_small@train-fno_small-s0,FNO (small),B4,Series060,linear_diff_3,N+3,normal,stored,intersection,0.007324795238673687,0.05477220192551613,0.006669503170996904
+fno_large@train-fno_large-s0,FNO (large),B4,Series060,linear_diff_3,N+3,normal,stored,intersection,0.012319364584982395,0.07309259474277496,0.010842469520866871
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B4,Series060,linear_diff_3,N+3,normal,stored,intersection,0.009815733879804611,0.06534165889024734,0.007133383769541979
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B4,Series060,linear_diff_3,N+3,normal,stored,intersection,0.009820685721933842,0.06417205184698105,0.012056070379912853
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B4,Series060,linear_diff_3,N+3,normal,stored,intersection,0.0010733744129538536,0.00831267423927784,0.0031538105104118586
+uno@train-uno-s0,U-NO,B4,Series060,linear_diff_3,N+3,normal,stored,intersection,0.0034744804725050926,0.02796943485736847,0.008114783093333244
+fem,FEM,B4,Series060,trig_1,T1,trigonometric,stored,intersection,0.001689440687187016,0.0010120583465322852,0.003544412786141038
+fno_small@train-fno_small-s0,FNO (small),B4,Series060,trig_1,T1,trigonometric,stored,intersection,0.007114920765161514,0.0543987862765789,0.005336580332368612
+fno_large@train-fno_large-s0,FNO (large),B4,Series060,trig_1,T1,trigonometric,stored,intersection,0.011532879434525967,0.06904074549674988,0.008785088546574116
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B4,Series060,trig_1,T1,trigonometric,stored,intersection,0.009731440804898739,0.06504037976264954,0.005770087242126465
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B4,Series060,trig_1,T1,trigonometric,stored,intersection,0.009623426012694836,0.06042804569005966,0.009775123558938503
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B4,Series060,trig_1,T1,trigonometric,stored,intersection,0.0004272840451449156,0.007201378233730793,0.0024418861139565706
+uno@train-uno-s0,U-NO,B4,Series060,trig_1,T1,trigonometric,stored,intersection,0.003188237315043807,0.02594727836549282,0.006593949627131224
+fem,FEM,B4,Series060,trig_2,T2,trigonometric,stored,intersection,0.0015844028675928712,0.0009802731219679117,0.003636307315900922
+fno_small@train-fno_small-s0,FNO (small),B4,Series060,trig_2,T2,trigonometric,stored,intersection,0.007936468347907066,0.056443557143211365,0.005904373712837696
+fno_large@train-fno_large-s0,FNO (large),B4,Series060,trig_2,T2,trigonometric,stored,intersection,0.013791200704872608,0.07631920278072357,0.009574365802109241
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B4,Series060,trig_2,T2,trigonometric,stored,intersection,0.01062349509447813,0.06712055951356888,0.006362738087773323
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B4,Series060,trig_2,T2,trigonometric,stored,intersection,0.011037671007215977,0.06655529886484146,0.010908086784183979
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B4,Series060,trig_2,T2,trigonometric,stored,intersection,0.0006923613254912198,0.007835686206817627,0.0027374234050512314
+uno@train-uno-s0,U-NO,B4,Series060,trig_2,T2,trigonometric,stored,intersection,0.0033490608911961317,0.027742771431803703,0.007105061784386635
+fem,FEM,B4,Series060,trig3,T3,trigonometric,stored,intersection,0.003053181106224656,0.001322696334682405,0.005811736453324556
+fno_small@train-fno_small-s0,FNO (small),B4,Series060,trig3,T3,trigonometric,stored,intersection,0.03508294001221657,0.11154667288064957,0.013786165043711662
+fno_large@train-fno_large-s0,FNO (large),B4,Series060,trig3,T3,trigonometric,stored,intersection,0.04287298396229744,0.1242394968867302,0.018205169588327408
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B4,Series060,trig3,T3,trigonometric,stored,intersection,0.042313262820243835,0.1291651725769043,0.014492475427687168
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B4,Series060,trig3,T3,trigonometric,stored,intersection,0.03680291399359703,0.10661768168210983,0.018318327143788338
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B4,Series060,trig3,T3,trigonometric,stored,intersection,0.01149046141654253,0.0349322110414505,0.012055277824401855
+uno@train-uno-s0,U-NO,B4,Series060,trig3,T3,trigonometric,stored,intersection,0.019918864592909813,0.06230063736438751,0.014062740840017796
+fem,FEM,B4,Series060,trig4,T4,trigonometric,stored,intersection,0.0026382068172097206,0.0012964766938239336,0.005522067192941904
+fno_small@train-fno_small-s0,FNO (small),B4,Series060,trig4,T4,trigonometric,stored,intersection,0.03478585183620453,0.1080828532576561,0.012979429215192795
+fno_large@train-fno_large-s0,FNO (large),B4,Series060,trig4,T4,trigonometric,stored,intersection,0.05086219310760498,0.1264280378818512,0.017459159716963768
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B4,Series060,trig4,T4,trigonometric,stored,intersection,0.04294983670115471,0.12655755877494812,0.013804878108203411
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B4,Series060,trig4,T4,trigonometric,stored,intersection,0.04218198359012604,0.10928607732057571,0.017733868211507797
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B4,Series060,trig4,T4,trigonometric,stored,intersection,0.00725663872435689,0.027890972793102264,0.010014567524194717
+uno@train-uno-s0,U-NO,B4,Series060,trig4,T4,trigonometric,stored,intersection,0.01549527794122696,0.055254679173231125,0.012774026952683926
+fem,FEM,B4,Series060,nonlinear1,NL1,nonlinear,stored,intersection,0.0017209870275110006,0.0010180901736021042,0.003503476269543171
+fno_small@train-fno_small-s0,FNO (small),B4,Series060,nonlinear1,NL1,nonlinear,stored,intersection,0.005882123485207558,0.04963534325361252,0.005510041490197182
+fno_large@train-fno_large-s0,FNO (large),B4,Series060,nonlinear1,NL1,nonlinear,stored,intersection,0.011144819669425488,0.06974732130765915,0.009090116247534752
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B4,Series060,nonlinear1,NL1,nonlinear,stored,intersection,0.008110741153359413,0.059722498059272766,0.005957780405879021
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B4,Series060,nonlinear1,NL1,nonlinear,stored,intersection,0.009211392141878605,0.06105763092637062,0.010118979960680008
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B4,Series060,nonlinear1,NL1,nonlinear,stored,intersection,0.0006589042022824287,0.0073212264105677605,0.0026517431251704693
+uno@train-uno-s0,U-NO,B4,Series060,nonlinear1,NL1,nonlinear,stored,intersection,0.003295301692560315,0.02681548148393631,0.006801874376833439
+fem,FEM,B4,Series060,nonlinear2,NL2,nonlinear,stored,intersection,0.001489272341132164,0.0009411170613020658,0.0032625694293528795
+fno_small@train-fno_small-s0,FNO (small),B4,Series060,nonlinear2,NL2,nonlinear,stored,intersection,0.01134844496846199,0.0662742555141449,0.006589449942111969
+fno_large@train-fno_large-s0,FNO (large),B4,Series060,nonlinear2,NL2,nonlinear,stored,intersection,0.019613096490502357,0.08687611669301987,0.010341278277337551
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B4,Series060,nonlinear2,NL2,nonlinear,stored,intersection,0.015099501237273216,0.07915107905864716,0.007171595003455877
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B4,Series060,nonlinear2,NL2,nonlinear,stored,intersection,0.016301944851875305,0.07644292712211609,0.011309324763715267
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B4,Series060,nonlinear2,NL2,nonlinear,stored,intersection,0.00105419778265059,0.008699418976902962,0.003270431188866496
+uno@train-uno-s0,U-NO,B4,Series060,nonlinear2,NL2,nonlinear,stored,intersection,0.006417509634047747,0.034551557153463364,0.00742094311863184
+fem,FEM,B4,Series060,nonlinear3,NL3,nonlinear,stored,intersection,0.00085972819942981,0.0007123788236640394,0.00270464806817472
+fno_small@train-fno_small-s0,FNO (small),B4,Series060,nonlinear3,NL3,nonlinear,stored,intersection,0.006987693719565868,0.0557599700987339,0.005539377219974995
+fno_large@train-fno_large-s0,FNO (large),B4,Series060,nonlinear3,NL3,nonlinear,stored,intersection,0.012889571487903595,0.0758165568113327,0.008836518041789532
+fno_intensity_small@train-fno_intensity_small-s0,FNO + intensity (small),B4,Series060,nonlinear3,NL3,nonlinear,stored,intersection,0.00985246803611517,0.06701915711164474,0.006015866994857788
+fno_intensity_large@train-fno_intensity_large-s0,FNO + intensity (large),B4,Series060,nonlinear3,NL3,nonlinear,stored,intersection,0.010534686967730522,0.06685366481542587,0.009982781484723091
+fno_intensity_channel@train-fno_intensity_channel-s0,FNO + intensity channel,B4,Series060,nonlinear3,NL3,nonlinear,stored,intersection,0.0005691351252608001,0.00767285842448473,0.0026954205241054296
+uno@train-uno-s0,U-NO,B4,Series060,nonlinear3,NL3,nonlinear,stored,intersection,0.0029875212348997593,0.027843186631798744,0.006486226804554462

@@ -1,0 +1,16 @@
+label        family        c  c_prime    delta
+  N+1        normal   1.0836   0.0149   0.7046
+  N+2        normal   1.9975   0.0204   0.7848
+  N+3        normal   3.0177   0.0181   0.7736
+  N-1        normal   1.0725   0.0133   0.6531
+  N-2        normal   1.9843   0.0183   0.7420
+  N-3        normal   3.0006   0.0168   0.7866
+  NL1     nonlinear   2.6156   0.0730   0.9032
+  NL2     nonlinear   1.8288   0.0582   0.7946
+  NL3     nonlinear   0.9647   0.0290   0.6397
+   T1 trigonometric   1.9190   0.0638   0.9005
+   T2 trigonometric   1.9649   0.0688   0.8767
+   T3 trigonometric   3.4831   0.1031   2.6620
+   T4 trigonometric   2.9416   0.0894   2.1305
+
+written to /home/a.pevtsov/cell-image-reg/runs/severity

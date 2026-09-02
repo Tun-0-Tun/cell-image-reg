@@ -1,0 +1,24 @@
+{
+  "run_id": "robustness-intersection",
+  "kind": "robustness",
+  "status": "done",
+  "note": "",
+  "created": "2026-09-02T04:27:44+00:00",
+  "elapsed_s": 795.103,
+  "git_commit": "90f6059",
+  "host": "sinope",
+  "platform": "Linux-5.4.0-190-generic-x86_64-with-glibc2.31",
+  "versions": {
+    "python": "3.11.15",
+    "numpy": "2.2.6",
+    "scipy": "1.17.1",
+    "torch": "2.5.1+cu124",
+    "neuralop": "0.2.0"
+  },
+  "paths": {
+    "root": "/home/a.pevtsov/cell-image-reg",
+    "data": "/home/a.pevtsov/cell-image-reg/data",
+    "runs": "/home/a.pevtsov/cell-image-reg/runs",
+    "results": "/home/a.pevtsov/cell-image-reg/results"
+  }
+}

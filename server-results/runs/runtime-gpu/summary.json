@@ -1,0 +1,81 @@
+{
+  "runtime": [
+    {
+      "operator": "fem",
+      "label": "FEM",
+      "device": "CPU (x86_64)",
+      "preprocess_ms": 5.5262559489,
+      "solve_ms": 205.2373583801,
+      "solve_std_ms": 4.7061213411,
+      "batched_ms": null,
+      "total_ms": 210.763614329,
+      "note": "solver=sparse_direct"
+    },
+    {
+      "operator": "fno_small@train-fno_small-s0",
+      "label": "FNO (small)",
+      "device": "NVIDIA RTX A6000",
+      "preprocess_ms": 5.5262559489,
+      "solve_ms": 5.8278818498,
+      "solve_std_ms": 0.0074837614,
+      "batched_ms": 5.6743184221,
+      "total_ms": 11.3541377988,
+      "note": "batch=8"
+    },
+    {
+      "operator": "fno_large@train-fno_large-s0",
+      "label": "FNO (large)",
+      "device": "NVIDIA RTX A6000",
+      "preprocess_ms": 5.5262559489,
+      "solve_ms": 4.2486158852,
+      "solve_std_ms": 0.0032314159,
+      "batched_ms": 3.9930603758,
+      "total_ms": 9.7748718341,
+      "note": "batch=8"
+    },
+    {
+      "operator": "fno_intensity_small@train-fno_intensity_small-s0",
+      "label": "FNO + intensity (small)",
+      "device": "NVIDIA RTX A6000",
+      "preprocess_ms": 5.5262559489,
+      "solve_ms": 5.8265354368,
+      "solve_std_ms": 0.0027997805,
+      "batched_ms": 5.3648200235,
+      "total_ms": 11.3527913857,
+      "note": "batch=8"
+    },
+    {
+      "operator": "fno_intensity_large@train-fno_intensity_large-s0",
+      "label": "FNO + intensity (large)",
+      "device": "NVIDIA RTX A6000",
+      "preprocess_ms": 5.5262559489,
+      "solve_ms": 5.8937769081,
+      "solve_std_ms": 0.0145511168,
+      "batched_ms": 5.3740738484,
+      "total_ms": 11.420032857,
+      "note": "batch=8"
+    },
+    {
+      "operator": "fno_intensity_channel@train-fno_intensity_channel-s0",
+      "label": "FNO + intensity channel",
+      "device": "NVIDIA RTX A6000",
+      "preprocess_ms": 5.5262559489,
+      "solve_ms": 5.8289248543,
+      "solve_std_ms": 0.0089072024,
+      "batched_ms": 5.4053356929,
+      "total_ms": 11.3551808032,
+      "note": "batch=8"
+    },
+    {
+      "operator": "uno@train-uno-s0",
+      "label": "U-NO",
+      "device": "NVIDIA RTX A6000",
+      "preprocess_ms": 5.5262559489,
+      "solve_ms": 14.2648667097,
+      "solve_std_ms": 0.0112371763,
+      "batched_ms": 12.4927589903,
+      "total_ms": 19.7911226586,
+      "note": "batch=8"
+    }
+  ]
+}

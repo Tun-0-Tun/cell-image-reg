@@ -1,0 +1,7 @@
+name_a,name_b,n,mean_difference,ci_low,ci_high,p_value,p_adjusted,test,n_observations,interpretation
+uno@train-uno-s0,fem,4,-0.09816432085168812,-0.15767156432387186,-0.016614519553260702,0.25,0.75,wilcoxon,145,statistically comparable
+uno@train-uno-s0,fno_intensity_channel@train-fno_intensity_channel-s0,4,-0.4870135385566997,-0.7451367271918046,-0.30307465752144636,0.125,0.75,wilcoxon,145,statistically comparable
+uno@train-uno-s0,fno_intensity_large@train-fno_intensity_large-s0,4,-0.17949132845169713,-0.28855733472172035,-0.05107195750761961,0.125,0.75,wilcoxon,145,statistically comparable
+uno@train-uno-s0,fno_intensity_small@train-fno_intensity_small-s0,4,-0.1400720194518966,-0.20165153800427119,-0.0599209000662661,0.125,0.75,wilcoxon,145,statistically comparable
+uno@train-uno-s0,fno_large@train-fno_large-s0,4,-0.29576535685973754,-0.5602597084918907,-0.05995312919307154,0.125,0.75,wilcoxon,145,statistically comparable
+uno@train-uno-s0,fno_small@train-fno_small-s0,4,-0.21213036048725215,-0.38941421328793197,-0.06623285646029181,0.125,0.75,wilcoxon,145,statistically comparable

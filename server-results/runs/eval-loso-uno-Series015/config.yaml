@@ -1,0 +1,25 @@
+operators:
+- name: fem
+  label: FEM
+  kind: fem
+  model: null
+  checkpoint: null
+  run_id: null
+  raster_bounds: fixed
+- name: uno@loso-uno-Series015
+  label: U-NO
+  kind: model
+  model: uno
+  checkpoint: /home/a.pevtsov/cell-image-reg/runs/loso-uno-Series015/checkpoints/best.pth
+  run_id: loso-uno-Series015
+  raster_bounds: fixed
+sequences:
+- Series015
+fem:
+  n_points: 100
+  young: 100000.0
+  poisson: 0.4
+  mesh_size: 1000.0
+  solver: sparse_direct
+  raster_bounds: fixed
+device: cuda

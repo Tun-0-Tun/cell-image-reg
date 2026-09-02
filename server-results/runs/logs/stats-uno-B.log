@@ -1,0 +1,9 @@
+          name_a                                               name_b  n  mean_difference    ci_low   ci_high  p_value  p_adjusted     test  n_observations           interpretation
+uno@train-uno-s0                                                  fem  4        -0.239824 -0.360799 -0.172823    0.125        0.75 wilcoxon             145 statistically comparable
+uno@train-uno-s0 fno_intensity_channel@train-fno_intensity_channel-s0  4        -0.198872 -0.513982  0.271547    0.375        1.00 wilcoxon             145 statistically comparable
+uno@train-uno-s0     fno_intensity_large@train-fno_intensity_large-s0  4        -0.318512 -0.439503 -0.141851    0.125        0.75 wilcoxon             145 statistically comparable
+uno@train-uno-s0     fno_intensity_small@train-fno_intensity_small-s0  4        -0.162332 -0.422448  0.080344    0.375        1.00 wilcoxon             145 statistically comparable
+uno@train-uno-s0                         fno_large@train-fno_large-s0  4        -0.264157 -0.524985 -0.024931    0.250        1.00 wilcoxon             145 statistically comparable
+uno@train-uno-s0                         fno_small@train-fno_small-s0  4        -0.193758 -0.636666  0.233013    0.625        1.00 wilcoxon             145 statistically comparable
+
+written to /home/a.pevtsov/cell-image-reg/runs/stats-uno-B
