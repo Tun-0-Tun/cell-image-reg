@@ -125,3 +125,39 @@ def test_boundary_displacement_on_real_masks():
     assert nodes.shape == (100, 2)
     # Consecutive frames move by a few pixels, not by tens.
     assert 0.1 < np.linalg.norm(values, axis=1).mean() < 10.0
+
+
+def test_elastic_extension_keeps_the_interior_and_is_continuous(disk_mask, ellipse_mask):
+    from scipy import ndimage
+
+    base = FEMConfig(n_points=40)
+    ext = FEMConfig(n_points=40, extension="elastic", frame_mesh_size=10.0)
+    plain = solve_pair(ellipse_mask, disk_mask, base)
+    field = solve_pair(ellipse_mask, disk_mask, ext)
+
+    # Dirichlet datum on the contour decouples the two problems.
+    deep = ndimage.binary_erosion(ellipse_mask, iterations=2)
+    assert np.abs(field[deep] - plain[deep]).max() < 1e-2 * np.abs(plain).max()
+
+    # Zero on the frame edge ...
+    for edge in (field[0], field[-1], field[:, 0], field[:, -1]):
+        assert np.abs(edge).max() < 1e-6
+    # ... and no jump across the contour: a pixel just outside is close to its nearest
+    # contour pixel, whereas the published target drops to ~0 there.
+    ring = ellipse_mask & ~ndimage.binary_erosion(ellipse_mask)
+    outer = ndimage.binary_dilation(ellipse_mask) & ~ellipse_mask
+    _, (iy, ix) = ndimage.distance_transform_edt(~ring, return_indices=True)
+    jump = np.linalg.norm(field - field[iy, ix], axis=-1)[outer].mean()
+    scale = np.linalg.norm(field[ring], axis=-1).mean()
+    assert jump < 0.3 * scale
+
+
+@pytest.mark.needs_data
+def test_stored_masks_are_true_on_the_background():
+    """The FEM field lives on ~mask; robustness regions must be built from that."""
+    from cellreg import sequences
+
+    masks = sequences.load_masks("Series015")
+    field = solve_pair(masks[5], masks[4], FEMConfig())
+    on = np.linalg.norm(field, axis=-1) > 0
+    assert (on & ~masks[5]).sum() > 10 * (on & masks[5]).sum()

@@ -8,7 +8,7 @@ import numpy as np
 from scipy.interpolate import griddata
 
 from ..contours.extract import boundary_displacement
-from .mesh import mesh_polygon
+from .mesh import mesh_frame_exterior, mesh_polygon
 from .solve import solve_dirichlet
 
 __all__ = ["FEMConfig", "solve_pair", "rasterize_boundary", "sequence_fields"]
@@ -34,6 +34,14 @@ class FEMConfig:
     mesh_size: float = 1000.0
     solver: str = "sparse_direct"
     raster_bounds: str = "fixed"  # "fixed" | "legacy"; see rasterize_boundary
+    #: What the pixel field is outside the nucleus.  ``"none"``: whatever the
+    #: Delaunay interpolation of the interior mesh gives (0 beyond its convex
+    #: hull), a jump at the contour.  ``"elastic"``: the Navier-Cauchy solution
+    #: on the rest of the frame, equal to the datum on the contour and to 0 on
+    #: the frame edge, so the field is continuous.  Inside the nucleus the two
+    #: agree; only the training targets change.
+    extension: str = "none"  # "none" | "elastic"
+    frame_mesh_size: float = 20.0  # element size at the frame edge, "elastic" only
     stats: dict = field(default_factory=dict, compare=False, repr=False)
 
     def to_dict(self) -> dict:
@@ -44,6 +52,8 @@ class FEMConfig:
             "mesh_size": self.mesh_size,
             "solver": self.solver,
             "raster_bounds": self.raster_bounds,
+            "extension": self.extension,
+            "frame_mesh_size": self.frame_mesh_size,
         }
 
 
@@ -79,7 +89,13 @@ def solve_pair(
     cfg.stats.update(n_nodes=int(mesh_nodes.shape[0]), n_triangles=int(triangles.shape[0]))
 
     height, width = np.asarray(mask_domain).shape
-    field_xy = _interpolate_to_grid(mesh_nodes, displacement, (height, width))
+    if cfg.extension == "elastic":
+        field_xy = _elastic_field(mesh_nodes, triangles, displacement, nodes_b, values_b,
+                                  (height, width), cfg)
+    elif cfg.extension == "none":
+        field_xy = _interpolate_to_grid(mesh_nodes, displacement, (height, width))
+    else:
+        raise ValueError(f"extension must be 'none' or 'elastic', got {cfg.extension!r}")
 
     if return_boundary:
         return field_xy, (nodes_b, values_b)
@@ -106,6 +122,54 @@ def _interpolate_to_grid(
         )
         out[..., c] = np.nan_to_num(values, nan=0.0)
     return out
+
+
+def _on_triangles(nodes, triangles, values, grid_x, grid_y) -> np.ndarray:
+    """P1 interpolation on the mesh triangles themselves; NaN where no triangle covers a pixel."""
+    from matplotlib.tri import LinearTriInterpolator, Triangulation
+
+    tri = Triangulation(nodes[:, 0], nodes[:, 1], triangles)
+    return np.stack(
+        [LinearTriInterpolator(tri, values[:, c])(grid_x, grid_y).filled(np.nan) for c in range(2)],
+        axis=-1,
+    )
+
+
+def _elastic_field(nodes, triangles, displacement, nodes_b, values_b, shape, cfg) -> np.ndarray:
+    """Interior solution plus the elastic solution on the rest of the frame.
+
+    The exterior problem has the contour datum on the inner boundary and 0 on the
+    frame edge (so the field is also periodic for the FFT).  Because the contour
+    carries a Dirichlet condition the two problems decouple and the interior is
+    untouched.  Pixels the triangles do not cover (exactly on an edge) take the
+    nearest covered pixel.
+    """
+    from scipy import ndimage
+
+    height, width = shape
+    grid_x, grid_y = np.meshgrid(np.arange(1, width + 1), np.arange(1, height + 1))
+
+    ext_nodes, ext_tri = mesh_frame_exterior(nodes_b, shape, cfg.frame_mesh_size)
+    on_edge = (
+        (ext_nodes[:, 0] == 1) | (ext_nodes[:, 0] == width)
+        | (ext_nodes[:, 1] == 1) | (ext_nodes[:, 1] == height)
+    )
+    edge = ext_nodes[on_edge]
+    ext_u = solve_dirichlet(
+        ext_nodes, ext_tri,
+        np.vstack([nodes_b, edge]), np.vstack([values_b, np.zeros_like(edge)]),
+        young=cfg.young, poisson=cfg.poisson, solver=cfg.solver,
+    )
+
+    inside = _on_triangles(nodes, triangles, displacement, grid_x, grid_y)
+    outside = _on_triangles(ext_nodes, ext_tri, ext_u, grid_x, grid_y)
+    out = np.where(np.isnan(inside), outside, inside)
+
+    missing = np.isnan(out).any(axis=-1)
+    if missing.any():
+        _, (iy, ix) = ndimage.distance_transform_edt(missing, return_indices=True)
+        out = out[iy, ix]
+    return out.astype(np.float32)
 
 
 def rasterize_boundary(

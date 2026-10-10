@@ -177,9 +177,9 @@ def robustness_table(
             if region == "frame":
                 where = None
             elif region == "clean_mask":
-                where = clean_masks[1:]
+                where = ~clean_masks[1:]
             elif region == "intersection":
-                where = clean_masks[1:] & stack[1:]
+                where = ~clean_masks[1:] & ~stack[1:]
             else:
                 raise ValueError(f"unknown region {region!r}")
 
@@ -254,6 +254,11 @@ def operator_difference(
 DEPTH_BINS = ((0, 3), (3, 6), (6, 12), (12, 24), (24, 48), (48, 10_000))
 
 
+# NOTE on polarity: the stored masks (and their perturbed versions) are True on
+# the BACKGROUND and False on the nucleus; contour_image inverts them.  Every
+# "inside the nucleus" region below is therefore ``~mask``.  Before this was
+# fixed, "clean_mask"/"intersection" and the depth profile were computed over
+# the background, where the FEM field is zero by construction.
 def depth_profile(
     operators: list[Operator],
     sources: list[str] | None = None,
@@ -297,7 +302,7 @@ def depth_profile(
         for name in names:
             spec = PERTURBATIONS[name]
             stack, _ = perturbed_masks(seq.source, name, clean_masks, prefer=prefer)
-            interior = clean_masks[1:] & stack[1:]
+            interior = ~clean_masks[1:] & ~stack[1:]
             depth = np.stack([ndimage.distance_transform_edt(f) for f in interior])
 
             for operator in operators:

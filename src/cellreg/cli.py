@@ -54,6 +54,13 @@ def _add_fem_args(parser: argparse.ArgumentParser) -> None:
         help="sparse_direct is the default; dense_saddle reproduces the original",
     )
     group.add_argument(
+        "--extension",
+        default="none",
+        choices=["none", "elastic"],
+        help="field outside the nucleus: 'none' jumps to 0 at the contour (the published "
+        "targets), 'elastic' continues the elastic solution to 0 on the frame edge",
+    )
+    group.add_argument(
         "--raster-bounds",
         default="fixed",
         choices=["fixed", "legacy"],
@@ -73,6 +80,7 @@ def _fem_config(args):
         mesh_size=args.mesh_size,
         solver=args.fem_solver,
         raster_bounds=args.raster_bounds,
+        extension=getattr(args, "extension", "none"),
     )
 
 
@@ -274,6 +282,7 @@ def cmd_build_pairs(args) -> int:
             "stride": args.stride,
             "max_pairs": args.max_pairs,
             "dtype": args.dtype,
+            "pairs_root": args.pairs_root,
         },
     )
     try:
@@ -285,6 +294,7 @@ def cmd_build_pairs(args) -> int:
                 stride=args.stride,
                 max_pairs=args.max_pairs,
                 dtype=args.dtype,
+                root=Path(args.pairs_root) if args.pairs_root else None,
                 progress=not args.quiet,
             )
             meta = json.loads((out / "meta.json").read_text())
@@ -325,10 +335,11 @@ def cmd_train(args) -> int:
         split_scheme=args.split,
         split_seed=args.split_seed,
         held_out=args.held_out,
+        pairs_root=args.pairs_root,
         sequences=list(args.sequences),
     )
 
-    stores = load_pairs(args.sequences)
+    stores = load_pairs(args.sequences, Path(args.pairs_root) if args.pairs_root else None)
     split = make_split(stores, cfg.split_scheme, cfg.split_seed, held_out=cfg.held_out)
     print(f"split {cfg.split_scheme}: {split.counts()}")
 
@@ -700,6 +711,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--stride", type=int, default=1, help="keep every Nth frame (laptop profile)")
     p.add_argument("--max-pairs", type=int, help="cap the pairs per sequence")
     p.add_argument("--dtype", default="float32", choices=["float32", "float16"])
+    p.add_argument("--pairs-root", help="write the pairs here instead of data/derived/pairs")
     p.set_defaults(func=cmd_build_pairs)
 
     p = sub.add_parser("train", help="train one learned operator")
@@ -726,6 +738,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--split", default="random", choices=["random", "frame_disjoint", "loso"])
     p.add_argument("--split-seed", type=int, default=0)
     p.add_argument("--held-out", help="sequence to hold out (required for --split loso)")
+    p.add_argument("--pairs-root", help="read the pairs from here instead of data/derived/pairs")
     p.set_defaults(func=cmd_train)
 
     p = sub.add_parser("eval-landmarks", help="registration error on the annotated landmarks")

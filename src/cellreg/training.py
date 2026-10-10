@@ -48,6 +48,7 @@ class TrainConfig:
     split_scheme: str = "random"
     split_seed: int = 0
     held_out: str | None = None
+    pairs_root: str | None = None  # None -> data/derived/pairs
     sequences: list[str] = field(default_factory=lambda: ["all"])
 
     def to_dict(self) -> dict:
