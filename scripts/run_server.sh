@@ -330,6 +330,32 @@ if want loso; then
 fi
 
 # --------------------------------------------------------------------------
+# Stage: FEM with a low-pass filter as a baseline (no training)
+# --------------------------------------------------------------------------
+# Does truncating the FEM field to K modes (FEM-T) or low-passing the Dirichlet
+# datum to M harmonics (FEM-S) give what U-NO gives?  The whole curve, not one
+# value: picking K or M by landmark error would be fitting to the test.  The
+# `inf` points must reproduce plain FEM exactly.  `bash scripts/run_server.sh
+# filtered`, then `uv run python scripts/filtered_fem_report.py`.
+if want filtered; then
+    echo "== filtered FEM baselines =="
+    # The three-seed U-NO mean needs seeds 1 and 2 on the landmarks (GPU).
+    step seeds-table2 eval-landmarks --operators fem uno@train-uno-s1 uno@train-uno-s2 \
+        --sequences all --device auto
+    # plain FEM, then each `inf` point while its cache entry is still hot
+    FFEM=(fem fem_trunc:inf fem_smooth:inf fem_trunc:8 fem_trunc:12 fem_trunc:16
+          fem_trunc:24 fem_trunc:32 fem_smooth:2 fem_smooth:4 fem_smooth:8 fem_smooth:16)
+    step ffem-accuracy eval-landmarks --operators "${FFEM[@]}" --sequences all --device cpu
+    step ffem-robustness robustness --operators "${FFEM[@]}" --sequences all \
+        --masks stored_only --region intersection --reference fem --device cpu
+    step ffem-depth depth-profile --operators "${FFEM[@]}" --sequences all \
+        --masks stored_only --device cpu
+    step ffem-runtime-cpu runtime --operators fem fem_trunc:24 fem_smooth:8 fem_trunc:16 fem_smooth:4 \
+        --source Series015 --n-pairs 20 --repeats 5 --device cpu
+    echo
+fi
+
+# --------------------------------------------------------------------------
 # package
 # --------------------------------------------------------------------------
 if [[ "$DRY" != "1" ]]; then

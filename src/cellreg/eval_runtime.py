@@ -17,7 +17,13 @@ import pandas as pd
 from . import sequences
 from .contours.extract import boundary_displacement
 from .fem.mesh import mesh_polygon
-from .fem.operator import FEMConfig, rasterize_boundary
+from .fem.operator import (
+    FEMConfig,
+    rasterize_boundary,
+    smooth_boundary,
+    solve_pair,
+    truncate_modes,
+)
 from .fem.solve import solve_dirichlet
 from .operators import Operator
 
@@ -94,8 +100,9 @@ def benchmark(
     for operator in operators:
         if operator.kind == "fem":
 
-            def solve() -> None:
+            def solve(harmonics=operator.harmonics) -> None:
                 for nodes, values in boundary:
+                    values = smooth_boundary(values, harmonics)
                     mesh_nodes, triangles = mesh_polygon(nodes, cfg.mesh_size)
                     solve_dirichlet(
                         mesh_nodes,
@@ -108,6 +115,17 @@ def benchmark(
                     )
 
             mean, std = _time(solve, repeats)
+            note = f"solver={cfg.solver}"
+            if operator.modes is not None:
+                # Grid interpolation is excluded for every FEM row alike; FEM-T
+                # adds only the FFT truncation of the already rasterised field.
+                grids = [solve_pair(masks[t + 1], masks[t], cfg) for t in range(n_pairs)]
+                t_mean, _ = _time(
+                    lambda grids=grids, k=operator.modes: [truncate_modes(g, k) for g in grids],
+                    repeats,
+                )
+                mean += t_mean
+                note += f", incl. truncation {1e3 * t_mean / n_pairs:.2f} ms"
             records.append(
                 {
                     "operator": operator.name,
@@ -118,7 +136,7 @@ def benchmark(
                     "solve_std_ms": 1e3 * std / n_pairs,
                     "batched_ms": None,
                     "total_ms": 1e3 * (pre_per_pair + mean / n_pairs),
-                    "note": f"solver={cfg.solver}",
+                    "note": note,
                 }
             )
             continue

@@ -19,6 +19,10 @@ from .models import MODELS, get_spec
 
 __all__ = ["Operator", "resolve_operator", "FEM"]
 
+#: One-entry cache of the last FEM stack: the FEM-T sweep and plain FEM run on
+#: the same masks back to back in every command, and only differ after the solve.
+_last_fem: tuple[tuple, np.ndarray] | None = None
+
 
 @dataclass
 class Operator:
@@ -33,6 +37,10 @@ class Operator:
     #: how this model's inputs were rasterised during training; must match, or
     #: the model is evaluated on a different input distribution than it saw.
     raster_bounds: str = "fixed"
+    #: FEM-T(K): truncate the FEM field to K Fourier modes (kind "fem" only).
+    modes: int | None = None
+    #: FEM-S(M): keep harmonics 0..M of the Dirichlet datum (kind "fem" only).
+    harmonics: int | None = None
 
     def fields(
         self,
@@ -49,6 +57,9 @@ class Operator:
         if cfg is not None and cfg.raster_bounds != self.raster_bounds:
             cfg = dataclasses.replace(cfg, raster_bounds=self.raster_bounds)
 
+        if self.kind == "fem":
+            return self._fem_fields(source, masks, cfg or FEMConfig(), progress)
+
         return sequence_fields(
             "fem" if self.kind == "fem" else self.model,
             source,
@@ -60,6 +71,26 @@ class Operator:
             progress=progress,
         )
 
+    def _fem_fields(self, source, masks, cfg: FEMConfig, progress: bool) -> np.ndarray:
+        global _last_fem
+        import dataclasses
+        import hashlib
+
+        from . import sequences
+        from .fem.operator import truncate_modes
+        from .inference import fem_sequence_fields
+
+        masks = sequences.load_masks(source) if masks is None else masks
+        cfg = dataclasses.replace(cfg, boundary_harmonics=self.harmonics)
+        key = (hashlib.sha1(np.ascontiguousarray(masks).tobytes()).hexdigest(), masks.shape,
+               repr(cfg.to_dict()))
+        if _last_fem is None or _last_fem[0] != key:
+            _last_fem = (key, fem_sequence_fields(masks, cfg, progress=progress))
+        fields = _last_fem[1]
+        if self.modes is None:
+            return fields
+        return np.stack([truncate_modes(f, self.modes) for f in fields])
+
     def to_dict(self) -> dict:
         return {
             "name": self.name,
@@ -69,6 +100,8 @@ class Operator:
             "checkpoint": str(self.checkpoint) if self.checkpoint else None,
             "run_id": self.run_id,
             "raster_bounds": self.raster_bounds,
+            "modes": self.modes,
+            "harmonics": self.harmonics,
         }
 
 
@@ -89,6 +122,10 @@ def resolve_operator(
         <model>                   with --checkpoint or --run
         <model>@<run_id>          weights from a run's best checkpoint
         <model>:<path.pth>        weights from an explicit file
+        fem_trunc:<K>             FEM field truncated to K Fourier modes (FEM-T)
+        fem_smooth:<M>            FEM on the datum low-passed to M harmonics (FEM-S)
+
+    ``K`` or ``M`` may be ``inf``, which must reproduce plain FEM exactly.
 
     With neither suffix nor flag, falls back to
     ``data/raw/checkpoints/<model>.pth`` if it exists, which is where the
@@ -96,6 +133,12 @@ def resolve_operator(
     """
     if spec == "fem":
         return FEM
+    for prefix, field, letter in (("fem_trunc:", "modes", "T"), ("fem_smooth:", "harmonics", "S")):
+        if spec.startswith(prefix):
+            value = spec[len(prefix):]
+            n = None if value == "inf" else int(value)
+            return Operator(name=spec, label=f"FEM-{letter}({'∞' if n is None else n})",
+                            kind="fem", **{field: n})
 
     model = spec
     if "@" in spec:

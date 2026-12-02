@@ -161,3 +161,32 @@ def test_stored_masks_are_true_on_the_background():
     field = solve_pair(masks[5], masks[4], FEMConfig())
     on = np.linalg.norm(field, axis=-1) > 0
     assert (on & ~masks[5]).sum() > 10 * (on & masks[5]).sum()
+
+
+def test_filtered_fem_baselines_reduce_to_fem_at_infinity(disk_mask, ellipse_mask):
+    from cellreg.fem.operator import smooth_boundary, truncate_modes
+    from cellreg.operators import resolve_operator
+
+    rng = np.random.default_rng(0)
+    values = rng.normal(size=(100, 2))
+    assert smooth_boundary(values, None) is values
+    np.testing.assert_allclose(smooth_boundary(values, 50), values, atol=1e-12)
+    smooth = smooth_boundary(values, 4)
+    assert np.abs(np.fft.rfft(smooth, axis=0)[5:]).max() < 1e-9
+    np.testing.assert_allclose(smooth.mean(axis=0), values.mean(axis=0), atol=1e-12)
+
+    # Mode layout of neuralop 0.2.0 SpectralConv2d: [:K/2] and [-K/2:] rows, [:K/2] cols.
+    field = rng.normal(size=(40, 30, 2)).astype(np.float32)
+    spec = np.fft.rfft2(truncate_modes(field, 8), axes=(0, 1))
+    kept = np.abs(spec).max(axis=-1) > 1e-4
+    assert kept[:4, :4].all() and kept[-4:, :4].all()
+    # irfft2 makes the kept column 0 Hermitian, which can also light up row K/2 there.
+    kept[:5, :4] = kept[-4:, :4] = False
+    assert not kept.any()
+    assert truncate_modes(field, None) is field
+
+    masks = np.stack([ellipse_mask, disk_mask])
+    fem = resolve_operator("fem").fields("", masks=masks)
+    for spec_ in ("fem_trunc:inf", "fem_smooth:inf"):
+        np.testing.assert_array_equal(resolve_operator(spec_).fields("", masks=masks), fem)
+    assert not np.allclose(resolve_operator("fem_smooth:2").fields("", masks=masks), fem)

@@ -20,6 +20,7 @@ from cellreg.fem.mesh import mesh_polygon
 from dataclasses import replace
 
 from cellreg.fem.operator import FEMConfig, solve_pair
+from cellreg.fem.operator import truncate_modes as truncate
 from cellreg.fem.solve import solve_dirichlet
 from cellreg.perturb import PERTURBATIONS, perturbed_masks
 
@@ -82,26 +83,6 @@ def sequence_fields(masks, cfg) -> dict[str, np.ndarray]:
     """Entry t: field on the nucleus of frame t+1 mapping it onto frame t (as in fem.operator)."""
     pairs = [fem_pair(masks[t + 1], masks[t], cfg) for t in range(len(masks) - 1)]
     return {k: np.stack([p[k] for p in pairs]) for k in TARGETS}
-
-
-def truncate(field: np.ndarray, modes: int | None) -> np.ndarray:
-    """Keep the lowest Fourier modes per component, exactly as neuralop 0.2.0 SpectralConv2d.
-
-    There ``half = modes // 2``; along the full axis the slices ``[:half]`` and
-    ``[-half:]`` are kept, along the rfft axis ``[:half]`` (no +1).  Neither FNO nor U-NO
-    here uses domain padding.
-    """
-    if modes is None:
-        return field
-    half = modes // 2
-    out = np.empty_like(field)
-    for c in range(2):
-        spec = np.fft.rfft2(field[..., c])
-        keep = np.zeros(spec.shape, dtype=bool)
-        keep[:half, :half] = True
-        keep[-half:, :half] = True
-        out[..., c] = np.fft.irfft2(np.where(keep, spec, 0), s=field[..., c].shape)
-    return out
 
 
 def main() -> None:

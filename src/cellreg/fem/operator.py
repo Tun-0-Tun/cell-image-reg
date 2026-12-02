@@ -11,7 +11,14 @@ from ..contours.extract import boundary_displacement
 from .mesh import mesh_frame_exterior, mesh_polygon
 from .solve import solve_dirichlet
 
-__all__ = ["FEMConfig", "solve_pair", "rasterize_boundary", "sequence_fields"]
+__all__ = [
+    "FEMConfig",
+    "solve_pair",
+    "smooth_boundary",
+    "truncate_modes",
+    "rasterize_boundary",
+    "sequence_fields",
+]
 
 
 @dataclass(frozen=True)
@@ -42,6 +49,9 @@ class FEMConfig:
     #: agree; only the training targets change.
     extension: str = "none"  # "none" | "elastic"
     frame_mesh_size: float = 20.0  # element size at the frame edge, "elastic" only
+    #: Keep only Fourier harmonics 0..M of the Dirichlet datum along the closed
+    #: contour before solving (the FEM-S(M) baseline); ``None`` keeps all.
+    boundary_harmonics: int | None = None
     stats: dict = field(default_factory=dict, compare=False, repr=False)
 
     def to_dict(self) -> dict:
@@ -54,6 +64,7 @@ class FEMConfig:
             "raster_bounds": self.raster_bounds,
             "extension": self.extension,
             "frame_mesh_size": self.frame_mesh_size,
+            "boundary_harmonics": self.boundary_harmonics,
         }
 
 
@@ -74,6 +85,7 @@ def solve_pair(
     """
     cfg = cfg or FEMConfig()
     nodes_b, values_b = boundary_displacement(mask_domain, mask_target, cfg.n_points)
+    values_b = smooth_boundary(values_b, cfg.boundary_harmonics)
 
     mesh_nodes, triangles = mesh_polygon(nodes_b, cfg.mesh_size)
     displacement = solve_dirichlet(
@@ -100,6 +112,40 @@ def solve_pair(
     if return_boundary:
         return field_xy, (nodes_b, values_b)
     return field_xy
+
+
+def smooth_boundary(values: np.ndarray, harmonics: int | None) -> np.ndarray:
+    """Keep harmonics 0..``harmonics`` of the Dirichlet datum along the closed contour.
+
+    The contour samples are uniform in arc length and the contour is closed, so
+    the datum is a periodic function of the sample index; this low-pass filters
+    segmentation noise in the datum itself, before the solve, and so cannot put
+    Gibbs ripples inside the domain the way truncating the field does.
+    """
+    if harmonics is None:
+        return values
+    spec = np.fft.rfft(values, axis=0)
+    spec[harmonics + 1 :] = 0
+    return np.fft.irfft(spec, n=len(values), axis=0)
+
+
+def truncate_modes(field: np.ndarray, modes: int | None) -> np.ndarray:
+    """Keep the lowest Fourier modes of a ``(H, W, 2)`` field, as neuralop 0.2.0 SpectralConv2d.
+
+    There ``half = modes // 2``; along the full axis the slices ``[:half]`` and
+    ``[-half:]`` are kept, along the rfft axis ``[:half]`` (no +1).  Neither FNO
+    nor U-NO here uses domain padding.  This is the FEM-T(K) baseline: a network
+    that learned FEM exactly but sees only K modes.
+    """
+    if modes is None:
+        return field
+    half = modes // 2
+    spec = np.fft.rfft2(field, axes=(0, 1))
+    keep = np.zeros(spec.shape[:2], dtype=bool)
+    keep[:half, :half] = True
+    keep[-half:, :half] = True
+    spec[~keep] = 0
+    return np.fft.irfft2(spec, s=field.shape[:2], axes=(0, 1)).astype(field.dtype)
 
 
 def _interpolate_to_grid(

@@ -54,11 +54,15 @@ def _git_commit() -> str | None:
 
 def _package_versions() -> dict[str, str]:
     versions = {"python": sys.version.split()[0]}
-    for name in ("numpy", "scipy", "torch", "neuralop"):
+    # Read the installed metadata rather than importing: importing torch here
+    # loads its libomp before gmsh's static one, which aborts FEM runs on macOS.
+    from importlib.metadata import PackageNotFoundError, version
+
+    for name, dist in (("numpy", "numpy"), ("scipy", "scipy"), ("torch", "torch"),
+                       ("neuralop", "neuraloperator")):
         try:
-            module = __import__(name)
-            versions[name] = getattr(module, "__version__", "unknown")
-        except Exception:
+            versions[name] = version(dist)
+        except PackageNotFoundError:
             pass
     return versions
 
