@@ -137,9 +137,19 @@ def robustness(metric: str) -> pd.DataFrame:
 def depth() -> pd.DataFrame:
     ffem = artifact("ffem-depth", "depth_profile")
     server = artifact("depth-profile-v2", "depth_profile")
-    raw = label(pd.concat([ffem, server[server.operator.isin([UNO, FNO])]]))
-    return (raw.groupby(["perturbation_label", "depth_min", "depth_max", "operator", "label"],
-                        as_index=False).deviation.mean())
+    parts = [ffem, server[server.operator.isin([UNO, FNO])]]
+    try:  # U-NO seeds 1-2, `run_server.sh filtered` step ffem-depth-seeds
+        parts.append(artifact("ffem-depth-seeds", "depth_profile"))
+    except FileNotFoundError:
+        pass
+    key = ["perturbation_label", "depth_min", "depth_max"]
+    table = pd.concat(parts).groupby([*key, "operator"], as_index=False).deviation.mean()
+    seeds = table[table.operator.isin((UNO, *SEEDS))]
+    if seeds.operator.nunique() == 3:
+        table = pd.concat([table, seeds.groupby(key, as_index=False).deviation.mean()
+                           .assign(operator=UNO3)])
+    table = table[~table.operator.isin(SEEDS)]
+    return label(table)
 
 
 def figure(summary: pd.DataFrame, out: Path) -> None:
@@ -211,18 +221,22 @@ def main() -> None:
     table.to_csv(out / "loso.csv", index=False)
     print(table.to_string(index=False))
 
-    for metric in ("epe", "mse", "jde"):
-        rob = robustness(metric)
-        rob.to_csv(out / f"robustness_{metric}.csv", index=False)
-        if metric == "epe":
-            wide = rob.assign(v=rob["mean"].map("{:.3f}".format) + " (" + rob.sd.map("{:.3f}".format)
-                              + ") " + rob.below_fem.astype(str) + "/4")
-            print(wide.pivot(index="label", columns="family", values="v")
-                  .reindex(columns=list(FAMILIES)).to_string())
-
-    profile = depth()
-    profile.to_csv(out / "depth_profile.csv", index=False)
     figure(summary, out / "landmark_vs_filter")
+
+    # Robustness and depth come later in `run_server.sh filtered`; report what exists.
+    try:
+        for metric in ("epe", "mse", "jde"):
+            rob = robustness(metric)
+            rob.to_csv(out / f"robustness_{metric}.csv", index=False)
+            if metric == "epe":
+                wide = rob.assign(v=rob["mean"].map("{:.3f}".format) + " ("
+                                  + rob.sd.map("{:.3f}".format) + ") "
+                                  + rob.below_fem.astype(str) + "/4")
+                print(wide.pivot(index="label", columns="family", values="v")
+                      .reindex(index=rob.label.unique(), columns=list(FAMILIES)).to_string())
+        depth().to_csv(out / "depth_profile.csv", index=False)
+    except FileNotFoundError as error:
+        print(f"\nskipped robustness/depth: {error} (run not finished yet?)")
     print(f"\nwritten to {out}")
 
 

@@ -350,6 +350,10 @@ if want filtered; then
         --masks stored_only --region intersection --reference fem --device cpu
     step ffem-depth depth-profile --operators "${FFEM[@]}" --sequences all \
         --masks stored_only --device cpu
+    # U-NO's depth response on T3 is the one place filtering does not reproduce
+    # it; seed 0 alone cannot carry that, so seeds 1 and 2 as well (GPU).
+    step ffem-depth-seeds depth-profile --operators uno@train-uno-s1 uno@train-uno-s2 \
+        --sequences all --masks stored_only --device auto
     step ffem-runtime-cpu runtime --operators fem fem_trunc:24 fem_smooth:8 fem_trunc:16 fem_smooth:4 \
         --source Series015 --n-pairs 20 --repeats 5 --device cpu
     echo
