@@ -50,6 +50,9 @@ class TrainConfig:
     held_out: str | None = None
     pairs_root: str | None = None  # None -> data/derived/pairs
     sequences: list[str] = field(default_factory=lambda: ["all"])
+    #: 1-based epochs whose weights are kept as checkpoints/epoch_NNN.pth, for
+    #: following what the model learns over training (best/last are always kept).
+    save_epochs: list[int] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -248,6 +251,9 @@ def train(
             lr=optimizer.param_groups[0]["lr"],
             seconds=round(time.time() - started, 2),
         )
+
+        if epoch + 1 in cfg.save_epochs:
+            torch.save(model.state_dict(), run.checkpoints / f"epoch_{epoch + 1:03d}.pth")
 
         improved = val_loss < best_val
         if improved:

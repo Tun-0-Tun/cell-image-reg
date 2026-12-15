@@ -121,6 +121,7 @@ def resolve_operator(
         fem                       the finite-element reference
         <model>                   with --checkpoint or --run
         <model>@<run_id>          weights from a run's best checkpoint
+        <model>@<run_id>:<N>      weights saved after epoch N (train --save-epochs)
         <model>:<path.pth>        weights from an explicit file
         fem_trunc:<K>             FEM field truncated to K Fourier modes (FEM-T)
         fem_smooth:<M>            FEM on the datum low-passed to M harmonics (FEM-S)
@@ -141,8 +142,12 @@ def resolve_operator(
                             kind="fem", **{field: n})
 
     model = spec
+    epoch: int | None = None
     if "@" in spec:
         model, run_id = spec.split("@", 1)
+        if ":" in run_id:
+            run_id, epoch_text = run_id.split(":", 1)
+            epoch = int(epoch_text)
     elif ":" in spec:
         model, checkpoint = spec.split(":", 1)
 
@@ -155,7 +160,9 @@ def resolve_operator(
         # The run knows how it was trained; that always wins over the flag.
         raster_bounds = record["config"].get("raster_bounds", raster_bounds)
         path = record["dir"] / "checkpoints" / "best.pth"
-        if not path.exists():
+        if epoch is not None:
+            path = record["dir"] / "checkpoints" / f"epoch_{epoch:03d}.pth"
+        elif not path.exists():
             path = record["dir"] / "checkpoints" / "last.pth"
     elif checkpoint:
         path = Path(checkpoint)
@@ -171,9 +178,12 @@ def resolve_operator(
         )
 
     name = f"{model}@{run_id}" if run_id else model
+    label = get_spec(model).label
+    if epoch is not None:
+        name, label = f"{name}:{epoch}", f"{label} (epoch {epoch})"
     return Operator(
         name=name,
-        label=get_spec(model).label,
+        label=label,
         kind="model",
         model=model,
         checkpoint=path,

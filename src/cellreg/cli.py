@@ -337,6 +337,7 @@ def cmd_train(args) -> int:
         held_out=args.held_out,
         pairs_root=args.pairs_root,
         sequences=list(args.sequences),
+        save_epochs=list(args.save_epochs),
     )
 
     stores = load_pairs(args.sequences, Path(args.pairs_root) if args.pairs_root else None)
@@ -631,6 +632,57 @@ def cmd_runtime(args) -> int:
     return 0
 
 
+def cmd_boundary_spectrum(args) -> int:
+    import pandas as pd
+
+    from .data.pairs import load_pairs
+    from .data.splits import Split
+    from .eval_spectrum import band_summary, boundary_spectrum
+    from .runs import Run, load_run
+
+    operators = _resolve_operators(args)
+    device = _resolve_device(args.device)
+    split = Split.from_json((load_run(args.split_run)["dir"] / "split.json").read_text())
+    stores = load_pairs(list(split.parts[args.part]), Path(args.pairs_root) if args.pairs_root else None)
+
+    run = Run.create(
+        "spectrum",
+        name=args.name,
+        note=args.note,
+        overwrite=args.overwrite,
+        config={
+            "operators": [o.to_dict() for o in operators],
+            "split_run": args.split_run,
+            "part": args.part,
+            "cut": args.cut,
+            "depth": args.depth,
+            "device": device,
+        },
+    )
+    try:
+        spectra, pairs = [], []
+        for operator in operators:
+            spectrum, per_pair = boundary_spectrum(
+                operator, stores, split, args.part, device=device, cut=args.cut, depth=args.depth
+            )
+            spectra.append(spectrum)
+            pairs.append(per_pair)
+            if not args.quiet:
+                print(f"  {operator.name}: {len(per_pair)} pairs")
+        pairs = pd.concat(pairs, ignore_index=True)
+        summary = band_summary(pairs)
+        run.save_table("spectrum", pd.concat(spectra, ignore_index=True))
+        run.save_table("pairs", pairs)
+        run.save_table("bands", summary)
+        print(summary.to_string(index=False, float_format=lambda v: f"{v:8.4f}"))
+        run.save_summary({"bands": json.loads(summary.to_json(orient="records"))})
+        print(f"\nwritten to {run.dir}")
+    except Exception as error:
+        run.fail(f"{type(error).__name__}: {error}")
+        raise
+    return 0
+
+
 def cmd_figures(args) -> int:
     from .figures.build import build_figures
 
@@ -739,6 +791,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--split-seed", type=int, default=0)
     p.add_argument("--held-out", help="sequence to hold out (required for --split loso)")
     p.add_argument("--pairs-root", help="read the pairs from here instead of data/derived/pairs")
+    p.add_argument("--save-epochs", nargs="*", type=int, default=[], metavar="N",
+                   help="also keep the weights after these epochs (1-based)")
     p.set_defaults(func=cmd_train)
 
     p = sub.add_parser("eval-landmarks", help="registration error on the annotated landmarks")
@@ -829,6 +883,19 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--repeats", type=int, default=3)
     p.add_argument("--batch-size", type=int, default=8)
     p.set_defaults(func=cmd_runtime)
+
+    p = sub.add_parser(
+        "boundary-spectrum", help="harmonics of the predicted field along the contour vs the datum"
+    )
+    _operators_arg(p)
+    _add_run_args(p)
+    p.add_argument("--split-run", required=True, help="training run whose split.json picks the pairs")
+    p.add_argument("--part", default="test", choices=["train", "val", "test"])
+    p.add_argument("--cut", type=int, default=8, help="last harmonic of the low band (default: 8)")
+    p.add_argument("--depth", type=int, default=3,
+                   help="read the fields this many px inside the contour (default: 3)")
+    p.add_argument("--pairs-root", help="read the pairs from here instead of data/derived/pairs")
+    p.set_defaults(func=cmd_boundary_spectrum)
 
     p = sub.add_parser("figures", help="rebuild the manuscript figures from stored tables")
     p.add_argument("which", nargs="*", default=["all"], help="figure names, or 'all'")

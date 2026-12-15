@@ -8,6 +8,8 @@ continued to the frame by zero-valued frame-edge nodes ("extended").
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import numpy as np
 import pandas as pd
 from scipy import ndimage
@@ -17,8 +19,6 @@ from cellreg import sequences
 from cellreg.contours.extract import boundary_displacement
 from cellreg.eval_robustness import DEPTH_BINS
 from cellreg.fem.mesh import mesh_polygon
-from dataclasses import replace
-
 from cellreg.fem.operator import FEMConfig, solve_pair
 from cellreg.fem.operator import truncate_modes as truncate
 from cellreg.fem.solve import solve_dirichlet

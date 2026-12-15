@@ -360,6 +360,45 @@ if want filtered; then
 fi
 
 # --------------------------------------------------------------------------
+# Stage: mechanism -- what U-NO learns, epoch by epoch (plan, block 1)
+# --------------------------------------------------------------------------
+# Table 2's U-NO again, with the weights kept along the way and no early stop
+# (train-uno-s0 ran all 100 epochs anyway).  Each kept checkpoint is scored on
+# the landmarks and on how it treats the field's harmonics along the contour;
+# the epoch is never chosen by landmark error.  Then the mode sweep's
+# sensitivity on the corrected masks: modes-robustness predates cd1c88b.
+# `uv run python scripts/mechanism_report.py` builds the tables and figures.
+if want mechanism; then
+    echo "== mechanism: U-NO epoch by epoch, mode sweep on corrected masks =="
+    SAVED=(1 2 5 10 20 30 40 50 60 70 80 90 100)
+    step train-uno-epochs train --model uno --seed 0 --split random "${train_args[@]}" \
+        --patience 0 --save-epochs "${SAVED[@]}"
+    EPOCH_OPS=()
+    for e in "${SAVED[@]}"; do
+        [[ -f "$CELLREG_RUNS/train-uno-epochs/checkpoints/epoch_$(printf %03d "$e").pth" ]] \
+            && EPOCH_OPS+=("uno@train-uno-epochs:$e")
+    done
+    if [[ ${#EPOCH_OPS[@]} -gt 0 ]]; then
+        step epochs-landmarks eval-landmarks --operators "${EPOCH_OPS[@]}" --sequences all --device auto
+        read_lines_into SEED_OPS < <(operators_from s0 uno; operators_from s1 uno; operators_from s2 uno)
+        SEED_OPS=($(printf '%s\n' "${SEED_OPS[@]}" | grep -v '^fem$'))
+        # test pairs of the random split, the same for every seed
+        step epochs-spectrum boundary-spectrum --operators fem fem_smooth:8 fem_trunc:16 \
+            "${EPOCH_OPS[@]}" "${SEED_OPS[@]}" --split-run train-uno-epochs --device auto
+    fi
+    read_lines_into MODE_OPS < <(operators_from s0 \
+        uno_modes4 uno_modes8 uno_modes16 uno uno_modes32 \
+        uno_modes8_matched uno_modes32_matched)
+    if [[ ${#MODE_OPS[@]} -gt 1 ]]; then
+        step modes-robustness-v2 robustness --operators "${MODE_OPS[@]}" --sequences all \
+            --masks stored_only --region intersection --reference fem --device auto
+        step modes-depth-v2 depth-profile --operators "${MODE_OPS[@]}" --sequences all \
+            --masks stored_only --device auto
+    fi
+    echo
+fi
+
+# --------------------------------------------------------------------------
 # package
 # --------------------------------------------------------------------------
 if [[ "$DRY" != "1" ]]; then
