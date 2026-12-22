@@ -53,6 +53,8 @@ class TrainConfig:
     #: 1-based epochs whose weights are kept as checkpoints/epoch_NNN.pth, for
     #: following what the model learns over training (best/last are always kept).
     save_epochs: list[int] = field(default_factory=list)
+    #: >0: train on a canonical grid of this size (cellreg.inputs); 0 = the frame
+    canonical_grid: int = 0
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -169,23 +171,15 @@ def train(
     device = resolve_device(cfg.device)
     set_seed(cfg.seed)
 
-    needs_channel = spec.in_channels == 3
-    train_set = PairDataset(
-        stores,
-        split,
-        "train",
-        with_intensity_channel=needs_channel,
+    inputs = dict(
+        with_intensity_channel=spec.extra_channel == "intensity",
         with_images=gamma > 0,
         raster_bounds=cfg.raster_bounds,
+        with_sdf=spec.extra_channel == "sdf",
+        grid=cfg.canonical_grid,
     )
-    val_set = PairDataset(
-        stores,
-        split,
-        "val",
-        with_intensity_channel=needs_channel,
-        with_images=gamma > 0,
-        raster_bounds=cfg.raster_bounds,
-    )
+    train_set = PairDataset(stores, split, "train", **inputs)
+    val_set = PairDataset(stores, split, "val", **inputs)
     train_loader = make_loader(train_set, cfg.batch_size, True, cfg.num_workers, cfg.seed)
     val_loader = make_loader(val_set, cfg.batch_size, False, cfg.num_workers, cfg.seed)
 

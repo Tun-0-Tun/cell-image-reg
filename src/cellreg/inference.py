@@ -14,6 +14,7 @@ import numpy as np
 from . import sequences
 from .contours.extract import boundary_displacement
 from .fem.operator import FEMConfig, rasterize_boundary, solve_pair
+from .inputs import field_from_grid, make_input
 
 __all__ = [
     "boundary_inputs",
@@ -56,25 +57,40 @@ def model_sequence_fields(
     batch_size: int = 8,
     progress: bool = False,
     in_channels: int | None = None,
+    extra: str | None = "intensity",
+    grid: int = 0,
 ) -> np.ndarray:
     """Predicted fields for consecutive frames, ``(T-1, H, W, 2)``.
 
-    ``images`` is required only for a model with a third input channel; the
+    ``images`` is required only for a model with an intensity channel; the
     channel carries the frame the problem is posed on, i.e. frame ``t+1``.
+    ``extra="sdf"`` and ``grid`` build the inputs of the synthetic-trained
+    models (cellreg.inputs); ``grid`` fields are mapped back onto the frame.
     """
     import torch
 
-    inputs = boundary_inputs(masks, cfg)  # (T-1, H, W, 2)
-    tensor = torch.from_numpy(inputs).float().permute(0, 3, 1, 2)  # (T-1, 2, H, W)
-
-    if in_channels is None:
-        in_channels = _model_in_channels(model)
-    if in_channels == 3:
+    windows = None
+    if extra == "sdf" or grid:
+        cfg = cfg or FEMConfig()
+        built = [
+            make_input(*boundary_displacement(masks[t + 1], masks[t], cfg.n_points),
+                       masks.shape[1:], cfg.raster_bounds, with_sdf=extra == "sdf", grid=grid)
+            for t in range(len(masks) - 1)
+        ]
+        tensor = torch.from_numpy(np.stack([b[0] for b in built]))
+        windows = [b[1] for b in built]
+        in_channels = tensor.shape[1]
+    else:
+        inputs = boundary_inputs(masks, cfg)  # (T-1, H, W, 2)
+        tensor = torch.from_numpy(inputs).float().permute(0, 3, 1, 2)  # (T-1, 2, H, W)
+        if in_channels is None:
+            in_channels = _model_in_channels(model)
+    if in_channels == 3 and extra == "intensity":
         if images is None:
             raise ValueError("this model takes an intensity channel; pass images=")
-        extra = torch.from_numpy(images[1:]).float().unsqueeze(1)  # frame t+1
-        tensor = torch.cat([tensor, extra], dim=1)
-    elif in_channels != 2:
+        image_channel = torch.from_numpy(images[1:]).float().unsqueeze(1)  # frame t+1
+        tensor = torch.cat([tensor, image_channel], dim=1)
+    elif in_channels not in (2, 3):
         raise ValueError(f"unsupported input channel count {in_channels}")
 
     model = model.to(device).eval()
@@ -89,7 +105,10 @@ def model_sequence_fields(
         for start in chunks:
             batch = tensor[start : start + batch_size].to(device)
             outputs.append(model(batch).permute(0, 2, 3, 1).cpu().numpy())
-    return np.concatenate(outputs, axis=0).astype(np.float32)
+    fields = np.concatenate(outputs, axis=0).astype(np.float32)
+    if grid:
+        fields = np.stack([field_from_grid(f, w, masks.shape[1:]) for f, w in zip(fields, windows, strict=True)])
+    return fields
 
 
 def _model_in_channels(model) -> int:
@@ -114,6 +133,7 @@ def sequence_fields(
     cfg: FEMConfig | None = None,
     device: str = "cpu",
     progress: bool = False,
+    grid: int = 0,
 ) -> np.ndarray:
     """Fields for one sequence from either operator.
 
@@ -133,7 +153,7 @@ def sequence_fields(
         raise ValueError(f"operator {operator!r} needs a checkpoint")
     spec = get_spec(name)
     model = load_checkpoint(name, checkpoint, device)
-    images = sequences.load_images(source) if spec.in_channels == 3 else None
+    images = sequences.load_images(source) if spec.extra_channel == "intensity" else None
     return model_sequence_fields(
         model,
         masks,
@@ -142,4 +162,6 @@ def sequence_fields(
         device=device,
         progress=progress,
         in_channels=spec.in_channels,
+        extra=spec.extra_channel,
+        grid=grid,
     )

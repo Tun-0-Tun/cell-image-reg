@@ -21,6 +21,7 @@ from torch.utils.data import Dataset, Sampler
 
 from .. import sequences
 from ..fem.operator import rasterize_boundary
+from ..inputs import field_to_grid, make_input
 from .pairs import PairStore
 from .splits import Split
 
@@ -46,8 +47,12 @@ class PairDataset(Dataset):
         with_intensity_channel: bool = False,
         with_images: bool = False,
         raster_bounds: str = "fixed",
+        with_sdf: bool = False,
+        grid: int = 0,
     ):
         self.stores = stores
+        self.with_sdf = with_sdf
+        self.grid = grid
         self.with_intensity_channel = with_intensity_channel
         self.with_images = with_images
         self.raster_bounds = raster_bounds
@@ -73,10 +78,18 @@ class PairDataset(Dataset):
         store = self.stores[source]
         height, width = store.shape
 
-        boundary = rasterize_boundary(
-            store.nodes[k], store.values[k], (height, width), self.raster_bounds
-        )
-        channels = [boundary[..., 0], boundary[..., 1]]
+        target = np.asarray(store.targets[k], dtype=np.float32)
+        if self.with_sdf or self.grid:
+            built, window = make_input(store.nodes[k], store.values[k], (height, width),
+                                       self.raster_bounds, with_sdf=self.with_sdf, grid=self.grid)
+            channels = list(built)
+            if window is not None:
+                target = field_to_grid(target, window, self.grid)
+        else:
+            boundary = rasterize_boundary(
+                store.nodes[k], store.values[k], (height, width), self.raster_bounds
+            )
+            channels = [boundary[..., 0], boundary[..., 1]]
 
         frame_i, frame_j = (int(v) for v in store.index[k])
         images = None
@@ -94,7 +107,7 @@ class PairDataset(Dataset):
 
         item = {
             "input": torch.from_numpy(np.stack(channels)).float(),
-            "target": torch.from_numpy(np.ascontiguousarray(store.targets[k])).float().permute(2, 0, 1),
+            "target": torch.from_numpy(np.ascontiguousarray(target)).permute(2, 0, 1),
             "source": source,
         }
         if self.with_images:

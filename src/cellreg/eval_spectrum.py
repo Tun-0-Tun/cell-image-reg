@@ -89,9 +89,12 @@ def _field_fn(operator: Operator, stores, split: Split, part: str, device: str):
     from .data.torch_dataset import PairDataset
     from .models import get_spec, load_checkpoint
 
+    if operator.canonical_grid:
+        raise ValueError("boundary-spectrum reads frame fields; canonical-grid models are not supported")
     spec = get_spec(operator.model)
     model = load_checkpoint(operator.model, operator.checkpoint, device).eval()
-    dataset = PairDataset(stores, split, part, with_intensity_channel=spec.in_channels == 3,
+    dataset = PairDataset(stores, split, part, with_intensity_channel=spec.extra_channel == "intensity",
+                          with_sdf=spec.extra_channel == "sdf",
                           raster_bounds=operator.raster_bounds)
     position = {item: n for n, item in enumerate(dataset.items)}
 

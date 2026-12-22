@@ -27,10 +27,17 @@ class ModelSpec:
     kwargs: dict[str, Any] = field(default_factory=dict)
     gamma: float = 0.0  # weight of the intensity term; 0 = operator loss only
     n_params: int | None = None  # filled in by build_model / count_parameters
+    #: what a third input channel carries: the frame image ("intensity") or the
+    #: signed distance to the contour ("sdf", see cellreg.inputs)
+    third: str = "intensity"
 
     @property
     def in_channels(self) -> int:
         return int(self.kwargs["in_channels"])
+
+    @property
+    def extra_channel(self) -> str | None:
+        return self.third if self.in_channels == 3 else None
 
     @property
     def uses_intensity(self) -> bool:
@@ -143,6 +150,18 @@ MODELS.update({f"uno_modes{m}": _uno_with_modes(m) for m in (4, 8, 16, 32)})
 #: Capacity-matched controls, both within 3% of the baseline's 14.4M parameters.
 MODELS["uno_modes8_matched"] = _uno_with_modes(8, hidden=184, suffix="_matched")
 MODELS["uno_modes32_matched"] = _uno_with_modes(32, hidden=48, suffix="_matched")
+
+
+#: For training on synthetic nuclei: the same architectures with the signed
+#: distance to the contour as a third channel (cellreg.inputs).
+MODELS["uno_sdf"] = ModelSpec(
+    name="uno_sdf", label="U-NO + SDF", arch="UNO",
+    kwargs={**MODELS["uno"].kwargs, "in_channels": 3}, third="sdf",
+)
+MODELS["fno_small_sdf"] = ModelSpec(
+    name="fno_small_sdf", label="FNO (small) + SDF", arch="FNO",
+    kwargs={**MODELS["fno_small"].kwargs, "in_channels": 3}, third="sdf",
+)
 
 
 def get_spec(name: str) -> ModelSpec:

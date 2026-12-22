@@ -399,6 +399,39 @@ if want mechanism; then
 fi
 
 # --------------------------------------------------------------------------
+# Stage: an operator trained on synthetic nuclei only (plan, block 2)
+# --------------------------------------------------------------------------
+# Generator calibrated to the datum spectrum of neighbouring real frames (masks
+# only), 25k pairs through the real FEM pipeline (one core, ~1.5-2 h, ~14 GB in
+# float16), then U-NO with a signed-distance channel twice: on the frame, and
+# on a 128x128 canonical grid.  Ten epochs of 20k pairs is about the number of
+# samples Table 2's U-NO saw.  No real cell is used in training, so every
+# sequence is a held-out one.  `uv run python scripts/synthetic_report.py`.
+if want synthetic; then
+    echo "== synthetic training =="
+    SYN="$CELLREG_DATA/derived/synthetic"
+    step synth-calibration calibrate-synthetic --n-pairs 400 --iterations 8
+    step synth-build build-synthetic --calibration synth-calibration \
+        --n-pairs "${SYN_PAIRS:-25000}" --pairs-root "$SYN" --dtype float16
+    SYN_TRAIN=(--seed 0 --split random --epochs "${SYN_EPOCHS:-10}" --patience 0
+               --batch-size "$BATCH" --device auto --num-workers 0 --raster-bounds fixed
+               --pairs-root "$SYN" --sequences all)
+    step train-uno-synth train --model uno_sdf "${SYN_TRAIN[@]}"
+    step train-uno-synth-c128 train --model uno_sdf "${SYN_TRAIN[@]}" --canonical-grid 128
+    SYN_OPS=()
+    for n in train-uno-synth train-uno-synth-c128; do done_run "$n" && SYN_OPS+=("uno_sdf@$n"); done
+    if [[ ${#SYN_OPS[@]} -gt 0 ]]; then
+        step synth-landmarks eval-landmarks --operators fem fem_smooth:8 "${SYN_OPS[@]}" \
+            --sequences all --device auto
+        step synth-robustness robustness --operators fem "${SYN_OPS[@]}" --sequences all \
+            --masks stored_only --region intersection --reference fem --device auto
+        step synth-depth depth-profile --operators fem "${SYN_OPS[@]}" --sequences all \
+            --masks stored_only --device auto
+    fi
+    echo
+fi
+
+# --------------------------------------------------------------------------
 # package
 # --------------------------------------------------------------------------
 if [[ "$DRY" != "1" ]]; then

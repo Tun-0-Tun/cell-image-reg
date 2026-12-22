@@ -170,6 +170,14 @@ def build_sequence(
 
 
 def load_pairs(sources: list[str] | None = None, root: Path | None = None) -> dict[str, PairStore]:
-    """Open every built sequence, keyed by source name."""
+    """Open every built sequence, keyed by source name.
+
+    Under a ``root`` that holds no real sequence (the synthetic pairs), ``all``
+    means every store found there and other names are taken as they are.
+    """
+    if root is not None and not any((root / s.source).is_dir() for s in sequences.SEQUENCES):
+        names = (sorted(p.parent.name for p in root.glob("*/meta.json"))
+                 if not sources or list(sources) == ["all"] else list(sources))
+        return {name: PairStore(name, root) for name in names}
     seqs = sequences.resolve(sources)
     return {s.source: PairStore(s.source, root) for s in seqs}

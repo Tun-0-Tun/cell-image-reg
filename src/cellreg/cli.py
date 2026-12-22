@@ -338,6 +338,7 @@ def cmd_train(args) -> int:
         pairs_root=args.pairs_root,
         sequences=list(args.sequences),
         save_epochs=list(args.save_epochs),
+        canonical_grid=args.canonical_grid,
     )
 
     stores = load_pairs(args.sequences, Path(args.pairs_root) if args.pairs_root else None)
@@ -683,6 +684,59 @@ def cmd_boundary_spectrum(args) -> int:
     return 0
 
 
+def cmd_calibrate_synthetic(args) -> int:
+    import pandas as pd
+
+    from .runs import Run
+    from .synthetic import SynthConfig, calibrate, real_power
+
+    run = Run.create("synth-calibration", name=args.name, note=args.note, overwrite=args.overwrite,
+                     config={"n_pairs": args.n_pairs, "iterations": args.iterations, "seed": args.seed})
+    try:
+        real = real_power()
+        cfg, history = calibrate(SynthConfig(), real[1], args.n_pairs, args.iterations, args.seed)
+        table = pd.DataFrame({
+            "m": range(real.shape[1]), "real_xy": real[0], "real_normal": real[1],
+            "synthetic_xy": history[-1][0], "synthetic_normal": history[-1][1],
+            **{f"synthetic_normal_{i}": h[1] for i, h in enumerate(history[:-2])},
+        })
+        run.save_table("spectrum", table)
+        (run.artifacts / "generator.json").write_text(json.dumps(cfg.to_dict(), indent=2))
+        last, target = history[-1][0], real[0]
+        headline = (f"x/y spectrum: low {last[1:9].sum() / target[1:9].sum():.2f}, "
+                    f"high {last[9:].sum() / target[9:].sum():.2f} of real")
+        run.save_summary({"generator": cfg.to_dict()}, headline=headline)
+        print(f"{headline}\nwritten to {run.dir}")
+    except Exception as error:
+        run.fail(f"{type(error).__name__}: {error}")
+        raise
+    return 0
+
+
+def cmd_build_synthetic(args) -> int:
+    from .runs import Run, load_run
+    from .synthetic import SynthConfig, build
+
+    generator = json.loads((load_run(args.calibration)["dir"] / "artifacts" / "generator.json").read_text())
+    cfg = SynthConfig(**{k: (tuple(v) if k in ("radius", "radius_frac", "aspect") else v)
+                         for k, v in generator.items()})
+    cfg.frame_shapes = [tuple(s) for s in cfg.frame_shapes]
+    root = Path(args.pairs_root)
+    run = Run.create("build-synthetic", name=args.name, note=args.note, overwrite=args.overwrite,
+                     config={"calibration": args.calibration, "n_pairs": args.n_pairs,
+                             "pairs_root": str(root), "seed": args.seed, "dtype": args.dtype,
+                             "fem": _fem_config(args).to_dict(), "generator": cfg.to_dict()})
+    try:
+        counts = build(cfg, args.n_pairs, root, seed=args.seed, dtype=args.dtype,
+                       fem=_fem_config(args), progress=not args.quiet)
+        run.save_summary({"stores": counts}, headline=f"{sum(counts.values())} synthetic pairs")
+        print(f"{counts}\nwritten to {root}")
+    except Exception as error:
+        run.fail(f"{type(error).__name__}: {error}")
+        raise
+    return 0
+
+
 def cmd_figures(args) -> int:
     from .figures.build import build_figures
 
@@ -793,6 +847,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--pairs-root", help="read the pairs from here instead of data/derived/pairs")
     p.add_argument("--save-epochs", nargs="*", type=int, default=[], metavar="N",
                    help="also keep the weights after these epochs (1-based)")
+    p.add_argument("--canonical-grid", type=int, default=0, metavar="N",
+                   help="train on an N x N canonical grid around the nucleus (0 = the frame)")
     p.set_defaults(func=cmd_train)
 
     p = sub.add_parser("eval-landmarks", help="registration error on the annotated landmarks")
@@ -896,6 +952,24 @@ def build_parser() -> argparse.ArgumentParser:
                    help="read the fields this many px inside the contour (default: 3)")
     p.add_argument("--pairs-root", help="read the pairs from here instead of data/derived/pairs")
     p.set_defaults(func=cmd_boundary_spectrum)
+
+    p = sub.add_parser("calibrate-synthetic",
+                       help="match the synthetic datum spectrum to neighbouring real frames")
+    _add_run_args(p)
+    p.add_argument("--n-pairs", type=int, default=300, help="synthetic pairs per iteration")
+    p.add_argument("--iterations", type=int, default=8)
+    p.add_argument("--seed", type=int, default=0)
+    p.set_defaults(func=cmd_calibrate_synthetic)
+
+    p = sub.add_parser("build-synthetic", help="generate synthetic pairs and their FEM targets")
+    _add_fem_args(p)
+    _add_run_args(p)
+    p.add_argument("--calibration", required=True, help="calibrate-synthetic run to take the generator from")
+    p.add_argument("--n-pairs", type=int, default=25000)
+    p.add_argument("--pairs-root", required=True, help="where to write the stores")
+    p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--dtype", default="float16", choices=["float32", "float16"])
+    p.set_defaults(func=cmd_build_synthetic)
 
     p = sub.add_parser("figures", help="rebuild the manuscript figures from stored tables")
     p.add_argument("which", nargs="*", default=["all"], help="figure names, or 'all'")

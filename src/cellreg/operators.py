@@ -37,6 +37,8 @@ class Operator:
     #: how this model's inputs were rasterised during training; must match, or
     #: the model is evaluated on a different input distribution than it saw.
     raster_bounds: str = "fixed"
+    #: >0: the model works on a canonical grid of this size (cellreg.inputs)
+    canonical_grid: int = 0
     #: FEM-T(K): truncate the FEM field to K Fourier modes (kind "fem" only).
     modes: int | None = None
     #: FEM-S(M): keep harmonics 0..M of the Dirichlet datum (kind "fem" only).
@@ -69,6 +71,7 @@ class Operator:
             cfg=cfg,
             device=device,
             progress=progress,
+            grid=self.canonical_grid,
         )
 
     def _fem_fields(self, source, masks, cfg: FEMConfig, progress: bool) -> np.ndarray:
@@ -102,6 +105,7 @@ class Operator:
             "raster_bounds": self.raster_bounds,
             "modes": self.modes,
             "harmonics": self.harmonics,
+            "canonical_grid": self.canonical_grid,
         }
 
 
@@ -143,6 +147,7 @@ def resolve_operator(
 
     model = spec
     epoch: int | None = None
+    canonical_grid = 0
     if "@" in spec:
         model, run_id = spec.split("@", 1)
         if ":" in run_id:
@@ -159,6 +164,7 @@ def resolve_operator(
         record = runs.load_run(run_id)
         # The run knows how it was trained; that always wins over the flag.
         raster_bounds = record["config"].get("raster_bounds", raster_bounds)
+        canonical_grid = record["config"].get("canonical_grid", 0)
         path = record["dir"] / "checkpoints" / "best.pth"
         if epoch is not None:
             path = record["dir"] / "checkpoints" / f"epoch_{epoch:03d}.pth"
@@ -181,6 +187,8 @@ def resolve_operator(
     label = get_spec(model).label
     if epoch is not None:
         name, label = f"{name}:{epoch}", f"{label} (epoch {epoch})"
+    if canonical_grid:
+        label = f"{label}, {canonical_grid}² grid"
     return Operator(
         name=name,
         label=label,
@@ -189,4 +197,5 @@ def resolve_operator(
         checkpoint=path,
         run_id=run_id,
         raster_bounds=raster_bounds,
+        canonical_grid=canonical_grid,
     )
