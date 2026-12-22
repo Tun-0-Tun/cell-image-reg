@@ -195,7 +195,7 @@ def main() -> None:
         spectrum.to_csv(out / "transfer.csv", index=False)
         print("\nH(m):")
         print(spectrum[spectrum.m.isin([1, 2, 4, 8, 12, 16, 24, 50])]
-              .pivot(index="label", columns="m", values="transfer").round(3).to_string())
+              .pivot(index="operator", columns="m", values="transfer").round(3).to_string())
         figure_transfer(spectrum, out / "transfer")
     except FileNotFoundError as error:
         print(f"skipped the epoch study: {error} (stage `mechanism` not finished?)")
