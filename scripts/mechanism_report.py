@@ -95,6 +95,7 @@ def figure_epochs(table: pd.DataFrame, refs: dict, out: Path) -> None:
         ax.plot(table.epoch, table.train_loss, color="0.2", label="train")
         ax.plot(table.epoch, table.val_loss, color="0.6", label="val")
         ax.set_yscale("log")
+        ax.set_xscale("log")
         ax.set_xlabel("(a) epoch")
         ax.set_ylabel("MSE to FEM")
         ax.legend(frameon=False)
@@ -112,7 +113,8 @@ def figure_epochs(table: pd.DataFrame, refs: dict, out: Path) -> None:
         ax.set_ylabel("landmark error [px]")
 
         ax = axes[2]
-        points = table.dropna(subset=["hi_frac_pred"])
+        # after one epoch the output is ~0, so its spectral shares mean nothing
+        points = table.dropna(subset=["hi_frac_pred"]).query("epoch > 1")
         ax.plot(points.epoch, points.hi_frac_pred, color="0.2", marker="o", markersize=3)
         ax.axhline(refs["FEM"]["hi_frac"], color="0.2", linewidth=0.8, alpha=0.5)
         ax.axhline(refs["FEM-S(8)"]["hi_frac"], color="0.2", linewidth=0.9, linestyle="--")
@@ -143,7 +145,9 @@ def figure_transfer(spectrum: pd.DataFrame, out: Path) -> None:
         for n, name in enumerate(order):
             curve = epochs[epochs.operator == name]
             ax.plot(curve.m, curve.transfer, color=cmap(0.3 + 0.7 * n / max(len(order) - 1, 1)),
-                    linewidth=1, label=f"epoch {epoch_of(name)}" if n in (0, len(order) - 1) else None)
+                    linewidth=1,
+                    label=(f"U-NO, epochs {epoch_of(order[0])}–{epoch_of(name)}\n(light → dark)"
+                           if n == len(order) - 1 else None))
         for name, style in (("fem_smooth:8", "--"), ("fem_trunc:16", ":")):
             curve = spectrum[spectrum.operator == name]
             if len(curve):
@@ -154,7 +158,7 @@ def figure_transfer(spectrum: pd.DataFrame, out: Path) -> None:
         ax.set_xlim(0, spectrum.m.max())
         ax.set_xlabel("contour harmonic m")
         ax.set_ylabel("H(m) relative to FEM")
-        ax.legend(frameon=False, fontsize=7)
+        ax.legend(frameon=False, fontsize=7, loc="center right")
         save(fig, out)
 
 
